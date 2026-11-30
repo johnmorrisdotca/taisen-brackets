@@ -2,7 +2,7 @@
 title: Judo, rankings, medals and broadcast boards
 section: how-to
 order: 18
-description: The package began with knockout brackets, and the same drawing kit now makes the other graphics around a tournament: a judo bracket with its repechage, a scoreboard for one contest, a rankin
+description: "The package began with knockout brackets, and the same drawing kit now makes the other graphics around a tournament: a judo bracket with its repechage, a scoreboard for one contest, a rankin"
 ---
 
 The package began with knockout brackets, and the same drawing kit now makes the other graphics around a tournament: a judo bracket with its repechage, a scoreboard for one contest, a ranking list, a medal table and a television-style results board. They share the sizes, the five languages, the flags plug-in and the rule that a drawing is one standalone SVG. This guide gives each a short working example; the pages linked from each heading have every option.

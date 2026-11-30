@@ -2,7 +2,7 @@
 title: In React, Vue, Svelte and Angular
 section: how-to
 order: 15
-description: Draw a bracket in React, Vue, Svelte and Angular: the SVG string goes in as HTML.
+description: "Draw a bracket in React, Vue, Svelte and Angular: the SVG string goes in as HTML."
 ---
 
 `drawBracket` gives a string of SVG, so every framework uses it the same way: make the string from your data, and give it to the framework as HTML. The drawing carries its own style and no script, and every mark it is given is cleaned, so the string is safe to put in the page as it is. It also draws the same on a server, so a server render has the bracket in it.

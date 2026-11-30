@@ -2,7 +2,7 @@
 title: A bracket for any number of teams
 section: how-to
 order: 11
-description: Sometimes you have a bracket before you have a result: a tournament that is about to start, or one that is filling in as the games are played.
+description: "Sometimes you have a bracket before you have a result: a tournament that is about to start, or one that is filling in as the games are played."
 ---
 
 Sometimes you have a bracket before you have a result: a tournament that is about to start, or one that is filling in as the games are played. This guide builds the tree for any number of teams, seeds it in the standard way, gives the top seeds their byes and carries each winner forward.

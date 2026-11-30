@@ -1,5 +1,5 @@
 ---
-title: Architecture: from a list of ties to a string of SVG
+title: "Architecture: from a list of ties to a string of SVG"
 section: explanation
 order: 21
 description: This guide is for someone who wants to change the package or to know why it behaves as it does.

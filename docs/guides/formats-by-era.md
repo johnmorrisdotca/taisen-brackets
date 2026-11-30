@@ -1,5 +1,5 @@
 ---
-title: Formats by era: NHL, NBA, MLB, NFL, CFL, MLS and the World Cup
+title: "Formats by era: NHL, NBA, MLB, NFL, CFL, MLS and the World Cup"
 section: how-to
 order: 13
 description: A bracket is not the same thing in every year.

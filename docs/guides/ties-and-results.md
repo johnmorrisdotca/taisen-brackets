@@ -2,7 +2,7 @@
 title: Ties and results
 section: how-to
 order: 10
-description: A bracket is made of ties, and a tie is whatever it took to decide who goes on: one game, a best-of-seven series, two legs added up, or a game replayed.
+description: "A bracket is made of ties, and a tie is whatever it took to decide who goes on: one game, a best-of-seven series, two legs added up, or a game replayed."
 ---
 
 A bracket is made of ties, and a tie is whatever it took to decide who goes on: one game, a best-of-seven series, two legs added up, or a game replayed. This guide shows how each is written, how the winner is worked out and how to say so yourself when the rules are not in the data. The full table is in [layout](../layout.md).
