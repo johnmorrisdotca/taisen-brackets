@@ -22,7 +22,7 @@ jsDelivr はパッケージのファイルをそのまま配るので、アド�
   <body>
     <div id="bracket"></div>
     <script type="module">
-      import { drawBracket } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/taisen-brackets@0/dist/index.js";
+      import { drawBracket } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/taisen-brackets@1/dist/index.js";
 
       document.getElementById("bracket").innerHTML = drawBracket([
         { sides: ["Aurora", "Harbour"], score: [2, 1] },
@@ -49,7 +49,7 @@ unpkg もパッケージのファイルをそのまま配ります。`?module` �
   <body>
     <div id="bracket"></div>
     <script type="module">
-      import { drawBracket } from "https://unpkg.com/@johnmorrisdotca/taisen-brackets@0/dist/index.js?module";
+      import { drawBracket } from "https://unpkg.com/@johnmorrisdotca/taisen-brackets@1/dist/index.js?module";
 
       document.getElementById("bracket").innerHTML = drawBracket([
         { sides: ["Aurora", "Harbour"], score: [2, 1] },
@@ -64,5 +64,5 @@ unpkg もパッケージのファイルをそのまま配ります。`?module` �
 ## 注意
 
 - `<script type="module">` を使います。普通の script では `import` できません。
-- ページを変えたくないときは、アドレスにバージョンを書きます (`@johnmorrisdotca/taisen-brackets@0.19.0`)。`@0` だけなら、新しい 0.x が出るたびにそれを使います。
+- ページを変えたくないときは、アドレスにバージョンを書きます (`@johnmorrisdotca/taisen-brackets@0.19.0`)。`@1` だけなら、新しい 1.x が出るたびにそれを使います。
 - `drawBracket` のオプションは [API リファレンス](api:drawBracket) にあります。何も表示されないときは、[困ったとき](troubleshooting.md) を見てください。

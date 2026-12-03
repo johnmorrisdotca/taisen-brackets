@@ -6,6 +6,15 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-03
+
+This is the first stable version. From here the package follows semantic versioning: a patch fixes (and names a fix that changes how a drawing comes out), a minor adds leagues, eras, layouts, looks, languages, exports and options (and lists a format or a word corrected from its source), and a major removes an id or an export or breaks the API, an option's values or the `--tb-*` custom properties. Ids are permanent: a league id, a layout, a look, a theme, a size, a background preset, a language code, an emblem id and every export are not renamed so that they stop working. To keep a bracket drawn exactly as it is, pin an exact version: old versions stay on npm and on the CDN.
+
+### Changed
+
+- **Versions.** The semantic versioning rules are in the README's *Versions*, in `CONTRIBUTING.md` and in the upgrading guide (English and Japanese). No drawing changes.
+- The CDN addresses in the README, the guides, the examples and the builder's HTML tab point at `@1`.
+
 ## [0.20.0] - 2026-11-04
 
 The builder's code section is the family's embed panel (MODULES-373). No change to the package's drawings.

@@ -22,7 +22,7 @@ jsDelivr serves the package's files as they are, so the address is the built fil
   <body>
     <div id="bracket"></div>
     <script type="module">
-      import { drawBracket } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/taisen-brackets@0/dist/index.js";
+      import { drawBracket } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/taisen-brackets@1/dist/index.js";
 
       document.getElementById("bracket").innerHTML = drawBracket([
         { sides: ["Aurora", "Harbour"], score: [2, 1] },
@@ -49,7 +49,7 @@ unpkg serves the package's own files too; `?module` makes it rewrite the imports
   <body>
     <div id="bracket"></div>
     <script type="module">
-      import { drawBracket } from "https://unpkg.com/@johnmorrisdotca/taisen-brackets@0/dist/index.js?module";
+      import { drawBracket } from "https://unpkg.com/@johnmorrisdotca/taisen-brackets@1/dist/index.js?module";
 
       document.getElementById("bracket").innerHTML = drawBracket([
         { sides: ["Aurora", "Harbour"], score: [2, 1] },
@@ -64,5 +64,5 @@ unpkg serves the package's own files too; `?module` makes it rewrite the imports
 ## Notes
 
 - Use `<script type="module">`. A classic script cannot `import`.
-- Pin a version in the address (`@johnmorrisdotca/taisen-brackets@0.19.0`) so the page stays as it is; a bare `@0` takes each new 0.x release.
+- Pin a version in the address (`@johnmorrisdotca/taisen-brackets@0.19.0`) so the page stays as it is; a bare `@1` takes each new 1.x release.
 - The options of `drawBracket` are in [the API reference](api:drawBracket). If nothing appears, see [troubleshooting](troubleshooting.md).

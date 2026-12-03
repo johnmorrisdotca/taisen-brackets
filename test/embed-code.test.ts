@@ -31,7 +31,7 @@ test("the other ways draw your list of games with the options chosen", () => {
     assert.ok(code, kind);
     assert.ok(code.includes(`drawBracket(${kind === "vue" ? "props.ties" : "ties"}, ${JSON.stringify(options)})`), kind);
   }
-  assert.match(embedCode("html", played, options)!, /cdn\.jsdelivr\.net\/npm\/@johnmorrisdotca\/taisen-brackets@0\/\+esm/);
+  assert.match(embedCode("html", played, options)!, /cdn\.jsdelivr\.net\/npm\/@johnmorrisdotca\/taisen-brackets@1\/\+esm/);
   assert.match(embedCode("react", played, options)!, /dangerouslySetInnerHTML/);
   assert.match(embedCode("vue", played, options)!, /v-html/);
   assert.match(embedCode("angular", played, options)!, /bypassSecurityTrustHtml/);

@@ -62,7 +62,7 @@ document.querySelector("#bracket").innerHTML = svg;`;
     case "html":
       return `<div id="bracket"></div>
 <script type="module">
-  import { drawBracket } from "https://cdn.jsdelivr.net/npm/${PACKAGE}@0/+esm";
+  import { drawBracket } from "https://cdn.jsdelivr.net/npm/${PACKAGE}@1/+esm";
   ${ties}
   document.querySelector("#bracket").innerHTML = drawBracket(ties, ${json});
 </script>`;
