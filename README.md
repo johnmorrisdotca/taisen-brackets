@@ -456,7 +456,7 @@ Every word the package writes is in `WORDS` (English; see Languages for the othe
 ```html
 <div id="bracket"></div>
 <script type="module">
-  import { drawBracket } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/taisen-brackets@0/+esm";
+  import { drawBracket } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/taisen-brackets@1/+esm";
   document.querySelector("#bracket").innerHTML = drawBracket([{ sides: ["Aurora", "Harbour"], score: [2, 1] }]);
 </script>
 ```
@@ -630,6 +630,20 @@ Every colour is `var(--tb-<name>, <the look's value>)`, so a page restyles a dra
 ```
 
 The names are `bg`, `ink`, `muted`, `line`, `box`, `edge`, `win`, `gold`, `plain` and `font`. `theme: "auto"` is the light look and, under `prefers-color-scheme: dark` or `<html data-theme="dark">`, the dark one (`data-theme="light"` keeps it light). See [docs/drawing.md](./docs/drawing.md).
+
+## Versions
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+| Version | What changes in it |
+| --- | --- |
+| Patch (1.0.**1**) | Fixes. A fix that changes how a drawing comes out is named in the [changelog](./CHANGELOG.md). |
+| Minor (1.**1**.0) | New leagues, eras, layouts, looks, languages, exports and options. A format or a word corrected from its source is named in the changelog. |
+| Major (**2**.0.0) | Removing an id or an export, or a breaking change to the API, to an option's values or to the custom properties (`--tb-*`). |
+
+Ids are a promise. A league id (`LEAGUES`), a layout, a look, a theme, a size, a background preset, a language code, an emblem id and every export are never renamed so that they stop working. If one is renamed, the old name keeps working until the next major version. `playoffFormat(league, year)` keeps answering for every league and year it answers for now.
+
+The drawings are tested byte for byte, so a release that changes one says so. If your pages need a bracket to be drawn exactly as it is today, pin an exact version (`"@johnmorrisdotca/taisen-brackets": "1.0.0"`, or `taisen-brackets@1.0.0` in a CDN address) rather than a range or `@1`. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
 
 ## Limits
 

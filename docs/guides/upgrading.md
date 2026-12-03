@@ -2,10 +2,18 @@
 title: Upgrading
 section: upgrading
 order: 40
-description: What changes between releases, and where it is written.
+description: What changes between releases, where it is written, and the versioning rules from 1.0.0.
 ---
 
-The package is at 0.x: a minor release may add options and entry points, and says so in the [changelog](../../CHANGELOG.md). Between 0.18.0 and 0.19.0 nothing in the code changed; the demo, the docs and the release tooling did.
+From 1.0.0 the package follows semantic versioning:
+
+- Patch (1.0.1): fixes. A fix that changes how a drawing comes out is named in the [changelog](../../CHANGELOG.md).
+- Minor (1.1.0): new leagues, eras, layouts, looks, languages, exports and options.
+- Major (2.0.0): removing an id or an export, or a breaking change to the API, to an option's values or to the custom properties (`--tb-*`).
+
+An id is a promise: a league id, a layout, a look, a theme, a size, a background preset, a language code, an emblem id and every export are not renamed so that they stop working. To keep a bracket drawn exactly as it is, pin one exact version of the package. Old versions stay on npm and on the CDN, and the package does not carry old drawings.
+
+Version 1.0.0 changes nothing you call. The only difference is that the CDN addresses in the docs now say `@1`.
 
 - Read the changelog entry of each release you skip. Every change that can alter a drawing is written there, with the option that restores the old one.
 - The drawings are tested byte for byte, so a release that changes one says which and why.

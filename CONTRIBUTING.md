@@ -27,6 +27,20 @@ Bug reports and ideas go in the
 - **Needs Node 22 or later**; the tests run the TypeScript source with `node --test`, which needs 22.18 or later.
 - **Ports.** The demo's server is on 7100 and the tests' on 7101 (`scripts/dev.mjs`, `playwright.config.mjs`).
 
+## Versions and ids
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+- **Patch**: fixes. A fix that changes how a drawing comes out says so in `CHANGELOG.md`.
+- **Minor**: new leagues, eras, layouts, looks, languages, exports and options. A format or a word corrected from its source is listed in `CHANGELOG.md`.
+- **Major**: removing an id or an export, or a breaking change to the API, to an option's values or to the custom properties (`--tb-*`).
+
+Anyone who needs a frozen look pins an exact version. Old versions stay on npm and on the CDN, and old drawings are not kept inside the package.
+
+- **An id is permanent.** Never remove or rename a league id, a layout, a look, a theme, a size, a background preset, a language code, an emblem id or an export before a major version. Where a name has to change, keep the old one working and say so in `CHANGELOG.md`.
+- **The package has no table of renamed ids**, because it does not resolve ids by itself: a function that is given an unknown id answers as it does today. If a renamed id is ever needed, put the map next to the table that holds the id, and test it.
+- **The snapshots in `test/__snapshots__`** are the drawings' promise. A change to one is a patch only when it fixes a fault, and the changelog says which drawing and why; otherwise it is a minor.
+
 ## Pull requests
 
 One change per pull request. Say what changed and how you checked it, and add a line to `CHANGELOG.md` under **Unreleased**:
