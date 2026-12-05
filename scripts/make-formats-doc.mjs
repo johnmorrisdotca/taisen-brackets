@@ -7,6 +7,22 @@ import { fileURLToPath } from "node:url";
 import { LEAGUES, LEAGUE_EMBLEMS, playoffEras } from "../dist/index.js";
 
 const TITLE = { nhl: "NHL (Stanley Cup playoffs)", nba: "NBA", mlb: "MLB", nfl: "NFL", cfl: "CFL", mls: "MLS", worldcup: "FIFA World Cup" };
+const RECORDS = {
+  "media.nhl.com": "NHL playoff formats",
+  "www.nhl.com": "NHL Return to Play Plan",
+  "www.mlb.com": "MLB World Series history",
+  "images.mlssoccer.com": "MLS playoff formats",
+  "static.cfl.ca": "BC Lions season records",
+  "press.cfl.ca": "CFL season cancellation",
+};
+
+function sourceLink(url) {
+  const { hostname, pathname, hash } = new URL(url);
+  const label = hostname === "en.wikipedia.org"
+    ? decodeURIComponent(pathname.slice("/wiki/".length)).replace(/_/g, " ")
+    : hostname === "www.nba.com" ? `NBA ${pathname.slice(-7)} season review` : RECORDS[hostname] ?? hostname;
+  return `[${label}${hash.startsWith("#page=") ? `, p. ${hash.slice(6)}` : ""}](${url})`;
+}
 
 export function formatsPage() {
   const out = [
@@ -14,7 +30,7 @@ export function formatsPage() {
     "",
     "`playoffFormat(league, year)` returns the entry for the season, or `null` when the league had no playoff, or this package does not cover it. This page is written from the data in `src/presets.ts` by `scripts/make-formats-doc.mjs`; do not edit it by hand.",
     "",
-    "Each era was checked on 2026-10-13 against the English Wikipedia articles named in its last column, read through the MediaWiki API one request at a time, a second or more apart, with a User-Agent that names this project. Wikipedia's text is under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); only facts (years, round names, series lengths, numbers of teams, byes) are taken, no sentence or table. Where a season did something of its own (a strike, a pandemic) it has its own entry. The year is the year the playoffs are played in (the NHL's and the NBA's 2024 are the 2024 playoffs, of the 2023-24 season), except for the NFL, whose year is its season's: 2024 is the season whose playoffs were played in January and February 2025. A later edition or season is not covered until its entry is checked.",
+    "The last column cites league records and English Wikipedia. The original Wikipedia checks used the MediaWiki API on 2026-10-13. Wikipedia's text is under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Entries use facts such as years, round names, series lengths, team counts and byes. The year is the year the playoffs are played in (the NHL's and the NBA's 2024 are the playoffs of the 2023–24 season), except for the NFL, whose 2024 season had playoffs in January and February 2025. Open-ended league eras apply to later seasons. World Cup formats apply only to the editions covered.",
     "",
     "```js",
     'import { playoffFormat } from "@johnmorrisdotca/taisen-brackets";',
@@ -24,7 +40,7 @@ export function formatsPage() {
     "console.log(format.byes); // 2",
     "```",
     "",
-    "A round's `bestOf` is the length of the series, 1 for a single game. `byes` is the number of teams of each half that skip the first round. `groups` names the two halves, left first, or is `null` where the bracket is not split in two. Pass the format itself as `roundNames` to `drawBracket`.",
+    "A round's `bestOf` is the length of the series, 1 for a single game or `null` for rounds such as two-legged ties decided on aggregate. `byes` is the number of teams of each half that skip the first round. `groups` names the two halves, left first, or is `null` where the bracket is not split in two. Pass the format itself as `roundNames` to `drawBracket`.",
     "",
   ];
   for (const league of LEAGUES) {
@@ -32,7 +48,7 @@ export function formatsPage() {
     for (const era of playoffEras(league)) {
       const years = era.to === null ? `${era.from} on` : era.to === era.from ? `${era.from}` : `${era.from}–${era.to}`;
       const rounds = era.rounds.map((r) => (r.bestOf === null ? r.name : `${r.name} (${r.bestOf})`)).join(", ");
-      out.push(`| ${years} | ${era.teams ?? "varies"} | ${era.byes} | ${era.groups ? era.groups.join(" / ") : "none"} | ${rounds} | ${[era.label, era.note].filter(Boolean).join(". ")} | ${era.sources.map((url) => `[${decodeURIComponent(url.split("/wiki/")[1]).replace(/_/g, " ")}](${url})`).join(", ")} |`);
+      out.push(`| ${years} | ${era.teams ?? "varies"} | ${era.byes} | ${era.groups ? era.groups.join(" / ") : "none"} | ${rounds} | ${[era.label, era.note].filter(Boolean).join(". ")} | ${era.sources.map(sourceLink).join(", ")} |`);
     }
     out.push("");
   }

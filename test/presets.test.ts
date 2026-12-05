@@ -16,6 +16,7 @@ test("the NHL's round names and lengths by era", () => {
   assert.deepEqual(lengths("nhl", 1987), [7, 7, 7, 7]);
   assert.equal(T.playoffFormat("nhl", 2020)!.rounds[0].name, "Qualifying Round");
   assert.equal(T.playoffFormat("nhl", 2020)!.teams, 24);
+  assert.equal(T.playoffFormat("nhl", 2020)!.byes, 4);
   assert.equal(T.playoffFormat("nhl", 2021)!.groups, null);
   assert.equal(names("nhl", 1980)![0], "Preliminary Round");
   assert.deepEqual(names("nhl", 1996), ["Conference Quarterfinals", "Conference Semifinals", "Conference Finals", "Stanley Cup Final"]);
@@ -23,7 +24,11 @@ test("the NHL's round names and lengths by era", () => {
   assert.deepEqual(T.playoffFormat("nhl", 1990)!.groups, ["Campbell Conference", "Wales Conference"]);
   assert.equal(names("nhl", 2021)![2], "Stanley Cup Semifinals");
   assert.equal(T.playoffFormat("nhl", 2005), null, "the 2004-05 season was not played");
-  assert.equal(T.playoffFormat("nhl", 1950), null);
+  assert.deepEqual(lengths("nhl", 1943), [7, 7]);
+  assert.equal(T.playoffFormat("nhl", 1942), null);
+  assert.deepEqual(T.playoffFormat("nhl", 1970)!.groups, ["West", "East"]);
+  assert.equal(T.playoffFormat("nhl", 1971)!.groups, null);
+  assert.match(T.playoffFormat("nhl", 1978)!.note!, /next four teams/);
   assert.equal(T.playoffFormat("nhl", 2024)!.year, 2024);
 });
 
@@ -32,6 +37,8 @@ test("the NBA, MLB, NFL and CFL by era", () => {
   assert.deepEqual(lengths("nba", 2010), [7, 7, 7, 7]);
   assert.deepEqual(lengths("nba", 1980), [3, 7, 7, 7]);
   assert.equal(T.playoffFormat("nba", 1960), null);
+  assert.deepEqual(lengths("nba", 1975), [3, 7, 7, 7]);
+  assert.deepEqual([1975, 1976, 1977].map((y) => T.playoffFormat("nba", y)!.byes), [3, 3, 2]);
   assert.deepEqual(names("mlb", 2022), ["Wild Card Series", "Division Series", "League Championship Series", "World Series"]);
   assert.equal(T.playoffFormat("mlb", 2022)!.byes, 2);
   assert.deepEqual(names("mlb", 2015), ["Wild Card Game", "Division Series", "League Championship Series", "World Series"]);
@@ -39,13 +46,24 @@ test("the NBA, MLB, NFL and CFL by era", () => {
   assert.deepEqual(names("mlb", 1990), ["League Championship Series", "World Series"]);
   assert.equal(T.playoffFormat("mlb", 1994), null, "no postseason in 1994");
   assert.equal(T.playoffFormat("mlb", 2020)!.teams, 16);
+  assert.deepEqual([1903, 1905, 1918, 1919, 1921, 1922, 1968].map((y) => lengths("mlb", y)), [[9], [7], [7], [9], [9], [7], [7]]);
+  assert.equal(T.playoffFormat("mlb", 1904), null);
   assert.deepEqual(names("nfl", 2023), ["Wild Card", "Divisional", "Conference Championship", "Super Bowl"]);
   assert.deepEqual([1970, 1980, 1982, 1995, 2020].map((y) => T.playoffFormat("nfl", y)!.teams), [8, 10, 16, 12, 14]);
   assert.deepEqual([1970, 1980, 1995, 2020].map((y) => T.playoffFormat("nfl", y)!.byes), [0, 3, 2, 1]);
   assert.deepEqual(names("cfl", 2023), ["Division Semi-Final", "Division Final", "Grey Cup"]);
+  assert.equal(T.playoffFormat("cfl", 2020), null);
+  assert.deepEqual(T.playoffFormat("cfl", 1995)!.groups, ["North", "South"]);
   assert.deepEqual(names("mls", 2024), ["Wild Card Round", "Round One", "Conference Semifinals", "Conference Finals", "MLS Cup"]);
   assert.deepEqual(lengths("mls", 2024), [1, 3, 1, 1, 1]);
-  assert.equal(T.playoffFormat("mls", 2022), null, "earlier formats are not covered");
+  assert.deepEqual(lengths("mls", 1996), [3, 3, 1]);
+  assert.equal(T.playoffFormat("mls", 2000), null, "the points-based format is outside coverage");
+  assert.deepEqual(lengths("mls", 2003), [null, 1, 1]);
+  assert.deepEqual(lengths("mls", 2011), [1, null, 1, 1]);
+  assert.deepEqual(lengths("mls", 2012), [1, null, null, 1]);
+  assert.deepEqual([2014, 2015, 2018, 2019, 2022].map((y) => T.playoffFormat("mls", y)!.byes), [3, 2, 2, 1, 1]);
+  assert.deepEqual(names("mls", 2022), ["Round One", "Conference Semifinals", "Conference Finals", "MLS Cup"]);
+  assert.equal(T.playoffFormat("mls", 2020), null, "the asymmetric play-in is outside coverage");
   assert.deepEqual([1996, 2012, 2019].map((y) => T.playoffFormat("cfl", y)!.teams), [6, 6, 6]);
   assert.throws(() => T.playoffFormat("xfl" as T.League, 2020), /no format/);
 });
@@ -61,13 +79,14 @@ test("the World Cup's knockout by edition, and no format for a year with no tour
   assert.equal(T.playoffFormat("worldcup", 2022)!.teams, 16);
 });
 
-test("every era names every round and cites an English Wikipedia article", () => {
+test("every era names every round and cites its sources over HTTPS", () => {
   for (const league of T.LEAGUES) {
     const eras = T.playoffEras(league);
     assert.ok(eras.length > 0);
     for (const era of eras) {
       assert.ok(era.rounds.length > 0 && era.rounds.every((r) => r.name.length > 0));
-      assert.ok(era.sources.length > 0 && era.sources.every((url) => url.startsWith("https://en.wikipedia.org/wiki/")), `${league} ${era.from}`);
+      assert.ok(era.sources.every((url) => url.startsWith("https://")), `${league} ${era.from}`);
+      assert.ok(era.sources.some((url) => url.startsWith("https://en.wikipedia.org/wiki/")), `${league} ${era.from}`);
     }
   }
 });

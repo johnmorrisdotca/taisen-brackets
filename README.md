@@ -611,12 +611,12 @@ console.log(svg.includes('lang="nl"')); // true
 
 | League | Covered | Rounds in the latest era |
 | --- | --- | --- |
-| NHL | 1975 on (no playoffs in 2005), with 1980–81, 1982–86, 1987–93, 1994–2013, 2014 on, 2020 and 2021 as their own eras | First Round, Second Round, Conference Finals, Stanley Cup Final |
-| NBA | 1977 on | First Round, Conference Semifinals, Conference Finals, NBA Finals |
-| MLB | 1969 on (no postseason in 1994) | Wild Card Series, Division Series, League Championship Series, World Series |
+| NHL | 1943 on (no playoffs in 2005) | First Round, Second Round, Conference Finals, Stanley Cup Final |
+| NBA | 1975 on | First Round, Conference Semifinals, Conference Finals, NBA Finals |
+| MLB | 1903 on (no World Series in 1904 or postseason in 1994) | Wild Card Series, Division Series, League Championship Series, World Series |
 | NFL | 1970 on, with 1982 as its own | Wild Card, Divisional, Conference Championship, Super Bowl |
-| CFL | 1996 on | Division Semi-Final, Division Final, Grey Cup |
-| MLS | 2023 on | Wild Card Round, Round One (best of three), Conference Semifinals, Conference Finals, MLS Cup |
+| CFL | 1995–2026 (no season in 2020) | Division Semi-Final, Division Final, Grey Cup |
+| MLS | 1996–99 and 2003 on (2020 outside coverage) | Wild Card Round, Round One (best of three), Conference Semifinals, Conference Finals, MLS Cup |
 | FIFA World Cup | every edition with a knockout, 1930 to 2026 (1950 had none) | Round of 32 (2026), Round of 16, Quarter-finals, Semi-finals, Final |
 | Judo (IJF rules of 21 January 2026) | any weight category: `judoBracket` with the quarter-final repechage or a direct knockout | Round of N … Final, repechage, two bronze medal contests |
 | Any other | single elimination for any number of teams | Round of N … Final |

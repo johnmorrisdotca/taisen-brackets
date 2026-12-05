@@ -1,7 +1,7 @@
 /**
- * Playoff formats by era: the round names, the length of each round's series and who has a bye, for the five North
- * American leagues and the FIFA World Cup. Data only; nothing here draws. Each era was checked against the English
- * Wikipedia articles in its `sources` (2026-10-13); where a season did something of its own (a strike, a pandemic) it has
+ * Playoff formats by era: the round names, the length of each round's series and who has a bye, for six North
+ * American leagues and the FIFA World Cup. Each era lists the records or articles it was checked against in `sources`.
+ * Where a season did something of its own (a strike, a pandemic) it has
  * its own entry. The year is the year the playoffs are played in (the NHL's and the NBA's 2024 are the 2024 playoffs, of the 2023-24 season), except for the NFL, whose year is its season's: 2024 is the season played in 2024, with playoffs in January and February 2025.
  */
 
@@ -19,7 +19,7 @@
 export type League = "nhl" | "nba" | "mlb" | "nfl" | "cfl" | "mls" | "worldcup";
 
 /**
- * One round of a playoff format: its name and how many games a series is (`null` for a single game).
+ * One round of a playoff format: its name, and how many games a best-of series can take (1 for a single game).
  *
  * @example
  * ```ts
@@ -67,7 +67,7 @@ export interface PlayoffFormat {
   note?: string;
   /** The league's default emblem id (`LEAGUE_EMBLEMS`), for `trophy` with an `emblems` renderer. */
   emblem: string;
-  /** The English Wikipedia articles this entry was checked against (CC BY-SA 4.0; only facts are used). */
+  /** The league records and English Wikipedia articles this entry was checked against. */
   sources: readonly string[];
 }
 
@@ -102,23 +102,35 @@ const sevens = (...names: string[]) => names.map((n) => r(n, 7));
 const WEST_EAST = ["Western", "Eastern"] as const;
 const AL_NL = ["American League", "National League"] as const;
 const AFC_NFC = ["AFC", "NFC"] as const;
+const NHL_GUIDE = "https://media.nhl.com/site/asset/public/ext/2023-24/2024StanleyCupFinal.pdf";
+const WORLD_SERIES = "https://www.mlb.com/postseason/history/world-series";
+const MLS_GUIDE = "https://images.mlssoccer.com/image/upload/fl_attachment/prd-league/kzljpdojkdudarjxclg3.pdf#page=186";
 const ERAS: Record<League, readonly Era[]> = {
   nhl: [
-    { league: "nhl", from: 1975, to: 1979, label: "12 teams, a best-of-three preliminary round", teams: 12, byes: 2, groups: null, rounds: [r("Preliminary Round", 3), ...sevens("Quarterfinals", "Semifinals", "Stanley Cup Final")], note: "Division winners had a bye; the second and third placed teams played a preliminary round.", sources: wiki("1977 Stanley Cup playoffs", "Stanley Cup playoffs") },
+    { league: "nhl", from: 1943, to: 1967, label: "four teams in the Original Six era", teams: 4, byes: 0, groups: null, rounds: sevens("Semifinals", "Stanley Cup Final"), sources: [`${NHL_GUIDE}#page=270`, ...wiki("Stanley Cup playoffs")] },
+    { league: "nhl", from: 1968, to: 1970, label: "eight teams, four per division", teams: 8, byes: 0, groups: ["West", "East"], rounds: sevens("Quarterfinals", "Semifinals", "Stanley Cup Final"), sources: [`${NHL_GUIDE}#page=270`, ...wiki("1968 Stanley Cup playoffs")] },
+    { league: "nhl", from: 1971, to: 1974, label: "eight teams with interdivision semifinals", teams: 8, byes: 0, groups: null, rounds: sevens("Quarterfinals", "Semifinals", "Stanley Cup Final"), sources: [`${NHL_GUIDE}#page=270`, `${NHL_GUIDE}#page=271`, ...wiki("1971 Stanley Cup playoffs")] },
+    { league: "nhl", from: 1975, to: 1977, label: "12 teams, a best-of-three preliminary round", teams: 12, byes: 2, groups: null, rounds: [r("Preliminary Round", 3), ...sevens("Quarterfinals", "Semifinals", "Stanley Cup Final")], note: "Four division winners skipped the preliminary round. The second- and third-place teams in each division played in it.", sources: [`${NHL_GUIDE}#page=271`, ...wiki("1977 Stanley Cup playoffs", "Stanley Cup playoffs")] },
+    { league: "nhl", from: 1978, to: 1979, label: "12 teams, a best-of-three preliminary round", teams: 12, byes: 2, groups: null, rounds: [r("Preliminary Round", 3), ...sevens("Quarterfinals", "Semifinals", "Stanley Cup Final")], note: "Four division winners skipped the preliminary round. The four division runners-up and the next four teams by record played in it.", sources: [`${NHL_GUIDE}#page=271`, ...wiki("1978 Stanley Cup playoffs")] },
     { league: "nhl", from: 1980, to: 1981, label: "16 teams, a best-of-five preliminary round", teams: 16, byes: 0, groups: null, rounds: [r("Preliminary Round", 5), ...sevens("Quarterfinals", "Semifinals", "Stanley Cup Final")], sources: wiki("1981 Stanley Cup playoffs") },
     { league: "nhl", from: 1982, to: 1986, label: "16 teams by division, a best-of-five first round", teams: 16, byes: 0, groups: ["Campbell Conference", "Wales Conference"], rounds: [r("Division Semifinals", 5), ...sevens("Division Finals", "Conference Finals", "Stanley Cup Final")], sources: wiki("1984 Stanley Cup playoffs", "Clarence Campbell Conference", "Prince of Wales Conference") },
     { league: "nhl", from: 1987, to: 1993, label: "16 teams by division", teams: 16, byes: 0, groups: ["Campbell Conference", "Wales Conference"], rounds: sevens("Division Semifinals", "Division Finals", "Conference Finals", "Stanley Cup Final"), sources: wiki("1990 Stanley Cup playoffs", "Clarence Campbell Conference", "Prince of Wales Conference") },
     { league: "nhl", from: 1994, to: 2013, label: "16 teams, eight a conference, conference rounds", teams: 16, byes: 0, groups: WEST_EAST, rounds: sevens("Conference Quarterfinals", "Conference Semifinals", "Conference Finals", "Stanley Cup Final"), except: [2005], note: "No playoffs in 2005 (the 2004-05 season was not played).", sources: wiki("1996 Stanley Cup playoffs", "2013 Stanley Cup playoffs") },
     { league: "nhl", from: 2014, to: null, label: "16 teams, eight a conference, division rounds first", teams: 16, byes: 0, groups: WEST_EAST, rounds: sevens("First Round", "Second Round", "Conference Finals", "Stanley Cup Final"), except: [2020, 2021], note: "The first two rounds are played within divisions.", sources: wiki("2014 Stanley Cup playoffs") },
-    { league: "nhl", from: 2020, to: 2020, label: "24 teams: a qualifying round, then 16", teams: 24, byes: 0, groups: WEST_EAST, rounds: [r("Qualifying Round", 5), ...sevens("First Round", "Second Round", "Conference Finals", "Stanley Cup Final")], note: "The top four teams of each conference played a round robin for seeding instead of the qualifying round.", sources: wiki("2020 Stanley Cup playoffs") },
+    { league: "nhl", from: 2020, to: 2020, label: "24 teams: a qualifying round, then 16", teams: 24, byes: 4, groups: WEST_EAST, rounds: [r("Qualifying Round", 5), ...sevens("First Round", "Second Round", "Conference Finals", "Stanley Cup Final")], note: "The top four teams of each conference played a round robin for seeding instead of the qualifying round.", sources: ["https://www.nhl.com/news/nhl-plans-to-return-with-24-team-stanley-cup-playoffs-317031010", ...wiki("2020 Stanley Cup playoffs")] },
     { league: "nhl", from: 2021, to: 2021, label: "16 teams in four divisions", teams: 16, byes: 0, groups: null, rounds: sevens("First Round", "Second Round", "Stanley Cup Semifinals", "Stanley Cup Final"), note: "Four temporary divisions: the semifinals were between division winners, not conferences.", sources: wiki("2021 Stanley Cup playoffs") },
   ],
   nba: [
+    { league: "nba", from: 1975, to: 1976, label: "10 teams, a best-of-three first round", teams: 10, byes: 3, groups: WEST_EAST, rounds: [r("First Round", 3), ...sevens("Conference Semifinals", "Conference Finals", "NBA Finals")], note: "One first-round series per conference. The other three teams in each conference entered in the semifinals.", sources: ["https://www.nba.com/news/history-season-review-1974-75", "https://www.nba.com/news/history-season-review-1975-76", ...wiki("NBA playoffs")] },
     { league: "nba", from: 1977, to: 1983, label: "12 teams, a best-of-three first round", teams: 12, byes: 2, groups: WEST_EAST, rounds: [r("First Round", 3), ...sevens("Conference Semifinals", "Conference Finals", "NBA Finals")], note: "Division winners had a bye.", sources: wiki("NBA playoffs") },
     { league: "nba", from: 1984, to: 2002, label: "16 teams, a best-of-five first round", teams: 16, byes: 0, groups: WEST_EAST, rounds: [r("First Round", 5), ...sevens("Conference Semifinals", "Conference Finals", "NBA Finals")], sources: wiki("NBA playoffs") },
     { league: "nba", from: 2003, to: null, label: "16 teams, best-of-seven throughout", teams: 16, byes: 0, groups: WEST_EAST, rounds: sevens("First Round", "Conference Semifinals", "Conference Finals", "NBA Finals"), note: "Since 2021 a play-in tournament decides the seventh and eighth seeds of each conference.", sources: wiki("NBA playoffs") },
   ],
   mlb: [
+    { league: "mlb", from: 1903, to: 1903, label: "two league champions, a best-of-nine World Series", teams: 2, byes: 0, groups: null, rounds: [r("World Series", 9)], sources: [WORLD_SERIES, ...wiki("1903 World Series")] },
+    { league: "mlb", from: 1905, to: 1918, label: "two league champions, a best-of-seven World Series", teams: 2, byes: 0, groups: null, rounds: [r("World Series", 7)], note: "No World Series was played in 1904.", sources: [WORLD_SERIES, ...wiki("World Series")] },
+    { league: "mlb", from: 1919, to: 1921, label: "two league champions, a best-of-nine World Series", teams: 2, byes: 0, groups: null, rounds: [r("World Series", 9)], sources: [WORLD_SERIES, ...wiki("World Series")] },
+    { league: "mlb", from: 1922, to: 1968, label: "two league champions, a best-of-seven World Series", teams: 2, byes: 0, groups: null, rounds: [r("World Series", 7)], sources: [WORLD_SERIES, ...wiki("World Series")] },
     { league: "mlb", from: 1969, to: 1984, label: "two rounds, a best-of-five league championship series", teams: 4, byes: 0, groups: AL_NL, rounds: [r("League Championship Series", 5), r("World Series", 7)], except: [1981], sources: wiki("Major League Baseball postseason") },
     { league: "mlb", from: 1981, to: 1981, label: "a split season: a division series first", teams: 8, byes: 0, groups: AL_NL, rounds: [r("Division Series", 5), r("League Championship Series", 5), r("World Series", 7)], sources: wiki("Major League Baseball postseason") },
     { league: "mlb", from: 1985, to: 1993, label: "two rounds, a best-of-seven league championship series", teams: 4, byes: 0, groups: AL_NL, rounds: [r("League Championship Series", 7), r("World Series", 7)], sources: wiki("Major League Baseball postseason") },
@@ -136,10 +148,17 @@ const ERAS: Record<League, readonly Era[]> = {
     { league: "nfl", from: 2020, to: null, label: "14 teams, the top seed has a bye", teams: 14, byes: 1, groups: AFC_NFC, rounds: [r("Wild Card", 1), r("Divisional", 1), r("Conference Championship", 1), r("Super Bowl", 1)], sources: wiki("NFL playoffs") },
   ],
   cfl: [
-    { league: "cfl", from: 1996, to: 2026, label: "division semi-finals and finals, with a crossover", teams: 6, byes: 1, groups: ["West", "East"], rounds: [r("Division Semi-Final", 1), r("Division Final", 1), r("Grey Cup", 1)], note: "Three teams of each division qualify and the first-placed team has a bye. A fourth-placed team with a better record than the third-placed team of the other division takes that place (the crossover, since 1996). The league has announced an eight-team format from 2027.", sources: wiki("1996 CFL season", "2012 CFL season", "2019 CFL season", "CFL playoffs") },
+    { league: "cfl", from: 1995, to: 1995, label: "eight teams in North and South divisions", teams: 8, byes: 0, groups: ["North", "South"], rounds: [r("Division Semi-Final", 1), r("Division Final", 1), r("Grey Cup", 1)], note: "Winnipeg, a North Division team, played in the South playoff bracket.", sources: ["https://static.cfl.ca/wp-content/uploads/sites/2/2015/12/02064054/Year-by-Year-part-1.pdf#page=15", ...wiki("1995 CFL season")] },
+    { league: "cfl", from: 1996, to: 2026, except: [2020], label: "division semi-finals and finals, with a crossover", teams: 6, byes: 1, groups: ["West", "East"], rounds: [r("Division Semi-Final", 1), r("Division Final", 1), r("Grey Cup", 1)], note: "Three teams of each division qualify and the first-placed team has a bye. A fourth-placed team with a better record than the third-placed team of the other division takes that place. The 2020 season was cancelled. The league has announced an eight-team format from 2027.", sources: ["https://press.cfl.ca/canadian-football-league-shifts-its-focus-to-2021-and-beyond", ...wiki("1996 CFL season", "2012 CFL season", "2019 CFL season", "CFL playoffs")] },
   ],
   mls: [
-    { league: "mls", from: 2023, to: null, label: "18 teams, nine a conference: a wild card match, then best of three", teams: 18, byes: 7, groups: WEST_EAST, rounds: [r("Wild Card Round", 1), r("Round One", 3), r("Conference Semifinals", 1), r("Conference Finals", 1), r("MLS Cup", 1)], note: "The teams ranked 8th and 9th of each conference play one wild card match (settled by a shoot-out if level); the other seven teams skip it. Round One is a best-of-three series (a game level after play is settled by a shoot-out, and counts as a win); the rest are single matches. Earlier seasons had other formats and are not covered.", sources: wiki("MLS Cup Playoffs", "2024 MLS Cup Playoffs") },
+    { league: "mls", from: 1996, to: 1999, label: "eight teams, two best-of-three rounds", teams: 8, byes: 0, groups: WEST_EAST, rounds: [r("Conference Semifinals", 3), r("Conference Finals", 3), r("MLS Cup", 1)], note: "A shoot-out decided a tied match in either series.", sources: [MLS_GUIDE, ...wiki("MLS Cup Playoffs")] },
+    { league: "mls", from: 2003, to: 2010, label: "eight teams, two-legged conference semifinals", teams: 8, byes: 0, groups: WEST_EAST, rounds: [r("Conference Semifinals", null), r("Conference Finals", 1), r("MLS Cup", 1)], note: "From 2007, wild-card qualifiers could cross to the other conference bracket to balance the field.", sources: [MLS_GUIDE, ...wiki("MLS Cup Playoffs")] },
+    { league: "mls", from: 2011, to: 2011, label: "10 teams, a single-game wild card round", teams: 10, byes: 3, groups: WEST_EAST, rounds: [r("Wild Card Round", 1), r("Conference Semifinals", null), r("Conference Finals", 1), r("MLS Cup", 1)], note: "Six teams qualified directly for the two-legged conference semifinals. Four wild cards played for the other two spots.", sources: [MLS_GUIDE, ...wiki("2011 MLS Cup Playoffs")] },
+    { league: "mls", from: 2012, to: 2014, label: "10 teams, a knockout match in each conference", teams: 10, byes: 3, groups: WEST_EAST, rounds: [r("Knockout Round", 1), r("Conference Semifinals", null), r("Conference Finals", null), r("MLS Cup", 1)], note: "The fourth and fifth seeds in each conference played for a place in the semifinals. The semifinals and conference finals used aggregate goals over two legs.", sources: [MLS_GUIDE, ...wiki("MLS Cup Playoffs")] },
+    { league: "mls", from: 2015, to: 2018, label: "12 teams, two knockout matches in each conference", teams: 12, byes: 2, groups: WEST_EAST, rounds: [r("Knockout Round", 1), r("Conference Semifinals", null), r("Conference Finals", null), r("MLS Cup", 1)], note: "The top two in each conference entered in the semifinals. The semifinals and conference finals used aggregate goals over two legs.", sources: [MLS_GUIDE, ...wiki("MLS Cup Playoffs")] },
+    { league: "mls", from: 2019, to: 2022, except: [2020], label: "14 teams, all single-elimination matches", teams: 14, byes: 1, groups: WEST_EAST, rounds: [r("Round One", 1), r("Conference Semifinals", 1), r("Conference Finals", 1), r("MLS Cup", 1)], note: "Only the first seed in each conference had a bye. The separate 2020 format had an Eastern Conference play-in and is outside this era.", sources: [MLS_GUIDE, ...wiki("MLS Cup Playoffs")] },
+    { league: "mls", from: 2023, to: null, label: "18 teams, nine a conference: a wild card match, then best of three", teams: 18, byes: 7, groups: WEST_EAST, rounds: [r("Wild Card Round", 1), r("Round One", 3), r("Conference Semifinals", 1), r("Conference Finals", 1), r("MLS Cup", 1)], note: "The teams ranked 8th and 9th of each conference play one wild card match (settled by a shoot-out if level); the other seven teams skip it. Round One is a best-of-three series (a game level after play is settled by a shoot-out, and counts as a win); the rest are single matches.", sources: wiki("MLS Cup Playoffs", "2024 MLS Cup Playoffs") },
   ],
   worldcup: [
     { league: "worldcup", from: 1930, to: 1930, label: "four group winners, straight to the semi-finals", teams: 4, byes: 0, groups: null, rounds: [r("Semi-finals", 1), r("Final", 1)], years: [1930], sources: wiki("1930 FIFA World Cup") },

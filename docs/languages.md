@@ -103,6 +103,7 @@ The English name is the key (a round the table does not name keeps its English n
 | League Championship Series | `Série de championnat` | `リーグチャンピオンシップシリーズ` | `Serie de Campeonato de Liga` | `League Championship Series` | `联盟冠军系列赛` | `리그 챔피언십 시리즈` |
 | World Series | `Série mondiale` | `ワールドシリーズ` | `Serie Mundial` | `World Series` | `世界大赛` | `월드 시리즈` |
 | Wild Card Round | `Tour de wild card` | `ワイルドカードラウンド` | `Ronda de comodín` | `Wild-Card-Runde` | `外卡赛` | `와일드카드 라운드` |
+| Knockout Round | `Tour à élimination directe` | `ノックアウトラウンド` | `Ronda eliminatoria` | `K.-o.-Runde` | `淘汰赛` | `녹아웃 라운드` |
 | Round One | `Premier tour` | `1回戦` | `Primera ronda` | `Erste Runde` | `第一轮` | `1라운드` |
 | MLS Cup | `Coupe MLS` | `MLSカップ` | `Copa MLS` | `MLS Cup` | `MLS杯` | `MLS컵` |
 | Wild Card | `Wild card` | `ワイルドカード・プレーオフ` | `Comodín` | `Wild-Card-Runde` | `外卡赛` | `와일드카드 라운드` |

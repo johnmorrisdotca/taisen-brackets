@@ -6,10 +6,15 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Historical NHL formats from 1943 to 1974, the 1975–76 NBA playoffs, the World Series from 1903 to 1968, the CFL's 1995 playoffs and six earlier MLS eras, with league sources in the format tables.
+
 ### Fixed
 
 - `singleElimination` keeps every team when seed numbers are sparse or only some teams have seeds. It creates a third-place match only when both semi-finals are played.
 - The builder's HTML example runs as copied, and its iframe shows the same sample bracket at the correct size. The API link opens the published reference.
+- The CFL format omits the cancelled 2020 season. NHL formats record the 1978 change in preliminary-round qualification and the four qualifying-round byes per conference in 2020.
 
 ### Changed
 

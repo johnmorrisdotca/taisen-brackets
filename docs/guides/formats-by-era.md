@@ -5,7 +5,7 @@ order: 13
 description: A bracket is not the same thing in every year.
 ---
 
-A bracket is not the same thing in every year. The NHL's first round was best of five until 1986; the NFL added a wild-card round; the World Cup has had four different knockouts. `playoffFormat(league, year)` returns the round names, the length of each series, the number of teams and the byes for a season, so a drawing says "Conference Semifinals" and "best of 7" because that is what it was called then.
+Formats change by season. The NHL's first round was best of five from 1980 to 1986, and the NFL added a wild-card round in 1978. `playoffFormat(league, year)` returns the round names, series lengths, team count and byes for a season.
 
 ## Ask for a season
 
@@ -32,7 +32,7 @@ console.log(LEAGUES.join(" ")); // nhl nba mlb nfl cfl mls worldcup
 console.log(playoffEras("nfl").length > 1);
 ```
 
-The year is the year the playoffs are played in, except for the NFL, whose year is its season's: 2024 is the season whose playoffs were played in January and February 2025. Each era was checked against English Wikipedia (facts only, cited in [formats](../formats.md), which is written from the data by `pnpm` script and lists every era).
+Use the year the playoffs were played. For the NFL, use the season year. The 2024 NFL playoffs took place in January and February 2025. The generated [format tables](../formats.md) list the seasons covered and their sources.
 
 ## Use a format to draw
 
