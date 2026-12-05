@@ -6,16 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
-### Added
-
-- Historical NHL playoff formats from 1927 to 1942 and CFL formats from 1958 to 1994 where the two halves had equal bye counts. The format notes describe rounds with mixed series rules.
-- Historical NBA playoff formats from 1947 to 1974 and NFL playoff formats from 1932 to 1969 through the NFL title, with gaps for years with a one-sided tiebreaker.
-
 ## [1.2.0] - 2026-12-06
 
 ### Added
 
 - Historical NHL formats from 1943 to 1974, the 1975–76 NBA playoffs, the World Series from 1903 to 1968, the CFL's 1995 playoffs and six earlier MLS eras, with league sources in the format tables.
+- NBA playoff formats for 1949 and 1951–74, the NFL's title game and conference rounds from 1932 to 1969 (years with a tiebreaker in one half only are left out) and the CFL's from 1973 to 1992 (without 1986) and 1994, from the leagues' own record books.
 - The MLS format from the 2028 playoffs (16 teams, two two-legged rounds). The 2027 Sprint Season has no entry until the league names its rounds.
 
 ### Fixed

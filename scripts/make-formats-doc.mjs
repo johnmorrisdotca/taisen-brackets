@@ -9,7 +9,6 @@ import { LEAGUES, LEAGUE_EMBLEMS, playoffEras } from "../dist/index.js";
 const TITLE = { nhl: "NHL (Stanley Cup playoffs)", nba: "NBA", mlb: "MLB", nfl: "NFL", cfl: "CFL", mls: "MLS", worldcup: "FIFA World Cup" };
 const RECORDS = {
   "media.nhl.com": "NHL playoff formats",
-  "records.nhl.com": "NHL series results",
   "cdn.nba.com": "NBA Guide playoff results",
   "static.www.nfl.com": "NFL Record & Fact Book",
   "www.nhl.com": "NHL Return to Play Plan",
@@ -19,7 +18,6 @@ const RECORDS = {
   "press.cfl.ca": "CFL season cancellation",
 };
 const RECORD_PAGES = {
-  "/news/boston-bruins-ottawa-senators-met-in-first-all-nhl-stanley-cup-final-288501000": "NHL history of the 1927 final",
   "/wp-content/uploads/2026-CFL-Guide.pdf": "CFL standings and results",
   "/league-reports/competition-guidelines/": "2026 MLS competition guidelines",
   "/news/major-league-soccer-announces-2027-sprint-season-schedule": "2027 MLS Sprint Season schedule",
@@ -50,7 +48,7 @@ export function formatsPage() {
     "console.log(format.byes); // 2",
     "```",
     "",
-    "A round's `bestOf` is the length of a uniform best-of series, 1 for single games or `null` for aggregate ties, group play or mixed formats. The notes give the details for mixed rounds. `byes` is the number of teams of each half that skip the first round. With no named halves, twice this value is the total. `groups` names the two halves, left first, or is `null` where the bracket is not split in two. Pass the format itself as `roundNames` to `drawBracket`.",
+    "A round's `bestOf` is the length of the series, 1 for a single game or `null` for rounds such as two-legged ties decided on aggregate. `byes` is the number of teams of each half that skip the first round. `groups` names the two halves, left first, or is `null` where the bracket is not split in two. Pass the format itself as `roundNames` to `drawBracket`.",
     "",
   ];
   for (const league of LEAGUES) {

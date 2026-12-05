@@ -239,7 +239,7 @@ const KO: Words = {
 const ROUNDS: Record<string, readonly [fr: string, ja: string, es: string, de: string, zh: string, ko: string]> = {
   "Round of 32": ["Seizièmes de finale", "ラウンド32", "Dieciseisavos de final", "Sechzehntelfinale", "三十二强", "32강"],
   "Round of 16": ["Huitièmes de finale", "ラウンド16", "Octavos de final", "Achtelfinale", "十六强", "16강"],
-  "Round Robin": ["Tour toutes rondes", "総当たり戦", "Todos contra todos", "Jeder gegen jeden", "循环赛", "리그전"],
+  "Round Robin": ["Tournoi à la ronde", "総当たり戦", "Todos contra todos", "Jeder gegen jeden", "循环赛", "리그전"],
   "Quarter-finals": ["Quarts de finale", "準々決勝", "Cuartos de final", "Viertelfinale", "四分之一决赛", "8강"],
   "Quarterfinals": ["Quarts de finale", "準々決勝", "Cuartos de final", "Viertelfinale", "四分之一决赛", "8강"],
   "Semi-finals": ["Demi-finales", "準決勝", "Semifinales", "Halbfinale", "半决赛", "준결승"],
@@ -256,7 +256,6 @@ const ROUNDS: Record<string, readonly [fr: string, ja: string, es: string, de: s
   "Conference Finals": ["Finales de conférence", "カンファレンス決勝", "Finales de conferencia", "Conference-Finale", "分区决赛", "컨퍼런스 결승"],
   "Stanley Cup Semifinals": ["Demi-finales de la Coupe Stanley", "スタンレー・カップ準決勝", "Semifinales de la Stanley Cup", "Stanley-Cup-Halbfinale", "斯坦利杯半决赛", "스탠리 컵 준결승"],
   "Stanley Cup Final": ["Finale de la Coupe Stanley", "スタンレー・カップ・ファイナル", "Final de la Stanley Cup", "Stanley-Cup-Finale", "斯坦利杯决赛", "스탠리 컵 파이널"],
-  "NBA Semifinals": ["Demi-finales de la NBA", "NBA準決勝", "Semifinales de la NBA", "NBA-Halbfinale", "NBA半决赛", "NBA 준결승"],
   "NBA Finals": ["Finale de la NBA", "NBAファイナル", "Finales de la NBA", "NBA-Finale", "NBA总决赛", "NBA 파이널"],
   "Wild Card Game": ["Match de wild card", "ワイルドカードゲーム", "Juego de comodín", "Wild-Card-Spiel", "外卡赛", "와일드카드 게임"],
   "Wild Card Series": ["Série de wild card", "ワイルドカードシリーズ", "Serie de comodín", "Wild-Card-Serie", "外卡系列赛", "와일드카드 시리즈"],

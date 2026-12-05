@@ -25,12 +25,7 @@ test("the NHL's round names and lengths by era", () => {
   assert.equal(names("nhl", 2021)![2], "Stanley Cup Semifinals");
   assert.equal(T.playoffFormat("nhl", 2005), null, "the 2004-05 season was not played");
   assert.deepEqual(lengths("nhl", 1943), [7, 7]);
-  assert.equal(T.playoffFormat("nhl", 1926), null, "the interleague Cup is outside coverage");
-  assert.deepEqual(T.playoffFormat("nhl", 1928)!.groups, ["Canadian Division", "American Division"]);
-  assert.deepEqual([1928, 1929, 1930, 1931, 1936, 1937, 1938, 1939, 1942].map((year) => lengths("nhl", year)), [
-    [null, null, 5], [null, null, 3], [null, null, 3], [null, null, 5], [null, null, 5], [3, null, 5], [3, null, 5], [3, null, 7], [3, null, 7],
-  ]);
-  assert.equal(T.playoffFormat("nhl", 1942)!.byes, 1);
+  assert.equal(T.playoffFormat("nhl", 1942), null);
   assert.deepEqual(T.playoffFormat("nhl", 1970)!.groups, ["West", "East"]);
   assert.equal(T.playoffFormat("nhl", 1971)!.groups, null);
   assert.match(T.playoffFormat("nhl", 1978)!.note!, /next four teams/);
@@ -57,9 +52,8 @@ test("the NBA, MLB, NFL and CFL by era", () => {
   assert.deepEqual([1970, 1980, 1995, 2020].map((y) => T.playoffFormat("nfl", y)!.byes), [0, 3, 2, 1]);
   assert.deepEqual(names("cfl", 2023), ["Division Semi-Final", "Division Final", "Grey Cup"]);
   assert.equal(T.playoffFormat("cfl", 2020), null);
-  assert.deepEqual([1958, 1964, 1965, 1972, 1973].map((year) => lengths("cfl", year)), [
-    [null, null, 1], [null, null, 1], [1, null, 1], [1, null, 1], [1, 1, 1],
-  ]);
+  for (const year of [1958, 1964, 1965, 1971, 1972]) assert.equal(T.playoffFormat("cfl", year), null, `CFL ${year}`);
+  assert.deepEqual([1973, 1980, 1981, 1992].map((year) => lengths("cfl", year)), [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]);
   assert.equal(names("cfl", 1980)![0], "Conference Semifinals");
   assert.equal(names("cfl", 1981)![0], "Division Semi-Final");
   assert.equal(T.playoffFormat("cfl", 1986), null);
@@ -86,16 +80,15 @@ test("the NBA, MLB, NFL and CFL by era", () => {
   assert.throws(() => T.playoffFormat("xfl" as T.League, 2020), /no format/);
 });
 
-test("early NBA formats include the BAA, the three-division playoffs and the round robin", () => {
-  assert.equal(T.playoffFormat("nba", 1946), null);
-  assert.deepEqual([1947, 1948, 1949, 1950, 1951, 1954, 1955, 1958, 1960, 1961, 1967, 1968, 1974].map((year) => lengths("nba", year)), [
-    [3, null, 7], [3, null, 7], [3, 3, 7], [3, 3, 3, 7], [3, 5, 7], [null, 3, 7], [3, 5, 7], [3, 7, 7], [3, 7, 7], [5, 7, 7], [5, 7, 7], [7, 7, 7], [7, 7, 7],
+test("early NBA formats from 1949 include the round robin of 1954", () => {
+  for (const year of [1946, 1947, 1948, 1950]) assert.equal(T.playoffFormat("nba", year), null, `NBA ${year}`);
+  assert.deepEqual([1949, 1951, 1954, 1955, 1958, 1960, 1961, 1967, 1968, 1974].map((year) => lengths("nba", year)), [
+    [3, 3, 7], [3, 5, 7], [null, 3, 7], [3, 5, 7], [3, 7, 7], [3, 7, 7], [5, 7, 7], [5, 7, 7], [7, 7, 7], [7, 7, 7],
   ]);
-  assert.equal(T.playoffFormat("nba", 1950)!.teams, 12);
   assert.equal(names("nba", 1954)![0], "Round Robin");
   assert.equal(names("nba", 1970)![0], "Division Semifinals");
   assert.equal(names("nba", 1971)![0], "Conference Semifinals");
-  assert.deepEqual([1948, 1953, 1954, 1955, 1966, 1967].map((year) => T.playoffFormat("nba", year)!.byes), [1, 0, 0, 1, 1, 0]);
+  assert.deepEqual([1953, 1954, 1955, 1966, 1967].map((year) => T.playoffFormat("nba", year)!.byes), [0, 0, 1, 1, 0]);
 });
 
 test("early NFL formats end at the league title and omit one-sided tiebreakers", () => {
