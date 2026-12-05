@@ -1,5 +1,5 @@
 // The demo's judo scoreboard, played in a real browser: the state is in the address, the controls change the drawing, both styles and every size draw, and nothing scrolls sideways.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./demo-fixture.mjs";
 
 const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const board = (page) => page.locator("#board-stage > svg");

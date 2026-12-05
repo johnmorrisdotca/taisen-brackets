@@ -25,7 +25,7 @@ Bug reports and ideas go in the
 - **Art and data are shipped only when their licence lets them be**, with the notice kept in `NOTICE.md`. No GPL or LGPL code.
   The demo's flags are made with `pnpm flags` from Hata, and the package ships none.
 - **Needs Node 22 or later**; the tests run the TypeScript source with `node --test`, which needs 22.18 or later.
-- **Ports.** The demo's server is on 7100 and the tests' on 7101 (`scripts/dev.mjs`, `playwright.config.mjs`).
+- **Ports.** Demo tests serve the built site through browser routes. See `AGENTS.md` before starting a local server.
 
 ## Versions and ids
 

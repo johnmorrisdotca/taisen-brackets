@@ -1,5 +1,5 @@
 // The embed page: a page made for an iframe, drawing what its address says and nothing else.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./demo-fixture.mjs";
 
 test("the embed page draws a bracket from its address, with nothing else on the page", async ({ page }) => {
   const errors = [];

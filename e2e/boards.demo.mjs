@@ -1,5 +1,5 @@
 // The demo's broadcast boards, played in a real browser: the state is in the address, every example draws at each width, the size of the board is the one resultsBoardSize says, and nothing scrolls sideways.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./demo-fixture.mjs";
 
 const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const board = (page) => page.locator("#boards-stage > svg");

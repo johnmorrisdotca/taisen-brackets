@@ -1,5 +1,5 @@
 // The demo's medal table, played in a real browser: the state is in the address, the filters change the rows, every size draws, and nothing scrolls sideways.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./demo-fixture.mjs";
 
 const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const table = (page) => page.locator("#medal-stage > svg");

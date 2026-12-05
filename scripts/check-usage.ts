@@ -74,8 +74,9 @@ const serve = async (page: Page, origin: string, folder: string, prefix = ""): P
   });
 };
 
-const opened = async (browser: Browser, run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
-  const context = await browser.newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
+let browser: Promise<Browser> | undefined;
+const opened = async (run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
+  const context = await (await (browser ??= chromium.launch())).newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
@@ -139,7 +140,6 @@ const unpkgAnswer = async (pathname: string): Promise<string | null> => {
 };
 
 const pageOf = (file: string) => readFileSync(file, "utf8");
-const browser = await chromium.launch();
 
 await step("node", () => {
   const out = execFileSync(process.execPath, [join(examples("node"), "server.mjs")], {
@@ -180,79 +180,6 @@ await step("typescript", () => {
   if (!/^true Aurora\nneon$/m.test(run)) throw new Error(`unexpected output: ${run}`);
 });
 
-await step("cdn-jsdelivr", async () => {
-  await opened(browser, async (page) => {
-    await page.route("https://cdn.jsdelivr.net/**", (route) => {
-      const found = /^\/npm\/@johnmorrisdotca\/taisen-brackets(?:@[^/]+)?\/(.+)$/.exec(new URL(route.request().url()).pathname);
-      const file = found ? join(installed, found[1]!) : "";
-      return found && existsSync(file)
-        ? route.fulfill({ body: readFileSync(file), contentType: TYPES[extname(file)] ?? "text/javascript" })
-        : route.fulfill({ status: 404, body: "" });
-    });
-    await page.route("https://page.test/**", (route) =>
-      route.fulfill({ body: pageOf(join(examples(""), "cdn-jsdelivr.html")), contentType: "text/html" }),
-    );
-    await page.goto("https://page.test/");
-    await seesBracket(page);
-  });
-});
-
-await step("cdn-unpkg", async () => {
-  await opened(browser, async (page) => {
-    await page.route("https://unpkg.com/**", async (route) => {
-      const { pathname, searchParams } = new URL(route.request().url());
-      if (!searchParams.has("module")) return route.fulfill({ status: 404, body: "" });
-      const body = await unpkgAnswer(pathname);
-      return body === null
-        ? route.fulfill({ status: 404, body: "" })
-        : route.fulfill({ body, contentType: "text/javascript" });
-    });
-    await page.route("https://page.test/**", (route) =>
-      route.fulfill({ body: pageOf(join(examples(""), "cdn-unpkg.html")), contentType: "text/html" }),
-    );
-    await page.goto("https://page.test/");
-    await seesBracket(page);
-  });
-});
-
-await step("iframe", async () => {
-  if (!existsSync(at("site", "embed.html")))
-    throw new Error("site/ is not built: `pnpm test:usage` builds it");
-  await opened(browser, async (page) => {
-    await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/taisen-brackets");
-    await page.route("https://page.test/**", (route) =>
-      route.fulfill({ body: pageOf(join(examples(""), "iframe.html")), contentType: "text/html" }),
-    );
-    await page.goto("https://page.test/");
-    await seesBracket(page.frameLocator("iframe"));
-  });
-});
-
-// The bundlers and frameworks: built, then opened.
-const { build: viteBuild } = await import("vite");
-const viteApp = async (name: string, plugins: unknown[] = []): Promise<void> => {
-  const dir = examples(name);
-  const out = join(usage, "out", name);
-  await viteBuild({
-    root: dir,
-    plugins: plugins as never[],
-    logLevel: "warn",
-    build: { outDir: out, emptyOutDir: true },
-    base: "./",
-    configFile: false,
-  });
-  await opened(browser, async (page) => {
-    await serve(page, "https://app.test", out);
-    await page.goto("https://app.test/");
-    await seesBracket(page);
-  });
-};
-
-await step("vite", () => viteApp("vite"));
-await step("react", () => viteApp("react"));
-await step("vue", async () => viteApp("vue", [(await import("@vitejs/plugin-vue")).default()]));
-await step("svelte", async () => viteApp("svelte", [(await import("@sveltejs/vite-plugin-svelte")).svelte()]));
-
 await step("react-ssr", async () => {
   const script = join(usage, "ssr-react.tsx");
   writeFileSync(
@@ -276,6 +203,79 @@ await step("react-ssr", async () => {
   if (!html.includes('id="bracket"') || !html.includes("<svg")) throw new Error(`the server render lost the bracket: ${html.slice(0, 200)}`);
 });
 
+await step("cdn-jsdelivr", async () => {
+  await opened(async (page) => {
+    await page.route("https://cdn.jsdelivr.net/**", (route) => {
+      const found = /^\/npm\/@johnmorrisdotca\/taisen-brackets(?:@[^/]+)?\/(.+)$/.exec(new URL(route.request().url()).pathname);
+      const file = found ? join(installed, found[1]!) : "";
+      return found && existsSync(file)
+        ? route.fulfill({ body: readFileSync(file), contentType: TYPES[extname(file)] ?? "text/javascript" })
+        : route.fulfill({ status: 404, body: "" });
+    });
+    await page.route("https://page.test/**", (route) =>
+      route.fulfill({ body: pageOf(join(examples(""), "cdn-jsdelivr.html")), contentType: "text/html" }),
+    );
+    await page.goto("https://page.test/");
+    await seesBracket(page);
+  });
+});
+
+await step("cdn-unpkg", async () => {
+  await opened(async (page) => {
+    await page.route("https://unpkg.com/**", async (route) => {
+      const { pathname, searchParams } = new URL(route.request().url());
+      if (!searchParams.has("module")) return route.fulfill({ status: 404, body: "" });
+      const body = await unpkgAnswer(pathname);
+      return body === null
+        ? route.fulfill({ status: 404, body: "" })
+        : route.fulfill({ body, contentType: "text/javascript" });
+    });
+    await page.route("https://page.test/**", (route) =>
+      route.fulfill({ body: pageOf(join(examples(""), "cdn-unpkg.html")), contentType: "text/html" }),
+    );
+    await page.goto("https://page.test/");
+    await seesBracket(page);
+  });
+});
+
+await step("iframe", async () => {
+  if (!existsSync(at("site", "embed.html")))
+    throw new Error("site/ is not built: `pnpm test:usage` builds it");
+  await opened(async (page) => {
+    await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/taisen-brackets");
+    await page.route("https://page.test/**", (route) =>
+      route.fulfill({ body: pageOf(join(examples(""), "iframe.html")), contentType: "text/html" }),
+    );
+    await page.goto("https://page.test/");
+    await seesBracket(page.frameLocator("iframe"));
+  });
+});
+
+// The bundlers and frameworks: built, then opened.
+const { build: viteBuild } = await import("vite");
+const viteApp = async (name: string, plugins: unknown[] = []): Promise<void> => {
+  const dir = examples(name);
+  const out = join(usage, "out", name);
+  await viteBuild({
+    root: dir,
+    plugins: plugins as never[],
+    logLevel: "warn",
+    build: { outDir: out, emptyOutDir: true },
+    base: "./",
+    configFile: false,
+  });
+  await opened(async (page) => {
+    await serve(page, "https://app.test", out);
+    await page.goto("https://app.test/");
+    await seesBracket(page);
+  });
+};
+
+await step("vite", () => viteApp("vite"));
+await step("react", () => viteApp("react"));
+await step("vue", async () => viteApp("vue", [(await import("@vitejs/plugin-vue")).default()]));
+await step("svelte", async () => viteApp("svelte", [(await import("@sveltejs/vite-plugin-svelte")).svelte()]));
+
 await step("webpack", async () => {
   const { default: webpack } = await import("webpack");
   const dir = examples("webpack");
@@ -293,7 +293,7 @@ await step("webpack", async () => {
   if (stats.hasErrors()) throw new Error(stats.toString({ colors: false, errors: true }));
   const out = join(usage, "out", "webpack");
   writeFileSync(join(out, "index.html"), `<!doctype html><html><body><script src="main.js"></script></body></html>`);
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesBracket(page);
@@ -326,14 +326,15 @@ await step("angular", async () => {
     minify: true,
   });
   writeFileSync(join(out, "index.html"), readFileSync(join(dir, "index.html")));
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesBracket(page);
   });
 });
 
-await browser.close();
+const launched = await browser?.catch(() => undefined);
+await launched?.close();
 
 // 4. The guides and the README hold what was tested, word for word.
 const everything = only.length === 0;

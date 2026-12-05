@@ -1,5 +1,5 @@
 // The builder page: each row of choices redraws the bracket and rewrites the code, the code is the family's embed panel with the call that draws it, and nothing is wider than the screen.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./demo-fixture.mjs";
 
 test("a choice redraws the bracket and rewrites the code", async ({ page }) => {
   const errors = [];

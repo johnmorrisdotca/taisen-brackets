@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./demo-fixture.mjs";
 
 const examples = ["nhl2024", "nhl1984", "nba2024", "nba2024playin", "mlb2022", "mlb2025", "nfl2024", "cfl2024", "mls2024", "poster", "wc2022", "wc1938", "generic32", "twoLegs", "cupGroups", "softballGroups"];
 

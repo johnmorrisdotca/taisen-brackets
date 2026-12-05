@@ -1,6 +1,6 @@
 /* global getComputedStyle */
 // The demo's road look, road to the final, links, path and flags, played in a real browser.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./demo-fixture.mjs";
 
 const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const SPORTS = ["nhl2024", "nba2024", "mlb2022", "nfl2024", "cfl2024", "mls2024", "wc2022", "poster"];

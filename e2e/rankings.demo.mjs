@@ -1,5 +1,5 @@
 // The demo's ranking lists, played in a real browser: the state is in the address, the controls change the drawing, every size and style draws, paging works, and nothing scrolls sideways.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./demo-fixture.mjs";
 
 const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const list = (page) => page.locator("#ranking-stage > svg");

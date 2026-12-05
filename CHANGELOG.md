@@ -10,6 +10,10 @@ All notable changes to this project are written here. The format follows
 
 - `singleElimination` keeps every team when seed numbers are sparse or only some teams have seeds. It creates a third-place match only when both semi-finals are played.
 
+### Changed
+
+- Demo tests serve the same static build as Pages through browser routes. The README check covers JavaScript examples in both sets of guides, and the Node, TypeScript and React server examples can run without a browser.
+
 ## [1.1.0] - 2026-12-06
 
 Two more languages. No drawing in English, French, Japanese, Spanish or German changes.

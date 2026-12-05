@@ -1,5 +1,5 @@
 // The demo's layout switcher, played in a real browser: each layout on the sports that suit it, at a phone's width and a desk's, without scrolling sideways.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./demo-fixture.mjs";
 
 const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const LAYOUTS = [
