@@ -16,11 +16,13 @@ All notable changes to this project are written here. The format follows
 - `singleElimination` keeps every team when seed numbers are sparse or only some teams have seeds. It creates a third-place match only when both semi-finals are played.
 - The builder's HTML example runs as copied, and its iframe shows the same sample bracket at the correct size. The API link opens the published reference.
 - The CFL format omits the cancelled 2020 season. NHL formats record the 1978 change in preliminary-round qualification and the four qualifying-round byes per conference in 2020.
+- `matchupsFromGames` keeps numeric and string team ids distinct and keeps separators inside stage or team ids from merging unrelated games.
 
 ### Changed
 
 - Demo tests serve the same static build as Pages through browser routes. The README check covers JavaScript examples in both sets of guides, and the Node, TypeScript and React server examples can run without a browser.
 - Documentation lists all seven drawing languages and describes the current contributor checks and release workflow.
+- The README keeps its full credits and licence within npm's 64 KiB metadata limit and links to the tested framework examples.
 
 ## [1.1.0] - 2026-12-06
 

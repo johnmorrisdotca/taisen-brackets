@@ -90,7 +90,7 @@ import { describeTie, layoutBracket, voiceOf } from "@johnmorrisdotca/taisen-bra
 
 const final = layoutBracket([{ sides: ["Argentina", "France"], score: [3, 3], extraTime: true, pens: [4, 2] }]).ties[0];
 console.log(final.result.kind, final.result.score.join("-"), final.sides[final.winner].name); // game 3-3 Argentina
-console.log(describeTie(final, voiceOf("en"))); // Argentina 3, France 3 (after extra time, 4–2 on penalties). Winner: Argentina
+console.log(describeTie(final, voiceOf({ locale: "en" }))); // Argentina 3, France 3 (after extra time, 4–2 on penalties). Winner: Argentina
 ```
 
 ## 総当たりの試合

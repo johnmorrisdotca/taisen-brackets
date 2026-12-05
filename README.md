@@ -184,13 +184,6 @@ console.log(svg.startsWith("<svg")); // true
 
 Put the string in a page (`element.innerHTML = svg`), write it to a file, or send it from a server: it is plain SVG, with no script and no network. A tie names its two sides and, when it has been played, its score; which tie feeds which, the rounds, the halves and the champion are worked out from who plays whom.
 
-## Who it is for
-
-- **Sports sites** that show a playoff or a World Cup from the results they already hold, on a server or in the browser.
-- **Anyone with a poster or a social card to make**: the same data draws a wide, a square or a phone-shaped bracket, in a gold-on-navy look, with round flags.
-- **Tournament organisers** who need a bracket for any number of teams, with byes, that fills in as the games are played.
-- **Readers who need more than a picture**: every drawing has a title and a description, and `bracketTable` writes the same bracket as a plain HTML table.
-
 ## Features
 
 - **Ties of every kind**: a single game (with extra time and a shoot-out), a best-of-N series (by games, or by games won), two or more legs added up, and a drawn game replayed. The winner is worked out from the games, or named.
@@ -473,47 +466,7 @@ console.log(drawBracket(ties, options).startsWith("<svg"));
 
 ### In React, Vue, Svelte and Angular
 
-The functions return strings, so any framework can use them. The string is built from your data with every name escaped; do not put untrusted SVG in `mark` or `trophy` without knowing that it is cleaned (it is) and that an image address you pass is loaded by the visitor's browser.
-
-```tsx no-check
-// React
-<div dangerouslySetInnerHTML={{ __html: drawBracket(bracket, { size: "phone" }) }} />
-```
-
-```vue
-<!-- Vue -->
-<template><div v-html="svg" /></template>
-<script setup>
-import { computed } from "vue";
-import { drawBracket } from "@johnmorrisdotca/taisen-brackets";
-const props = defineProps({ ties: Array });
-const svg = computed(() => drawBracket(props.ties, { size: "phone" }));
-</script>
-```
-
-```svelte
-<!-- Svelte -->
-<script>
-  import { drawBracket } from "@johnmorrisdotca/taisen-brackets";
-  export let ties = [];
-  $: svg = drawBracket(ties, { size: "phone" });
-</script>
-{@html svg}
-```
-
-```ts no-check
-// Angular: a component with `svg = drawBracket(this.ties)` and `<div [innerHTML]="svg"></div>`; the string is the package's own, so it is safe to trust.
-import { Component, Input } from "@angular/core";
-import { drawBracket, type Matchup } from "@johnmorrisdotca/taisen-brackets";
-
-@Component({ selector: "app-bracket", standalone: true, template: `<div [innerHTML]="svg"></div>` })
-export class BracketComponent {
-  svg = "";
-  @Input() set ties(value: Matchup[]) {
-    this.svg = drawBracket(value, { size: "phone" });
-  }
-}
-```
+See the [tested framework examples](./docs/guides/frameworks.md) for rendering the SVG string in each framework or on the server.
 
 ### On a server, and as a file
 
@@ -535,7 +488,7 @@ createServer((request, response) => {
 ### In a frame
 
 ```html
-<iframe src="https://johnmorrisdotca.github.io/taisen-brackets/" title="A bracket drawn by Taisen Brackets" loading="lazy" style="width:100%;aspect-ratio:16/9;border:0"></iframe>
+<iframe src="https://johnmorrisdotca.github.io/taisen-brackets/embed.html" title="A bracket drawn by Taisen Brackets" loading="lazy" style="width:100%;aspect-ratio:16/9;border:0"></iframe>
 ```
 
 A page that cannot run script can show the demo in a frame; a page that can should draw the string itself, which needs no network.
@@ -784,7 +737,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) and the [code of conduct](./CODE_OF_CON
 
 ## Credits
 
-The demo's results are real and are credited in [NOTICE.md](./NOTICE.md), which is also where their terms are. The World Cups of 1938 and 2022 are from [The Fjelstul World Cup Database](https://github.com/jfjelstul/worldcup) (© 2023 Joshua C. Fjelstul, Ph.D., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode); the demo's extract and the pictures of those two brackets carry the same licence). The World Cup of 2026 is from [openfootball](https://github.com/openfootball/worldcup) (CC0). The NHL playoffs are from the NHL. The information used for the MLB postseason was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at [www.retrosheet.org](https://www.retrosheet.org). All were read through [spxn.com](https://spxn.com). The round flags are drawn by [Hata](https://github.com/johnmorrisdotca/hata). The formats by era were checked against English Wikipedia (CC BY-SA 4.0; facts only; see [docs/formats.md](./docs/formats.md)).
+The demo's results are real and are credited in [NOTICE.md](./NOTICE.md), which is also where their terms are. The World Cups of 1938 and 2022 are from [The Fjelstul World Cup Database](https://github.com/jfjelstul/worldcup) (© 2023 Joshua C. Fjelstul, Ph.D., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode); the demo's extract and the pictures of those two brackets carry the same licence). The World Cup of 2026 is from [openfootball](https://github.com/openfootball/worldcup) (CC0). The NHL playoffs are from the NHL. The information used for the MLB postseason was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at [www.retrosheet.org](https://www.retrosheet.org). All were read through [spxn.com](https://spxn.com). The round flags are drawn by [Hata](https://github.com/johnmorrisdotca/hata). The [format tables](./docs/formats.md) credit the leagues and English Wikipedia (CC BY-SA 4.0; facts only).
 
 ## Licence
 

@@ -69,6 +69,11 @@ console.log(`${ran} examples run, ${failed} failed`);
 
 // Every export of the package is in the README.
 const readme = pages[0][1];
+const bytes = Buffer.byteLength(readme);
+if (bytes > 64 * 1024) {
+  failed++;
+  console.error(`FAIL the README is ${bytes} bytes; npm's package metadata includes the first 64 KiB`);
+}
 const lib = await import(new URL("../dist/index.js", import.meta.url).href);
 const missing = Object.keys(lib).filter((name) => !readme.includes(`\`${name}`) && !new RegExp(`\\b${name}\\b`).test(readme));
 if (missing.length > 0) {

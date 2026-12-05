@@ -99,7 +99,7 @@ The drawing writes a `<style>` scoped to its own class, in which every colour is
 
 ## Ids and determinism
 
-There is no clock, random number or counter: the same input and options give the same string. The ids (`<title>`, clip paths, symbols) start with a prefix made from a hash of the bracket and the options, or the `id` you give, so two brackets on one page do not share ids.
+The same input and options give the same string. The ids (`<title>`, clip paths, symbols) start with a deterministic prefix. Pass a different `id` for each bracket when you put several inline SVGs on one page.
 
 ## The table
 

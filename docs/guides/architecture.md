@@ -24,7 +24,7 @@ ties ──► matchup.ts ──► seeding.ts ──► layout.ts ──► ren
 
 ## Four rules
 
-1. **Pure and deterministic.** A drawing is a function of its input and options: no clock, no random number, no counter, no DOM. An id inside a drawing comes from a hash of the input, so the same input gives the same string, and two drawings on a page do not share ids. This is why the output can be cached, compared and snapshot-tested.
+1. **Pure and deterministic.** A drawing is a function of its input and options: no clock, no random number, no counter, no DOM. An id inside a drawing comes from a hash of the input, so the same input gives the same string. Give each inline SVG a distinct `id` when you draw several on one page. This is why the output can be cached, compared and snapshot-tested.
 2. **No dependencies, and the plug-ins are functions.** Flags and emblems are not imported: you pass `flags` and `emblems`, plain synchronous functions from a code to an SVG string. The package is as small as it was, and a renderer that throws or returns rubbish draws the fallback instead of failing.
 3. **Everything from outside is made safe on the way in.** Text is escaped. A mark or trophy given as SVG passes `cleanSvg`; an image address passes `safeUrl`; a link passes `safeHref`; an `id` is reduced to letters, digits, `-` and `_`. A new option that reaches the markup has a test with a hostile value (`test/hostile-id.test.ts`).
 4. **Text is estimated, not measured.** The width of a line comes from character classes, not from a font file, so that the string is the same on every machine. A long name is cut with an ellipsis a few percent early or late, and that is the price of the first rule.

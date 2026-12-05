@@ -259,3 +259,18 @@ test("games from a flat list become ties: replays, legs and the third-place matc
   assert.equal(layout.champion!.id, "A");
   assert.throws(() => T.matchupsFromGames([{ stage: "x", home: 1, away: 2, homeScore: 0, awayScore: 0 }], { stages: ["a"] }), /not in stages/);
 });
+
+test("flat games keep the original stage and team identities when grouping ties", () => {
+  const games = [
+    { stage: "round", home: 1, away: "B", homeScore: 2, awayScore: 0 },
+    { stage: "round", home: "1", away: "B", homeScore: 1, awayScore: 0 },
+    { stage: "round", home: "A|B", away: "C", homeScore: 2, awayScore: 0 },
+    { stage: "round", home: "A", away: "B|C", homeScore: 1, awayScore: 0 },
+    { stage: "round|A", home: "B", away: "C", homeScore: 3, awayScore: 0 },
+    { stage: "round", home: "C", away: "A|B", homeScore: 3, awayScore: 0, replay: true },
+  ];
+  const ties = T.matchupsFromGames(games, { stages: ["round", "round|A"] });
+  assert.deepEqual(ties.map((tie) => tie.sides), [[1, "B"], ["1", "B"], ["A|B", "C"], ["A", "B|C"], ["B", "C"]]);
+  assert.deepEqual(ties.map((tie) => tie.round), [1, 1, 1, 1, 2]);
+  assert.deepEqual(ties[2].games?.map((game) => game.score), [[2, 0], [0, 3]]);
+});

@@ -214,8 +214,8 @@ export function matchupsFromGames(games: readonly PlayedGame[], options: GamesOp
   const groups = new Map<string, PlayedGame[]>();
   for (const g of sorted) {
     if (g.stage !== options.third && !options.stages.includes(g.stage)) throw new Error(`taisen-brackets: game stage ${JSON.stringify(g.stage)} is not in stages`);
-    const pair = [String(g.home), String(g.away)].sort().join("|");
-    const key = `${g.stage}|${pair}`;
+    const pair = [g.home, g.away].map((id) => `${typeof id}:${id}`).sort();
+    const key = JSON.stringify([g.stage, ...pair]);
     groups.set(key, [...(groups.get(key) ?? []), g]);
   }
   const out: Matchup[] = [];
