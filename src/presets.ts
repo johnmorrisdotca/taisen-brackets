@@ -32,7 +32,7 @@ export type League = "nhl" | "nba" | "mlb" | "nfl" | "cfl" | "mls" | "worldcup";
 export interface PlayoffRound {
   /** The round's name as the league calls it. */
   name: string;
-  /** The length of the series, or 1 for a single game; null when the round is two legs or a group stage. */
+  /** The length of a uniform best-of series, or 1 for single games. Null for aggregate ties, group play or mixed formats. */
   bestOf: number | null;
 }
 
@@ -60,7 +60,7 @@ export interface PlayoffFormat {
   rounds: PlayoffRound[];
   /** How many teams start the bracket, or null where it varies. */
   teams: number | null;
-  /** The number of teams of each half that skip the first round. */
+  /** First-round byes per half. With no named halves, twice this value is the total. */
   byes: number;
   /** The names of the two halves, left first, or null where the bracket is not split in two. */
   groups: readonly [string, string] | null;
@@ -103,10 +103,17 @@ const WEST_EAST = ["Western", "Eastern"] as const;
 const AL_NL = ["American League", "National League"] as const;
 const AFC_NFC = ["AFC", "NFC"] as const;
 const NHL_GUIDE = "https://media.nhl.com/site/asset/public/ext/2023-24/2024StanleyCupFinal.pdf";
+const NHL_EARLY_FORMATS = "https://media.nhl.com/site/asset/public/ext/2024-25/2025StanleyCupPlayoffs_1stRound.pdf#page=9";
+const CFL_GUIDE = "https://static.cfl.ca/wp-content/uploads/2026-CFL-Guide.pdf";
 const WORLD_SERIES = "https://www.mlb.com/postseason/history/world-series";
 const MLS_GUIDE = "https://images.mlssoccer.com/image/upload/fl_attachment/prd-league/kzljpdojkdudarjxclg3.pdf#page=186";
 const ERAS: Record<League, readonly Era[]> = {
   nhl: [
+    { league: "nhl", from: 1927, to: 1928, label: "six teams, with divisional paths to the final", teams: 6, byes: 1, groups: ["Canadian Division", "American Division"], rounds: [r("Quarterfinals", null), r("Semifinals", null), r("Stanley Cup Final", 5)], note: "The top team in each division skipped the quarterfinals. Both early rounds were two-game total-goals series. The 1927 final ended with two wins and two ties.", sources: [NHL_EARLY_FORMATS, "https://www.nhl.com/news/boston-bruins-ottawa-senators-met-in-first-all-nhl-stanley-cup-final-288501000"] },
+    { league: "nhl", from: 1929, to: 1930, label: "six teams, with interdivision series", teams: 6, byes: 1, groups: null, rounds: [r("Quarterfinals", null), r("Semifinals", null), r("Stanley Cup Final", 3)], note: "The division winners skipped the quarterfinals and met in a best-of-five semifinal. The second- and third-place teams met their counterparts in two-game total-goals quarterfinals. Those winners met in a best-of-three semifinal.", sources: [NHL_EARLY_FORMATS, "https://records.nhl.com/playoff-summary/series-results?season=19291930"] },
+    { league: "nhl", from: 1931, to: 1936, label: "six teams, with total-goals ties and a best-of-five final", teams: 6, byes: 1, groups: null, rounds: [r("Quarterfinals", null), r("Semifinals", null), r("Stanley Cup Final", 5)], note: "The division winners skipped the quarterfinals and met in a best-of-five semifinal. The two quarterfinals and the other semifinal were two-game total-goals series.", sources: [NHL_EARLY_FORMATS, "https://records.nhl.com/playoff-summary/series-results?season=19301931"] },
+    { league: "nhl", from: 1937, to: 1938, label: "six teams, with best-of-three quarterfinals", teams: 6, byes: 1, groups: null, rounds: [r("Quarterfinals", 3), r("Semifinals", null), r("Stanley Cup Final", 5)], note: "The division winners skipped the quarterfinals and met in a best-of-five semifinal. The quarterfinal winners met in a best-of-three semifinal.", sources: [NHL_EARLY_FORMATS, "https://records.nhl.com/playoff-summary/series-results?season=19371938"] },
+    { league: "nhl", from: 1939, to: 1942, label: "six teams from one league table", teams: 6, byes: 1, groups: null, rounds: [r("Quarterfinals", 3), r("Semifinals", null), r("Stanley Cup Final", 7)], note: "The top two teams skipped the quarterfinals and met in a best-of-seven semifinal. The third team played the fourth, and the fifth played the sixth, in best-of-three quarterfinals. The winners met in a best-of-three semifinal.", sources: [NHL_EARLY_FORMATS] },
     { league: "nhl", from: 1943, to: 1967, label: "four teams in the Original Six era", teams: 4, byes: 0, groups: null, rounds: sevens("Semifinals", "Stanley Cup Final"), sources: [`${NHL_GUIDE}#page=270`, ...wiki("Stanley Cup playoffs")] },
     { league: "nhl", from: 1968, to: 1970, label: "eight teams, four per division", teams: 8, byes: 0, groups: ["West", "East"], rounds: sevens("Quarterfinals", "Semifinals", "Stanley Cup Final"), sources: [`${NHL_GUIDE}#page=270`, ...wiki("1968 Stanley Cup playoffs")] },
     { league: "nhl", from: 1971, to: 1974, label: "eight teams with interdivision semifinals", teams: 8, byes: 0, groups: null, rounds: sevens("Quarterfinals", "Semifinals", "Stanley Cup Final"), sources: [`${NHL_GUIDE}#page=270`, `${NHL_GUIDE}#page=271`, ...wiki("1971 Stanley Cup playoffs")] },
@@ -148,6 +155,12 @@ const ERAS: Record<League, readonly Era[]> = {
     { league: "nfl", from: 2020, to: null, label: "14 teams, the top seed has a bye", teams: 14, byes: 1, groups: AFC_NFC, rounds: [r("Wild Card", 1), r("Divisional", 1), r("Conference Championship", 1), r("Super Bowl", 1)], sources: wiki("NFL playoffs") },
   ],
   cfl: [
+    { league: "cfl", from: 1958, to: 1964, label: "six teams, with total-points series in both halves", teams: 6, byes: 1, groups: ["West", "East"], rounds: [r("Division Semi-Final", null), r("Division Final", null), r("Grey Cup", 1)], note: "The East semi-final was one game and the West semi-final was a two-game total-points series. The East final used two-game total points and the West final was best of three.", sources: [`${CFL_GUIDE}#page=193`] },
+    { league: "cfl", from: 1965, to: 1971, label: "single-game semi-finals and multi-game finals", teams: 6, byes: 1, groups: ["West", "East"], rounds: [r("Conference Semifinals", 1), r("Conference Finals", null), r("Grey Cup", 1)], note: "The West switched to a single-game semi-final in 1965. The East final used two-game total points and the West final was best of three.", sources: [`${CFL_GUIDE}#page=193`, `${CFL_GUIDE}#page=194`] },
+    { league: "cfl", from: 1972, to: 1972, label: "the West final switches to one game", teams: 6, byes: 1, groups: ["West", "East"], rounds: [r("Conference Semifinals", 1), r("Conference Finals", null), r("Grey Cup", 1)], note: "The East final was still a two-game total-points series.", sources: [`${CFL_GUIDE}#page=194`] },
+    { league: "cfl", from: 1973, to: 1980, label: "three teams per conference, all single games", teams: 6, byes: 1, groups: ["West", "East"], rounds: [r("Conference Semifinals", 1), r("Conference Finals", 1), r("Grey Cup", 1)], sources: [`${CFL_GUIDE}#page=194`, `${CFL_GUIDE}#page=195`] },
+    { league: "cfl", from: 1981, to: 1992, except: [1986], label: "three teams per division, all single games", teams: 6, byes: 1, groups: ["West", "East"], rounds: [r("Division Semi-Final", 1), r("Division Final", 1), r("Grey Cup", 1)], note: "The East and West became divisions in 1981. In 1986 the East had a two-game total-points final and no semi-final, while four teams played in the West.", sources: [`${CFL_GUIDE}#page=195`, `${CFL_GUIDE}#page=196`] },
+    { league: "cfl", from: 1994, to: 1994, label: "four teams per division, all single games", teams: 8, byes: 0, groups: ["West", "East"], rounds: [r("Division Semi-Final", 1), r("Division Final", 1), r("Grey Cup", 1)], sources: [`${CFL_GUIDE}#page=196`] },
     { league: "cfl", from: 1995, to: 1995, label: "eight teams in North and South divisions", teams: 8, byes: 0, groups: ["North", "South"], rounds: [r("Division Semi-Final", 1), r("Division Final", 1), r("Grey Cup", 1)], note: "Winnipeg, a North Division team, played in the South playoff bracket.", sources: ["https://static.cfl.ca/wp-content/uploads/sites/2/2015/12/02064054/Year-by-Year-part-1.pdf#page=15", ...wiki("1995 CFL season")] },
     { league: "cfl", from: 1996, to: 2026, except: [2020], label: "division semi-finals and finals, with a crossover", teams: 6, byes: 1, groups: ["West", "East"], rounds: [r("Division Semi-Final", 1), r("Division Final", 1), r("Grey Cup", 1)], note: "Three teams of each division qualify and the first-placed team has a bye. A fourth-placed team with a better record than the third-placed team of the other division takes that place. The 2020 season was cancelled. The league has announced an eight-team format from 2027.", sources: ["https://press.cfl.ca/canadian-football-league-shifts-its-focus-to-2021-and-beyond", ...wiki("1996 CFL season", "2012 CFL season", "2019 CFL season", "CFL playoffs")] },
   ],

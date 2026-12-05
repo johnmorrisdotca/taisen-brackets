@@ -25,7 +25,12 @@ test("the NHL's round names and lengths by era", () => {
   assert.equal(names("nhl", 2021)![2], "Stanley Cup Semifinals");
   assert.equal(T.playoffFormat("nhl", 2005), null, "the 2004-05 season was not played");
   assert.deepEqual(lengths("nhl", 1943), [7, 7]);
-  assert.equal(T.playoffFormat("nhl", 1942), null);
+  assert.equal(T.playoffFormat("nhl", 1926), null, "the interleague Cup is outside coverage");
+  assert.deepEqual(T.playoffFormat("nhl", 1928)!.groups, ["Canadian Division", "American Division"]);
+  assert.deepEqual([1928, 1929, 1930, 1931, 1936, 1937, 1938, 1939, 1942].map((year) => lengths("nhl", year)), [
+    [null, null, 5], [null, null, 3], [null, null, 3], [null, null, 5], [null, null, 5], [3, null, 5], [3, null, 5], [3, null, 7], [3, null, 7],
+  ]);
+  assert.equal(T.playoffFormat("nhl", 1942)!.byes, 1);
   assert.deepEqual(T.playoffFormat("nhl", 1970)!.groups, ["West", "East"]);
   assert.equal(T.playoffFormat("nhl", 1971)!.groups, null);
   assert.match(T.playoffFormat("nhl", 1978)!.note!, /next four teams/);
@@ -53,6 +58,16 @@ test("the NBA, MLB, NFL and CFL by era", () => {
   assert.deepEqual([1970, 1980, 1995, 2020].map((y) => T.playoffFormat("nfl", y)!.byes), [0, 3, 2, 1]);
   assert.deepEqual(names("cfl", 2023), ["Division Semi-Final", "Division Final", "Grey Cup"]);
   assert.equal(T.playoffFormat("cfl", 2020), null);
+  assert.deepEqual([1958, 1964, 1965, 1972, 1973].map((year) => lengths("cfl", year)), [
+    [null, null, 1], [null, null, 1], [1, null, 1], [1, null, 1], [1, 1, 1],
+  ]);
+  assert.equal(names("cfl", 1980)![0], "Conference Semifinals");
+  assert.equal(names("cfl", 1981)![0], "Division Semi-Final");
+  assert.equal(T.playoffFormat("cfl", 1986), null);
+  assert.equal(T.playoffFormat("cfl", 1992)!.byes, 1);
+  assert.equal(T.playoffFormat("cfl", 1993), null);
+  assert.equal(T.playoffFormat("cfl", 1994)!.byes, 0);
+  assert.equal(T.playoffFormat("cfl", 1994)!.teams, 8);
   assert.deepEqual(T.playoffFormat("cfl", 1995)!.groups, ["North", "South"]);
   assert.deepEqual(names("mls", 2024), ["Wild Card Round", "Round One", "Conference Semifinals", "Conference Finals", "MLS Cup"]);
   assert.deepEqual(lengths("mls", 2024), [1, 3, 1, 1, 1]);
@@ -89,8 +104,7 @@ test("every era names every round and cites its sources over HTTPS", () => {
     assert.ok(eras.length > 0);
     for (const era of eras) {
       assert.ok(era.rounds.length > 0 && era.rounds.every((r) => r.name.length > 0));
-      assert.ok(era.sources.every((url) => url.startsWith("https://")), `${league} ${era.from}`);
-      assert.ok(era.sources.some((url) => url.startsWith("https://en.wikipedia.org/wiki/")), `${league} ${era.from}`);
+      assert.ok(era.sources.length > 0 && era.sources.every((url) => url.startsWith("https://")), `${league} ${era.from}`);
     }
   }
 });

@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Historical NHL playoff formats from 1927 to 1942 and CFL formats from 1958 to 1994 where the two halves had equal bye counts. The format notes describe rounds with mixed series rules.
+
 ## [1.2.0] - 2026-12-06
 
 ### Added

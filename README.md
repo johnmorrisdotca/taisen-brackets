@@ -564,17 +564,17 @@ console.log(svg.includes('lang="nl"')); // true
 
 | League | Covered | Rounds in the latest era |
 | --- | --- | --- |
-| NHL | 1943 on (no playoffs in 2005) | First Round, Second Round, Conference Finals, Stanley Cup Final |
+| NHL | 1927 on (no playoffs in 2005) | First Round, Second Round, Conference Finals, Stanley Cup Final |
 | NBA | 1975 on | First Round, Conference Semifinals, Conference Finals, NBA Finals |
 | MLB | 1903 on (no World Series in 1904 or postseason in 1994) | Wild Card Series, Division Series, League Championship Series, World Series |
 | NFL | 1970 on, with 1982 as its own | Wild Card, Divisional, Conference Championship, Super Bowl |
-| CFL | 1995–2026 (no season in 2020) | Division Semi-Final, Division Final, Grey Cup |
+| CFL | 1958–2026, with gaps | Division Semi-Final, Division Final, Grey Cup |
 | MLS | 1996–99, 2003–19, 2021–26 and 2028 on (none for 2000–02, 2020 or the 2027 Sprint Season) | First Round (two legs), Quarterfinals (two legs), Semifinals, MLS Cup |
 | FIFA World Cup | every edition with a knockout, 1930 to 2026 (1950 had none) | Round of 32 (2026), Round of 16, Quarter-finals, Semi-finals, Final |
 | Judo (IJF rules of 21 January 2026) | any weight category: `judoBracket` with the quarter-final repechage or a direct knockout | Round of N … Final, repechage, two bronze medal contests |
 | Any other | single elimination for any number of teams | Round of N … Final |
 
-Each era was checked against English Wikipedia (facts only; the articles are cited in [docs/formats.md](./docs/formats.md)). The year is the year the playoffs are played in, except for the NFL, whose year is its season's, so 2024 is the season whose playoffs were played in January and February 2025. A season did something of its own (a strike, a pandemic) has its own entry, and a later one is not covered until it is checked.
+League records and other sources are cited by era in [docs/formats.md](./docs/formats.md). Use the playoff year, except for the NFL. Its 2024 season ended with the playoffs in January and February 2025.
 
 ## Theming
 

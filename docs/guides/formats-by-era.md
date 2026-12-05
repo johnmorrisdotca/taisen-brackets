@@ -34,6 +34,8 @@ console.log(playoffEras("nfl").length > 1);
 
 Use the year the playoffs were played. For the NFL, use the season year. The 2024 NFL playoffs took place in January and February 2025. The generated [format tables](../formats.md) list the seasons covered and their sources.
 
+A round's `bestOf` is `null` for aggregate ties, group play or mixed formats. Read the format's `note` for the series rules when they differ within a round.
+
 ## Use a format to draw
 
 Give the format as `roundNames` and the rounds are named for the era; the halves are named for the conferences when the teams carry a `group` that splits them.
