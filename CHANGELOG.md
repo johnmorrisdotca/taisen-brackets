@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `singleElimination` keeps every team when seed numbers are sparse or only some teams have seeds. It creates a third-place match only when both semi-finals are played.
+
 ## [1.1.0] - 2026-12-06
 
 Two more languages. No drawing in English, French, Japanese, Spanish or German changes.

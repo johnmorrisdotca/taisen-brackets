@@ -36,7 +36,7 @@ export function standardSeeds(size: number): number[] {
  * ```
  */
 export interface SingleEliminationOptions {
-  /** Add a third-place match between the losing semi-finalists. Default false. */
+  /** Add a third-place match when both semi-finals are played. Default false. */
   thirdPlace?: boolean;
   /** The ids of the ties are `${prefix}1-1`, `${prefix}1-2`… (round, then place in the round). Default "R". */
   prefix?: string;
@@ -44,8 +44,9 @@ export interface SingleEliminationOptions {
 
 /**
  * The matchups of a single-elimination bracket for any number of teams, seeded in the standard way: the top seeds meet
- * the lowest first, and when the number is not a power of two the top seeds have byes. The teams are in seed order
- * (or carry a `seed`). No tie has a result yet; fill the results in and call `advanceWinners` to carry them forward.
+ * the lowest first, and when the number is not a power of two the top seeds have byes. If every team has a `seed`,
+ * the teams are sorted by it. Otherwise the input order is used. No tie has a result yet; fill the results in and call
+ * `advanceWinners` to carry them forward.
  *
  * @param teams - The teams, best seed first.
  * @param options - A third-place match, and a prefix for the ties' ids.
@@ -67,12 +68,11 @@ export function singleElimination(teams: readonly Team[], options: SingleElimina
   const size = slots.length;
   const rounds = Math.log2(size);
   const prefix = options.prefix ?? "R";
-  const teamAt = (seed: number): Team | null => seeded.find((t) => t.seed === seed) ?? null;
   const matchups: Matchup[] = [];
   type Node = { team: Team } | { tie: string };
   const node = (round: number, k: number): Node => {
     if (round === 1) {
-      const a = teamAt(slots[2 * k]), b = teamAt(slots[2 * k + 1]);
+      const a = seeded[slots[2 * k] - 1], b = seeded[slots[2 * k + 1] - 1];
       if (a && !b) return { team: a };
       if (b && !a) return { team: b };
       const id = `${prefix}1-${k + 1}`;
@@ -87,9 +87,9 @@ export function singleElimination(teams: readonly Team[], options: SingleElimina
     return { tie: id };
   };
   node(rounds, 0);
-  if (options.thirdPlace && rounds >= 2) {
-    const semis = matchups.filter((m) => m.round === rounds - 1).map((m) => m.id!);
-    matchups.push({ id: `${prefix}3rd`, round: rounds, third: true, sides: [null, null], feeds: [semis[0] ?? null, semis[1] ?? null] });
+  if (options.thirdPlace && count >= 4) {
+    const [left, right] = matchups.filter((m) => m.round === rounds - 1);
+    matchups.push({ id: `${prefix}3rd`, round: rounds, third: true, sides: [null, null], feeds: [left.id!, right.id!] });
   }
   return { teams: seeded, matchups };
 }

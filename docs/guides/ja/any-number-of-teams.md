@@ -21,7 +21,7 @@ console.log(matchups.map((m) => m.id).join(" ")); // R1-2 R2-1 R1-4 R2-2 R3-1 R3
 console.log(drawBracket({ teams, matchups }, { seeds: true }).includes("TBD")); // true
 ```
 
-まだ決まっていない側は「TBD」と描かれます。チームのリストはシード順として扱われます。チームを自分で配置したいときは、`standardSeeds(size)` が 1 回戦の並びを返します。
+まだ決まっていない側は「TBD」と描かれます。全チームに `seed` を指定するとシード番号順に並びます。一部のチームだけに指定する場合や指定しない場合は、上位シードから順にチームを並べてください。シード番号に欠番があっても、すべてのチームが組み合わせに入ります。`thirdPlace` で3位決定戦が追加されるのは、準決勝の敗者が2チームいる場合です。チームを自分で配置したいときは、`standardSeeds(size)` が 1 回戦の並びを返します。
 
 ```js
 import { standardSeeds } from "@johnmorrisdotca/taisen-brackets";

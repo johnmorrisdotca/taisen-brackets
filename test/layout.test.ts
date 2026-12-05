@@ -207,6 +207,27 @@ test("standard seeding keeps the top seeds apart until late", () => {
   assert.deepEqual(T.standardSeeds(5), T.standardSeeds(8));
 });
 
+test("sparse seeds sort the teams without leaving gaps, and partial seeds preserve input order", () => {
+  const teams = [
+    { id: "C", name: "C", seed: 7 },
+    { id: "A", name: "A", seed: 2 },
+    { id: "D", name: "D", seed: 11 },
+    { id: "B", name: "B", seed: 4 },
+  ];
+  const explicit = T.singleElimination(teams);
+  assert.deepEqual(explicit.teams.map((team) => team.seed), [2, 4, 7, 11]);
+  assert.deepEqual(explicit.matchups.slice(0, 2).map((tie) => tie.sides), [["A", "D"], ["B", "C"]]);
+  const partial = T.singleElimination([teams[0], { id: "A", name: "A" }, teams[2], teams[3]]);
+  assert.deepEqual(partial.matchups.slice(0, 2).map((tie) => tie.sides), [["C", "B"], ["A", "D"]]);
+});
+
+test("a three-team bracket has only one semi-final loser and omits a third-place match", () => {
+  const teams = ["A", "B", "C"].map((id) => ({ id, name: id }));
+  const { matchups } = T.singleElimination(teams, { thirdPlace: true });
+  assert.equal(matchups.length, 2);
+  assert.ok(matchups.every((tie) => !tie.third));
+});
+
 test("advanceWinners carries a winner into the next tie and a loser into the third-place match", () => {
   const { teams, matchups } = T.singleElimination(Array.from({ length: 4 }, (_, i) => ({ id: `S${i + 1}`, name: `S${i + 1}` })), { thirdPlace: true });
   const played = matchups.map((m) => (m.round === 1 ? { ...m, score: [2, 0] as const } : m));

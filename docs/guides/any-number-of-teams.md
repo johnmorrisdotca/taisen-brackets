@@ -21,7 +21,7 @@ console.log(matchups.map((m) => m.id).join(" ")); // R1-2 R2-1 R1-4 R2-2 R3-1 R3
 console.log(drawBracket({ teams, matchups }, { seeds: true }).includes("TBD")); // true
 ```
 
-A side that is not known yet is drawn "TBD". The list of teams is taken in seed order. `standardSeeds(size)` returns the order of the first round if you want to place the teams yourself.
+A side that is not known yet is drawn "TBD". Give every team a `seed` to sort by seed, or list the teams in order from highest to lowest seed. Even if seed numbers have gaps, every team gets a place in the bracket. `thirdPlace` adds a match only when there are two semi-final losers. `standardSeeds(size)` returns the order of the first round if you want to place the teams yourself.
 
 ```js
 import { standardSeeds } from "@johnmorrisdotca/taisen-brackets";
