@@ -10,6 +10,8 @@ const TITLE = { nhl: "NHL (Stanley Cup playoffs)", nba: "NBA", mlb: "MLB", nfl: 
 const RECORDS = {
   "media.nhl.com": "NHL playoff formats",
   "records.nhl.com": "NHL series results",
+  "cdn.nba.com": "NBA Guide playoff results",
+  "static.www.nfl.com": "NFL Record & Fact Book",
   "www.nhl.com": "NHL Return to Play Plan",
   "www.mlb.com": "MLB World Series history",
   "images.mlssoccer.com": "MLS playoff formats",

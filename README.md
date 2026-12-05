@@ -565,9 +565,9 @@ console.log(svg.includes('lang="nl"')); // true
 | League | Covered | Rounds in the latest era |
 | --- | --- | --- |
 | NHL | 1927 on (no playoffs in 2005) | First Round, Second Round, Conference Finals, Stanley Cup Final |
-| NBA | 1975 on | First Round, Conference Semifinals, Conference Finals, NBA Finals |
+| NBA | 1947 on | First Round, Conference Semifinals, Conference Finals, NBA Finals |
 | MLB | 1903 on (no World Series in 1904 or postseason in 1994) | Wild Card Series, Division Series, League Championship Series, World Series |
-| NFL | 1970 on, with 1982 as its own | Wild Card, Divisional, Conference Championship, Super Bowl |
+| NFL | 1932 on, with gaps before 1970 | Wild Card, Divisional, Conference Championship, Super Bowl |
 | CFL | 1958–2026, with gaps | Division Semi-Final, Division Final, Grey Cup |
 | MLS | 1996–99, 2003–19, 2021–26 and 2028 on (none for 2000–02, 2020 or the 2027 Sprint Season) | First Round (two legs), Quarterfinals (two legs), Semifinals, MLS Cup |
 | FIFA World Cup | every edition with a knockout, 1930 to 2026 (1950 had none) | Round of 32 (2026), Round of 16, Quarter-finals, Semi-finals, Final |

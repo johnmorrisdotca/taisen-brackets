@@ -41,7 +41,6 @@ test("the NBA, MLB, NFL and CFL by era", () => {
   assert.deepEqual(lengths("nba", 1990), [5, 7, 7, 7]);
   assert.deepEqual(lengths("nba", 2010), [7, 7, 7, 7]);
   assert.deepEqual(lengths("nba", 1980), [3, 7, 7, 7]);
-  assert.equal(T.playoffFormat("nba", 1960), null);
   assert.deepEqual(lengths("nba", 1975), [3, 7, 7, 7]);
   assert.deepEqual([1975, 1976, 1977].map((y) => T.playoffFormat("nba", y)!.byes), [3, 3, 2]);
   assert.deepEqual(names("mlb", 2022), ["Wild Card Series", "Division Series", "League Championship Series", "World Series"]);
@@ -85,6 +84,30 @@ test("the NBA, MLB, NFL and CFL by era", () => {
   assert.equal(T.playoffFormat("mls", 2028)!.groups, null);
   assert.deepEqual([1996, 2012, 2019].map((y) => T.playoffFormat("cfl", y)!.teams), [6, 6, 6]);
   assert.throws(() => T.playoffFormat("xfl" as T.League, 2020), /no format/);
+});
+
+test("early NBA formats include the BAA, the three-division playoffs and the round robin", () => {
+  assert.equal(T.playoffFormat("nba", 1946), null);
+  assert.deepEqual([1947, 1948, 1949, 1950, 1951, 1954, 1955, 1958, 1960, 1961, 1967, 1968, 1974].map((year) => lengths("nba", year)), [
+    [3, null, 7], [3, null, 7], [3, 3, 7], [3, 3, 3, 7], [3, 5, 7], [null, 3, 7], [3, 5, 7], [3, 7, 7], [3, 7, 7], [5, 7, 7], [5, 7, 7], [7, 7, 7], [7, 7, 7],
+  ]);
+  assert.equal(T.playoffFormat("nba", 1950)!.teams, 12);
+  assert.equal(names("nba", 1954)![0], "Round Robin");
+  assert.equal(names("nba", 1970)![0], "Division Semifinals");
+  assert.equal(names("nba", 1971)![0], "Conference Semifinals");
+  assert.deepEqual([1948, 1953, 1954, 1955, 1966, 1967].map((year) => T.playoffFormat("nba", year)!.byes), [1, 0, 0, 1, 1, 0]);
+});
+
+test("early NFL formats end at the league title and omit one-sided tiebreakers", () => {
+  assert.equal(T.playoffFormat("nfl", 1931), null);
+  assert.deepEqual(names("nfl", 1932), ["NFL Playoff Game"]);
+  assert.deepEqual(names("nfl", 1933), ["NFL Championship"]);
+  assert.deepEqual(names("nfl", 1950), ["Conference Playoffs", "NFL Championship"]);
+  assert.deepEqual(T.playoffFormat("nfl", 1950)!.groups, ["American Conference", "National Conference"]);
+  for (const year of [1941, 1943, 1947, 1952, 1957, 1958, 1965]) assert.equal(T.playoffFormat("nfl", year), null, `NFL ${year}`);
+  assert.deepEqual(names("nfl", 1966), ["NFL Championship"]);
+  assert.deepEqual(names("nfl", 1969), ["Conference Championships", "NFL Championship"]);
+  assert.equal(names("nfl", 1970)!.at(-1), "Super Bowl");
 });
 
 test("the World Cup's knockout by edition, and no format for a year with no tournament", () => {
