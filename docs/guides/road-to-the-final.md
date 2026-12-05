@@ -58,7 +58,7 @@ console.log(chart.table().includes("<td>Semi-final</td>")); // true
 
 ## Sizes and words
 
-`size` is `wide`, `square`, `card` or `phone`, as for a bracket. `roundNames` names the rounds as a bracket's does (a list, or a format from `playoffFormat`), and `locale` writes the words and the round names in English, French, Japanese, Spanish or German. `labels` replaces any word.
+`size` is `wide`, `square`, `card` or `phone`, as for a bracket. `roundNames` names the rounds as a bracket's does (a list, or a format from `playoffFormat`), and `locale` writes the words and the round names in any [supported language](languages-and-accessibility.md). `labels` replaces any word.
 
 ```js
 import { ROAD_THEMES, roadToFinal } from "@johnmorrisdotca/taisen-brackets";

@@ -17,7 +17,7 @@ Other libraries draw brackets. This page says what each one's own README and pac
 | Sizes made for a poster, a square card, a phone | yes | | | a swipeable mobile view | mobile tuning | |
 | Themes | light, dark, a poster look, CSS custom properties | CSS variables | a theme object | custom classes | sizes, margins, fonts | CSS |
 | Accessible table of the same data | yes | | | | | |
-| Formats of the leagues by era | NHL, NBA, MLB, NFL, CFL, World Cup | | | | | |
+| Formats of the leagues by era | NHL, NBA, MLB, NFL, CFL, MLS, World Cup | | | | | |
 | Licence | MIT | MIT in its README, ISC in its npm metadata | LGPL-2.1 on its repository page, ISC in its npm metadata | MIT | MIT | MIT |
 
 Where a README and a package's metadata disagree on the licence (two of them do), the table says both; read the repository's licence file before reusing any of them. Taisen takes no code from any of them.

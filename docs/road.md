@@ -52,7 +52,7 @@ A group match is the same without `round`; its words under the score are left ou
 | `winner` | `auto` (the default): the side that won each match is brighter and the other's mark and number are quiet; the winner of a shoot-out wins. `none` draws both alike. |
 | `codes` | Write the opponent's three letters under its mark. On by default. |
 | `endnote` | A line at the foot: a source, a credit, "Made-up results". |
-| `locale`, `words`, `teamName` | The language (`en`, `fr`, `ja`, `es`, `de` or a `defineLocale`), any word replaced, and a team's name in the language, as for `drawBracket`. |
+| `locale`, `words`, `teamName` | The language (`en`, `fr`, `ja`, `es`, `de`, `zh-Hans`, `ko` or a locale from `defineLocale`), any word replaced, and a team's name in the language, as for `drawBracket`. |
 | `theme`, `background`, `id`, `className` | The look (`auto`, `light`, `dark`, `poster`, `none`), a transparent drawing, the prefix of the ids, extra classes; as for `drawBracket`. |
 | `flags`, `markShape` | The renderer for a team's `flag` code, and `round` or `square` marks; as for `drawBracket`. |
 

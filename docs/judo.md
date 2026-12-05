@@ -79,7 +79,7 @@ console.log(judoPodium(advanceWinners(matchups)).gold); // null
 
 So there are two repechage contests (`stage: "repechage"`, fed by the losers of one table's quarter-finals) and two bronze medal contests (`stage: "bronze"`, fed by a repechage winner and the other table's semi-final loser), drawn together under the tree, with their own heading, and the table says "Loser of …". `advanceWinners` fills them as the results come in. With `system: "direct"` there are none: the two losing semi-finalists are the bronze medallists. `judoPodium(input)` gives `{ gold, silver, bronze }` (the bronze medallists of the contests that are decided) from either.
 
-`judoCategoryLabel({ sex, weight }, locale)` is the heading: "Men -66 kg", "Mujeres -48 kg", and in Japanese the form that language writes. `JUDO_WEIGHT_CLASSES` lists the senior classes (men -60, -66, -73, -81, -90, -100, +100; women -48, -52, -57, -63, -70, -78, +78 kilograms, 2.2.1 of the Sport and Organisation Rules). The round names are the generic ones (Round of 32, Round of 16, Quarter-finals, Semi-finals, Final) in the five languages.
+`judoCategoryLabel({ sex, weight }, locale)` is the heading: "Men -66 kg", "Mujeres -48 kg", and in Japanese the form that language writes. `JUDO_WEIGHT_CLASSES` lists the senior classes (men -60, -66, -73, -81, -90, -100, +100; women -48, -52, -57, -63, -70, -78, +78 kilograms, 2.2.1 of the Sport and Organisation Rules). The round names are the generic ones (Round of 32, Round of 16, Quarter-finals, Semi-finals, Final) in the seven languages.
 
 The competition systems were read in the Sport and Organisation Rules of March 2023 (2.5); the Refereeing Rules of January 2026 hold the scoring only.
 
@@ -122,7 +122,7 @@ The options: `size` (`tv` 1920 by 1080, `tablet` 1280 by 800, `tablet-tall` 800 
 
 <p align="center"><picture><img alt="A judo scoreboard on a tablet held upright, in the light, at the end of a contest: the white athlete over the clock strip over the blue athlete, the white athlete's panel framed in gold with one ippon, and the foot reading Winner, Daiki Hoshino, ippon." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-board-tall-light.webp" width="300"></picture><br><em>A tablet held upright, at the end of a contest.</em></p>
 
-A state that cannot happen (two ippon, a third waza-ari, a clock that is not `m:ss`, a bad size or style) is a `RangeError` that names it. `describeJudoContest(contest)` is the sentence the drawing's description carries. The words (Osaekomi, Shido, Mat 1, Contest G-24, the coach line, the title) are in the five languages.
+A state that cannot happen (two ippon, a third waza-ari, a clock that is not `m:ss`, a bad size or style) is a `RangeError` that names it. `describeJudoContest(contest)` is the sentence the drawing's description carries. The words (Osaekomi, Shido, Mat 1, Contest G-24, the coach line, the title) are in the seven languages.
 
 ## The contest card and the mat queue board
 

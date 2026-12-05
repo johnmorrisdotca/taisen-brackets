@@ -58,7 +58,7 @@ console.log(chart.table().includes("<td>Semi-final</td>")); // true
 
 ## サイズと言葉
 
-`size` はトーナメント表と同じ `wide`、`square`、`card`、`phone` です。`roundNames` はトーナメント表と同じようにラウンドに名前を付けます（リスト、または `playoffFormat` のフォーマット）。`locale` は言葉とラウンド名を英語、フランス語、日本語、スペイン語、ドイツ語で書きます。`labels` で任意の語を置き換えられます。
+`size` はトーナメント表と同じ `wide`、`square`、`card`、`phone` です。`roundNames` はトーナメント表と同じようにラウンドに名前を付けます（リスト、または `playoffFormat` のフォーマット）。`locale` は言葉とラウンド名を[対応する言語](languages-and-accessibility.md)で書きます。`labels` で任意の語を置き換えられます。
 
 ```js
 import { ROAD_THEMES, roadToFinal } from "@johnmorrisdotca/taisen-brackets";

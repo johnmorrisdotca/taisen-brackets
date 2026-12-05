@@ -18,7 +18,18 @@ test("a choice redraws the bracket and rewrites the code", async ({ page }) => {
   await page.locator('[data-choice="background"] button[data-value="ice"]').click();
   await expect(page.locator('#embed-panel [part="code"]')).toContainText('"background": "ice"');
   await page.locator('#embed-panel button[data-kind="html"]').click();
-  await expect(page.locator('#embed-panel [part="code"]')).toContainText("drawBracket(ties");
+  await expect(page.locator('#embed-panel [part="code"]')).toContainText("singleElimination(teams)");
+  await page.locator('[data-choice="layout"] button[data-value="shields"]').click();
+  await page.locator('#embed-panel button[data-kind="iframe"]').click();
+  const stage = page.locator('[data-testid="stage"] > svg');
+  const frame = page.locator('#embed-panel [part="preview"] iframe');
+  const embedded = page.frameLocator('#embed-panel [part="preview"] iframe').locator("#bracket > svg");
+  await expect(frame).toBeAttached();
+  await expect(embedded).toBeAttached();
+  const [width, height] = (await stage.getAttribute("viewBox")).split(" ").slice(2).map(Number);
+  await expect(frame).toHaveAttribute("width", String(Math.round(width)));
+  await expect(frame).toHaveAttribute("height", String(Math.ceil(height)));
+  expect(await embedded.evaluate((svg) => svg.outerHTML)).toBe(await stage.evaluate((svg) => svg.outerHTML));
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -36,7 +47,7 @@ test("nothing the builder had before the shared panel is gone: the six rows, The
   await expect(panel.locator('[part="size-button"]').first()).toBeHidden();
   await expect(panel.locator('[part="preview"] svg')).toHaveCount(1);
   await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
-  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", "embed.html?look=road&theme=light&size=wide");
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", "embed.html?look=road&theme=light&size=wide&teams=8&layout=tree&background=none");
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/index.html");
   await expect(panel.locator('[part="credits"]')).toContainText("Taisen Brackets");
   await expect(page.getByRole("link", { name: "Getting started" })).toBeVisible();

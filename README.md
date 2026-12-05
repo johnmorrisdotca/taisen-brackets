@@ -3,7 +3,7 @@
 <h1 align="center">Taisen Brackets <sub>対戦</sub></h1>
 
 <p align="center"><strong>Knockout brackets as SVG, from a list of ties.</strong><br>
-Give it the games, series, two-legged ties or replays of a tournament and it works out the rounds, the halves, the byes and who feeds whom, then draws the bracket: two halves that meet at the final, or one tree left to right, wide, square or tall for a phone, in light, dark or a gold-on-navy poster look, with each team's logo or round flag, the champion in the centre, and a table for readers the drawing does not serve. NHL, NBA, MLB, NFL, CFL, MLS and World Cup formats by era, in English, French, Japanese, Spanish and German. One function, no dependencies.</p>
+Give it the games, series, two-legged ties or replays of a tournament and it works out the rounds, the halves, the byes and who feeds whom, then draws the bracket: two halves that meet at the final, or one tree left to right, wide, square or tall for a phone, in light, dark or a gold-on-navy poster look, with each team's logo or round flag, the champion in the centre, and a table for readers the drawing does not serve. NHL, NBA, MLB, NFL, CFL, MLS and World Cup formats by era, in seven languages. One function, no dependencies.</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/taisen-brackets/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/taisen-brackets/actions/workflows/ci.yml/badge.svg"></a>
@@ -126,7 +126,7 @@ Wide, square, a card for a post and a tall one for a phone, in light, dark or a 
 
 ## Layouts
 
-`layout` draws the same ties another way: the default, `"tree"`, is the bracket above; the others are `"rows"`, `"shields"`, `"update"`, `"columns"`, `"playin"`, `"series"`, `"groups"` and `"picture"` (the postseason picture: logo tiles with their seeds, the result beside each pair, the length of each series under its column). Each takes the `background`, both looks, the four sizes, the five languages, `href` links, seeds, codes, flags and logos, and a team with no picture is its tile. [docs/layouts.md](./docs/layouts.md) has the options and what each needs.
+`layout` draws the same ties another way: the default, `"tree"`, is the bracket above; the others are `"rows"`, `"shields"`, `"update"`, `"columns"`, `"playin"`, `"series"`, `"groups"` and `"picture"` (the postseason picture: logo tiles with their seeds, the result beside each pair, the length of each series under its column). Each takes the `background`, both looks, the four sizes, the seven languages, `href` links, seeds, codes, flags and logos, and a team with no picture is its tile. [docs/layouts.md](./docs/layouts.md) has the options and what each needs.
 
 ## Backgrounds
 
@@ -215,7 +215,7 @@ Put the string in a page (`element.innerHTML = svg`), write it to a file, or sen
 - **Formats by era**: NHL, NBA, MLB, NFL, CFL, MLS and FIFA World Cup round names, series lengths and byes.
 - **Seven languages**: English, French, Japanese, Spanish, German, Simplified Chinese and Korean, for every word the drawing, the tooltips, the description and the table write, with the football terms of each language; countries named by `Intl` from their ISO code; numbers and dates by `Intl`. Add a language of your own.
 - **Deterministic**: no clock, no random number, no counter; the same input gives the same string, and ids come from a hash of the input.
-- **No dependencies**, ESM with types, about 140 kB packed.
+- **No dependencies**, ESM with types, about 260 KiB packed.
 
 ## Every way to use it
 
@@ -225,7 +225,7 @@ Guides: [script tag](./docs/guides/html-and-cdn.md), [Vite and webpack](./docs/g
 
 ## Guides
 
-Eighteen guides, each with a Japanese twin in [`docs/guides/ja/`](./docs/guides/ja/), written for someone using the package and published as the [documentation site](https://johnmorrisdotca.github.io/taisen-brackets/docs/) with the reference for every export. Every example is run against the built package, and `pnpm docs:check` holds the guides, the reference and the examples together. The ways in (a script tag, Vite and webpack, React, Vue, Svelte, Angular, an iframe, TypeScript and Node) are under "Every way to use it" above; the rest are here.
+Eighteen guides, each with a Japanese twin in [`docs/guides/ja/`](./docs/guides/ja/), are published on the [documentation site](https://johnmorrisdotca.github.io/taisen-brackets/docs/) with the reference for every export. `pnpm docs:check` checks the guides, API reference and runnable examples against the built package. The ways in (a script tag, Vite and webpack, React, Vue, Svelte, Angular, an iframe, TypeScript and Node) are under "Every way to use it" above; the rest are here.
 
 | Guide | What it is for |
 | --- | --- |
@@ -233,10 +233,10 @@ Eighteen guides, each with a Japanese twin in [`docs/guides/ja/`](./docs/guides/
 | [Ties and results](./docs/guides/ties-and-results.md) | A game, a series, two legs, a replay, a shoot-out; a flat list of games; reading a result yourself. |
 | [A bracket for any number of teams](./docs/guides/any-number-of-teams.md) | `singleElimination`, seeds and byes, carrying results forward, naming the tree yourself. |
 | [Layouts, looks and backgrounds](./docs/guides/layouts-and-looks.md) | Size and shape, theme, the road look, nine layouts and twenty-five backgrounds. |
-| [Formats by era](./docs/guides/formats-by-era.md) | The NHL, NBA, MLB, NFL, CFL, MLS and World Cup rounds of any season. |
+| [Formats by era](./docs/guides/formats-by-era.md) | The NHL, NBA, MLB, NFL, CFL, MLS and World Cup rounds in the seasons covered. |
 | [Marks, flags, the champion and its trophy](./docs/guides/marks-flags-and-trophies.md) | Your marks, safe by construction; flags and emblems as plug-ins; links on boxes. |
 | [The road to the final](./docs/guides/road-to-the-final.md) | The two finalists and the way each came, from a tournament or from two paths. |
-| [Languages and accessibility](./docs/guides/languages-and-accessibility.md) | Five languages and your own; what a screen reader gets. |
+| [Languages and accessibility](./docs/guides/languages-and-accessibility.md) | Seven languages and your own; what a screen reader gets. |
 | [Judo, rankings, medals and boards](./docs/guides/judo-rankings-and-boards.md) | The other graphics around a tournament. |
 | [Architecture](./docs/guides/architecture.md) | The pipeline and the four rules, and the checks that keep them true. |
 | [Troubleshooting](./docs/guides/troubleshooting.md) | The tree is wrong, a score is the wrong way round, a flag does not appear. |
@@ -768,7 +768,7 @@ Taisen Brackets is one of forty-one packages, each made for the same site, each 
 pnpm install
 pnpm check        # lint, type-check, tests, build, and the packed package installed and run
 pnpm test:readme  # the README's and the docs' examples, run against the built package
-pnpm dev          # the demo on http://127.0.0.1:7100/ (this package's block of ports is 7100 to 7199)
+pnpm test:usage   # the usage examples against the packed package
 pnpm test:demo    # the demo, played in a real browser at a phone's and a desk's width
 ```
 

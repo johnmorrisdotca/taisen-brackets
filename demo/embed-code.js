@@ -36,7 +36,7 @@ export function tournament(T, count) {
 const ties = "// `ties` is your list of games: [{ sides: [\"A\", \"B\"], score: [2, 1] }, ...]";
 
 /**
- * The code for one of the ways a page is made. `call` is a whole working call (the package's own functions and a tournament played out); the others draw `ties`, your list of games.
+ * The module and HTML examples draw the builder's tournament. The framework components draw the caller's list of ties.
  *
  * @param {string} kind `module`, `html`, `react`, `vue`, `angular` or `svelte`.
  * @param {{ teams: { name: string }[]; results: Record<string, number[]> }} played The tournament the call plays out.
@@ -47,7 +47,9 @@ export function embedCode(kind, played, options) {
   const json = JSON.stringify(options);
   switch (kind) {
     case "module":
-      return `import { advanceWinners, drawBracket, singleElimination } from "${PACKAGE}";
+    case "html": {
+      const from = kind === "module" ? PACKAGE : `https://cdn.jsdelivr.net/npm/${PACKAGE}@1/dist/index.js`;
+      const call = `import { advanceWinners, drawBracket, singleElimination } from "${from}";
 
 const teams = ${JSON.stringify(played.teams.map((team) => team.name))}.map((name, i) => ({ id: \`T\${i + 1}\`, name }));
 // The scores of the ties, by id; later ties fill in from the winners.
@@ -59,13 +61,11 @@ for (let round = 0; round < 6; round += 1) matchups = advanceWinners(withResults
 
 const svg = drawBracket({ teams, matchups: withResults(matchups) }, ${JSON.stringify(options, null, 2)});
 document.querySelector("#bracket").innerHTML = svg;`;
-    case "html":
-      return `<div id="bracket"></div>
+      return kind === "module" ? call : `<div id="bracket"></div>
 <script type="module">
-  import { drawBracket } from "https://cdn.jsdelivr.net/npm/${PACKAGE}@1/+esm";
-  ${ties}
-  document.querySelector("#bracket").innerHTML = drawBracket(ties, ${json});
+${call}
 </script>`;
+    }
     case "react":
       return `import { drawBracket } from "${PACKAGE}";
 
@@ -119,9 +119,12 @@ export class BracketComponent {
   }
 }
 
-/** The address of the embed page for the choices it reads (`look`, `theme` and `size`; it draws a sample knockout). */
+/** The address of the embed page for the builder's sample knockout. */
 export function frameQuery(state) {
-  return new URLSearchParams({ look: state.look, theme: state.theme, size: state.size }).toString();
+  return new URLSearchParams({
+    look: state.look, theme: state.theme, size: state.size,
+    teams: state.teams, layout: state.layout, background: state.background,
+  }).toString();
 }
 
 /** The `iframe` way. `width` and `height` are the drawn bracket's own, from its `viewBox`; `preview` writes the address as the page sees it. */

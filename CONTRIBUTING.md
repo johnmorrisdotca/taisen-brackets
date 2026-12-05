@@ -65,6 +65,6 @@ New visual feature (a layout, a background, a bracket style)? Update the README 
 ## Releasing
 
 Maintainers bump the version in `package.json` and in `src/version.ts`, move *Unreleased* to the new version in
-`CHANGELOG.md`, dated, push, wait for CI and tag `vX.Y.Z`, the same as `package.json`'s version. The Release workflow
-(`.github/workflows/release.yml`) checks and builds the package, attaches the tarball to a GitHub release and publishes it to
+`CHANGELOG.md`, date it and push to `main`. After CI passes, John runs **Actions → Release → Run workflow** from `main`.
+The Release workflow (`.github/workflows/release.yml`) checks and builds the package, creates the version tag, attaches the tarball to a GitHub release and publishes it to
 npm by trusted publishing, with provenance and no token. A version already on npm is not published again.

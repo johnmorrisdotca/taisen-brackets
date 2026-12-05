@@ -9,10 +9,12 @@ All notable changes to this project are written here. The format follows
 ### Fixed
 
 - `singleElimination` keeps every team when seed numbers are sparse or only some teams have seeds. It creates a third-place match only when both semi-finals are played.
+- The builder's HTML example runs as copied, and its iframe shows the same sample bracket at the correct size. The API link opens the published reference.
 
 ### Changed
 
 - Demo tests serve the same static build as Pages through browser routes. The README check covers JavaScript examples in both sets of guides, and the Node, TypeScript and React server examples can run without a browser.
+- Documentation lists all seven drawing languages and describes the current contributor checks and release workflow.
 
 ## [1.1.0] - 2026-12-06
 

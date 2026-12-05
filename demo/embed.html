@@ -13,14 +13,19 @@
     <style>
       html, body { margin: 0; background: transparent; }
       body { padding: 4px; line-height: 0; }
+      body.builder { padding: 0; }
       #bracket svg { display: block; width: 100%; height: auto; }
     </style>
   </head>
   <body>
-    <div id="bracket" role="img" aria-label="A knockout bracket"></div>
+    <div id="bracket"></div>
     <script type="module">
-      import { drawBracket } from "./dist/index.js";
-      const OPTIONS = { look: ["classic", "road"], theme: ["auto", "light", "dark", "poster"], locale: ["en", "fr", "ja", "es", "de", "zh-Hans", "ko"], size: ["wide", "square", "card", "phone"] };
+      import { advanceWinners, drawBracket, LOCALE_CODES, singleElimination } from "./dist/index.js";
+      import { CHOICES, tournament } from "./embed-code.js";
+      const OPTIONS = {
+        look: CHOICES.look.values, theme: CHOICES.theme.values, locale: LOCALE_CODES,
+        size: CHOICES.size.values, layout: CHOICES.layout.values, background: CHOICES.background.values,
+      };
       const MATCHUPS = [
         { sides: ["Aurora", "Harbour"], score: [2, 1], date: "2026-06-01" },
         { sides: ["Cascade", "Delta"], score: [0, 1], date: "2026-06-01" },
@@ -37,11 +42,15 @@
         for (const [name, values] of Object.entries(OPTIONS)) if (values.includes(query.get(name))) options[name] = query.get(name);
         const title = query.get("title");
         if (title !== null && title.length <= 120) options.title = title;
-        if (options.locale) document.documentElement.lang = options.locale;
+        if (options.background === "none") delete options.background;
+        const teams = query.get("teams");
+        const fromBuilder = CHOICES.teams.values.includes(teams);
+        if (fromBuilder && options.look === "road") options.seeds = true;
+        document.documentElement.lang = options.locale ?? "en";
+        document.body.classList.toggle("builder", fromBuilder);
         try {
-          const target = document.getElementById("bracket");
-          target.innerHTML = drawBracket(MATCHUPS, options);
-          target.setAttribute("aria-label", title ?? "A knockout bracket");
+          const input = fromBuilder ? tournament({ advanceWinners, singleElimination }, Number(teams)) : MATCHUPS;
+          document.getElementById("bracket").innerHTML = drawBracket(input, options);
           tell({ taisen: "load" });
         } catch (error) {
           tell({ taisen: "error", reason: error instanceof Error ? error.message : String(error) });

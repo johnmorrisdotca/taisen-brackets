@@ -224,7 +224,7 @@ The postseason picture: the two halves mirrored toward the final in the middle (
 - **The length of a series** comes from each matchup's `bestOf` (the longest in the round): 3, 5 and 7 for baseball, 1 for a round of single games. A round whose ties give none says nothing under its name. `roundLabels: false` leaves the names out.
 - **What a box says depends on its room**: "CLE wins" over "3–2", then the same smaller, then the score alone, then the tiles alone; the tiles never overlap the text. Sizes: 4, 6, 8 or more clubs a side, byes, a lone final, and the four sizes. On a tall page (`phone`, `card`) a pair is two tiles side by side with the result under them, and the half at the bottom faces the final.
 - **Light and dark** follow the page, as in every look; `styleScope` and `bracketStyle` write the rules once for a desk's drawing and a phone's.
-- The words are the language's: `pictureWins` (`{team} wins {score}`) and `bestOf`, in the five languages.
+- The words are the language's: `pictureWins` (`{team} wins {score}`) and `bestOf`, in the seven languages.
 
 ```js
 import { drawBracket, playoffFormat } from "@johnmorrisdotca/taisen-brackets";
