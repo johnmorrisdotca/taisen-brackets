@@ -273,7 +273,7 @@ const ROUNDS: Record<string, readonly [fr: string, ja: string, es: string, de: s
   "Conference Playoffs": ["Barrages de conférence", "カンファレンス・プレーオフ", "Desempates de conferencia", "Conference-Entscheidungsspiele", "联合会加赛", "컨퍼런스 타이브레이크 경기"],
   "Conference Championship": ["Finale de conférence", "カンファレンス・チャンピオンシップ", "Campeonato de conferencia", "Conference Championship", "联合会冠军赛", "컨퍼런스 챔피언십"],
   "Conference Championships": ["Finales de conférence", "カンファレンス・チャンピオンシップ", "Campeonatos de conferencia", "Conference Championships", "联合会冠军赛", "컨퍼런스 챔피언십"],
-  "NFL Championship": ["Championnat de la NFL", "NFL選手権", "Campeonato de la NFL", "NFL-Meisterschaft", "NFL冠军赛", "NFL 챔피언십"],
+  "NFL Championship": ["Championnat de la NFL", "NFLチャンピオンシップ", "Campeonato de la NFL", "NFL-Meisterschaft", "NFL冠军赛", "NFL 챔피언십"],
   "Super Bowl": ["Super Bowl", "スーパーボウル", "Super Bowl", "Super Bowl", "超级碗", "슈퍼볼"],
   "Division Semi-Final": ["Demi-finale de division", "ディビジョン準決勝", "Semifinal de división", "Division-Halbfinale", "赛区半决赛", "디비전 준결승"],
   "Division Final": ["Finale de division", "ディビジョン決勝", "Final de división", "Division-Finale", "赛区决赛", "디비전 결승"],
