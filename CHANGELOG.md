@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-06
+
 ### Added
 
 - Historical NHL formats from 1943 to 1974, the 1975–76 NBA playoffs, the World Series from 1903 to 1968, the CFL's 1995 playoffs and six earlier MLS eras, with league sources in the format tables.
