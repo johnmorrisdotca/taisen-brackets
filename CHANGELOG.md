@@ -6,6 +6,20 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
+Two more languages. No drawing in English, French, Japanese, Spanish or German changes.
+
+### Added
+
+- **Simplified Chinese (`zh-Hans`) and Korean (`ko`)**: every word the drawings, the tooltips, the descriptions and the tables write, and every round name of every league and era. `zh`, `zh-CN` and `zh-SG` give Simplified Chinese. The football rounds, extra time, the shoot-out and the replay follow the Chinese and Korean Wikipedia articles on the World Cups of 2022, 2026 and 1938, read on 2026-12-06; the leagues' rounds and the judo terms are each language's sports usage. Neither language has been read by a native speaker yet: the least sure terms are listed in `docs/languages.md`.
+- The home nations (`GB-ENG`, `GB-SCT`, `GB-WLS`, `GB-NIR`) have Chinese and Korean names; other countries come from `Intl` as before.
+- The demo's language buttons, the embed page's `locale` and the World Cup titles of the demo examples have both languages.
+
+### Changed
+
+- Capitals are not applied to Chinese or Korean text, as for Japanese.
+
 ## [1.0.0] - 2026-12-03
 
 This is the first stable version. From here the package follows semantic versioning: a patch fixes (and names a fix that changes how a drawing comes out), a minor adds leagues, eras, layouts, looks, languages, exports and options (and lists a format or a word corrected from its source), and a major removes an id or an export or breaks the API, an option's values or the `--tb-*` custom properties. Ids are permanent: a league id, a layout, a look, a theme, a size, a background preset, a language code, an emblem id and every export are not renamed so that they stop working. To keep a bracket drawn exactly as it is, pin an exact version: old versions stay on npm and on the CDN.

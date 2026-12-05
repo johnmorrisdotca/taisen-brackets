@@ -5,7 +5,7 @@ import * as T from "../src/index.ts";
 import { wellFormed } from "./helpers.ts";
 
 const data = build(T);
-const CODES = ["en", "fr", "ja", "es", "de"] as const;
+const CODES = ["en", "fr", "ja", "es", "de", "zh-Hans", "ko"] as const;
 
 /** What each example's data says, pinned: the champion, the final's score, how many teams and ties, and how it is drawn. */
 const PINS = [

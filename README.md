@@ -213,7 +213,7 @@ Put the string in a page (`element.innerHTML = svg`), write it to a file, or sen
 - **Rankings and medals**: `rankingList` draws a ranking from your data, text first, with flags, clubs, points and movement; `rankingNumberOnes`, `rankingEntryList` and `rankingMatchup` draw cards; `medalTable` ranks countries gold first or by the total, with shared ranks and `tallyMedals` to add medals up ([rankings](./docs/rankings.md), [medals](./docs/medals.md)).
 - **Broadcast boards**: `resultsBoard`, `boutBoard` and `broadcastMedalTable`, each a standalone SVG to place over a picture, in three looks and with no mark of any games ([docs/broadcast.md](./docs/broadcast.md)).
 - **Formats by era**: NHL, NBA, MLB, NFL, CFL, MLS and FIFA World Cup round names, series lengths and byes.
-- **Five languages**: English, French, Japanese, Spanish and German, for every word the drawing, the tooltips, the description and the table write, with the football terms of each language; countries named by `Intl` from their ISO code; numbers and dates by `Intl`. Add a language of your own.
+- **Seven languages**: English, French, Japanese, Spanish, German, Simplified Chinese and Korean, for every word the drawing, the tooltips, the description and the table write, with the football terms of each language; countries named by `Intl` from their ISO code; numbers and dates by `Intl`. Add a language of your own.
 - **Deterministic**: no clock, no random number, no counter; the same input gives the same string, and ids come from a hash of the input.
 - **No dependencies**, ESM with types, about 140 kB packed.
 
@@ -571,7 +571,7 @@ Everything is exported from `@johnmorrisdotca/taisen-brackets`; the layout part 
 
 ## Languages
 
-A World Cup is read in many languages, so every text the package writes (the round names, the notes, the champion's label, the table's headers, the accessible description, the numbers and the dates) has a table of words in English, French, Japanese, Spanish and German. Pass `locale`:
+A World Cup is read in many languages, so every text the package writes (the round names, the notes, the champion's label, the table's headers, the accessible description, the numbers and the dates) has a table of words in English, French, Japanese, Spanish, German, Simplified Chinese and Korean. Pass `locale`:
 
 ```js
 import { countryName, describeBracket } from "@johnmorrisdotca/taisen-brackets";
@@ -581,17 +581,19 @@ const matchups = [{ sides: ["ARG", "FRA"], score: [3, 3], extraTime: true, pens:
 // A country's name in the language comes from Intl, by its ISO code: no list of names to write.
 const teamName = (team, locale) => team.region && countryName(team.region, locale);
 
-for (const locale of ["en", "fr", "ja", "es", "de"]) console.log(describeBracket({ matchups, teams }, { locale, teamName }));
+for (const locale of ["en", "fr", "ja", "es", "de", "zh-Hans", "ko"]) console.log(describeBracket({ matchups, teams }, { locale, teamName }));
 // 2 teams, 1 round. Final: Argentina 3, France 3 (after extra time, 4–2 on penalties). Winner: Argentina. Champion: Argentina.
 // 2 équipes, 1 tour. Finale : Argentine 3, France 3 (après prolongation, 4–2 aux tirs au but). Vainqueur : Argentine. Champion : Argentine.
 // 2チーム、1ラウンド。決勝：アルゼンチン 3–3 フランス（延長戦、PK戦 4–2）。勝者：アルゼンチン。優勝：アルゼンチン。
 // 2 equipos, 1 ronda. Final: Argentina 3, Francia 3 (tras la prórroga, 4–2 en los penales). Ganador: Argentina. Campeón: Argentina.
 // 2 Teams, 1 Runde. Finale: Argentinien 3, Frankreich 3 (nach Verlängerung, 4:2 im Elfmeterschießen). Sieger: Argentinien. Turniersieger: Argentinien.
+// 2支队伍，1轮。决赛：阿根廷 3–3 法国（加时赛后，点球大战 4–2）。胜者：阿根廷。冠军：阿根廷。
+// 2개 팀, 1라운드. 결승: 아르헨티나 3–3 프랑스 (연장전 끝에, 승부차기 4–2). 승자: 아르헨티나. 우승: 아르헨티나.
 ```
 
 <p align="center"><img alt="The same bracket, the World Cup of 2022 on a phone's layout, in English, French, Japanese, Spanish and German side by side: the rounds, the notes, the label under the champion and the names of the countries are each in their language." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/languages-wc2022.webp" width="900"></p>
 
-- `locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"`, or a `Locale` you made with `defineLocale`. It sets the words, the names of the rounds, the `lang` of the `<svg>` and of the `<table>`, the digits and the dates (`Intl`), and capitals by the language's rules (not for Japanese).
+- `locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"`, `"zh-Hans"` (also `zh`, `zh-CN`, `zh-SG`), `"ko"`, or a `Locale` you made with `defineLocale`. It sets the words, the names of the rounds, the `lang` of the `<svg>` and of the `<table>`, the digits and the dates (`Intl`), and capitals by the language's rules (not for Japanese, Chinese or Korean).
 - Team names come from a team's `names`, the option `teamName(team, locale)` or `countryName("DE", locale)`; `words` replaces any string of any language; `defineLocale("nl", { words: { champion: "Kampioen" } })` fills what you leave out from English. [Languages and accessibility](./docs/guides/languages-and-accessibility.md) has each.
 
 ```js
@@ -651,7 +653,7 @@ The drawings are tested byte for byte, so a release that changes one says so. If
 - Text is measured by an estimate from character classes, not a font file, so that the string is the same on every machine; a long name is cut with an ellipsis a few percent early or late.
 - A series with no `bestOf` and no winner is not decided, whatever the games won say.
 - On a phone the champion is at the top and the third-place match at the foot; in a wide bracket of two halves they are in the centre.
-- The built-in languages are English, French, Japanese, Spanish and German; the Spanish and German words were checked against Wikipedia only and need a native reader (docs/languages.md). A club or a person is not translated, and a team's short name is the same in every language.
+- The built-in languages are English, French, Japanese, Spanish, German, Simplified Chinese and Korean; the Spanish, German, Chinese and Korean words were checked against Wikipedia only and need a native reader (docs/languages.md). A club or a person is not translated, and a team's short name is the same in every language.
 
 ## Accessibility
 
@@ -665,7 +667,7 @@ Any current browser, and Node 22 or later. The package makes no network request 
 
 - Judo: double and full repechage ([docs/judo.md](./docs/judo.md)).
 - Double elimination, and the group tables on one page with the knockout they lead to.
-- More languages (Portuguese, Italian, Korean, Chinese), and native review of the Spanish and German words.
+- More languages (Portuguese, Italian, Traditional Chinese), and native review of the Spanish, German, Chinese and Korean words.
 - A custom element and a React helper, as in the other packages of the family.
 - A PNG renderer (through an optional peer).
 - See [docs/roadmap.md](./docs/roadmap.md) for what is planned; the pictures that prompted the layouts of 0.6.0 are listed in [docs/references.md](./docs/references.md).

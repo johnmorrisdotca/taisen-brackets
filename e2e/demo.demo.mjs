@@ -156,8 +156,8 @@ test("the background picker: every example opens on its own, twenty-five presets
   expect(errors).toEqual([]);
 });
 
-// One test a language, so that the four run side by side and each has its own time: all of them in one test took four minutes on a slow runner (WebKit at a phone's width) and timed out.
-for (const code of ["fr", "ja", "es", "de"]) {
+// One test a language, so that they run side by side and each has its own time: all of them in one test took four minutes on a slow runner (WebKit at a phone's width) and timed out.
+for (const code of ["fr", "ja", "es", "de", "zh-Hans", "ko"]) {
   test(`every example follows the language (${code}), and none overflows the page`, async ({ page }) => {
     // One page load for each example: a slow runner needs more than the default thirty seconds.
     test.setTimeout(240_000);

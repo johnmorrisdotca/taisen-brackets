@@ -5,11 +5,11 @@ order: 17
 description: A World Cup is read in many languages, and a bracket is read by people who cannot see it.
 ---
 
-A World Cup is read in many languages, and a bracket is read by people who cannot see it. Both come down to words: every text the package writes, the round names, the notes, the champion's label, the table's headers and the description, is in a table of words, and there is one table for each of five languages. This guide shows how to choose one, how to name a team in it, how to add a language of your own and what a screen reader gets.
+A World Cup is read in many languages, and a bracket is read by people who cannot see it. Both come down to words: every text the package writes, the round names, the notes, the champion's label, the table's headers and the description, is in a table of words, and there is one table for each of seven languages. This guide shows how to choose one, how to name a team in it, how to add a language of your own and what a screen reader gets.
 
 ## Choose a language
 
-`locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"` or a `Locale` you made. It sets the words, the names of the rounds, the `lang` of the `<svg>` and the `<table>`, the digits and the dates (through `Intl`), and capitals by the language's rules (not for Japanese).
+`locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"`, `"zh-Hans"`, `"ko"` or a `Locale` you made. It sets the words, the names of the rounds, the `lang` of the `<svg>` and the `<table>`, the digits and the dates (through `Intl`), and capitals by the language's rules (not for Japanese, Chinese or Korean).
 
 ```js
 import { countryName, describeBracket } from "@johnmorrisdotca/taisen-brackets";
@@ -58,7 +58,7 @@ const svg = drawBracket([{ sides: ["A", "B"], score: [2, 1] }], { locale: dutch 
 console.log(svg.includes("KAMPIOEN"), svg.includes('lang="nl"')); // true true
 ```
 
-The Spanish and German words were checked against Wikipedia only and need a native reader; the French and Japanese were read by native reviewers. See [languages](../languages.md) for the table of every word.
+The Spanish, German, Simplified Chinese and Korean words were checked against Wikipedia only and need a native reader; the French and Japanese were read by native reviewers. See [languages](../languages.md) for the table of every word.
 
 ## What a screen reader gets
 

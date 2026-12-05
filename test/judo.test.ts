@@ -84,7 +84,7 @@ test("a winner named on the matchup must agree with the scores", () => {
   assert.equal(tieOf(judoTie({ sides: [{}, {}], method: "kiken-gachi" }, { winner: "A" })).winner, 0);
 });
 
-test("the words of a judo contest exist in all five languages", () => {
+test("the words of a judo contest exist in every language", () => {
   const t = tieOf(judoTie({ sides: [{ wazaAri: 1 }, { yuko: 2, shido: 1 }], goldenScore: true, time: "4:30" }));
   for (const code of T.LOCALE_CODES) {
     const v = T.voiceOf({ locale: code });

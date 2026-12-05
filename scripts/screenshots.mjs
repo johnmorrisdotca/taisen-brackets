@@ -135,7 +135,7 @@ try {
         const { examples } = await import("/examples.js");
         const example = examples(T).find((e) => e.key === "wc2022");
         const teamName = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
-        const names = { en: "English", fr: "Français", ja: "日本語", es: "Español", de: "Deutsch" };
+        const names = { en: "English", fr: "Français", ja: "日本語", es: "Español", de: "Deutsch", "zh-Hans": "简体中文", ko: "한국어" };
         const box = document.createElement("div");
         box.id = "languages";
         box.style.cssText = "display:flex;gap:14px;align-items:flex-start;padding:14px;background:#f4efe4;width:max-content;font:700 15px system-ui,sans-serif;color:#1f2320";
