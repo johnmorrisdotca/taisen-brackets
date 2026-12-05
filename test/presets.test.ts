@@ -65,8 +65,7 @@ test("the NBA, MLB, NFL and CFL by era", () => {
   assert.deepEqual(names("mls", 2022), ["Round One", "Conference Semifinals", "Conference Finals", "MLS Cup"]);
   assert.equal(T.playoffFormat("mls", 2020), null, "the asymmetric play-in is outside coverage");
   assert.deepEqual(lengths("mls", 2026), [1, 3, 1, 1, 1]);
-  assert.deepEqual(lengths("mls", 2027), [1, 1, 1, 1]);
-  assert.deepEqual(T.playoffFormat("mls", 2027)!.groups, ["Western", "Eastern"]);
+  assert.equal(T.playoffFormat("mls", 2027), null, "the Sprint Season's rounds are not yet named by the league");
   assert.deepEqual(lengths("mls", 2028), [null, null, 1, 1]);
   assert.equal(T.playoffFormat("mls", 2028)!.groups, null);
   assert.deepEqual([1996, 2012, 2019].map((y) => T.playoffFormat("cfl", y)!.teams), [6, 6, 6]);
