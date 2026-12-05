@@ -15,12 +15,17 @@ const RECORDS = {
   "static.cfl.ca": "BC Lions season records",
   "press.cfl.ca": "CFL season cancellation",
 };
+const MLS_RECORDS = {
+  "/league-reports/competition-guidelines/": "2026 MLS competition guidelines",
+  "/news/major-league-soccer-announces-2027-sprint-season-schedule": "2027 MLS Sprint Season schedule",
+  "/news/mls-announces-new-competition-format-for-the-2027-28-mls-season": "2027–28 MLS competition announcement",
+};
 
 function sourceLink(url) {
   const { hostname, pathname, hash } = new URL(url);
   const label = hostname === "en.wikipedia.org"
     ? decodeURIComponent(pathname.slice("/wiki/".length)).replace(/_/g, " ")
-    : hostname === "www.nba.com" ? `NBA ${pathname.slice(-7)} season review` : RECORDS[hostname] ?? hostname;
+    : hostname === "www.nba.com" ? `NBA ${pathname.slice(-7)} season review` : MLS_RECORDS[pathname] ?? RECORDS[hostname] ?? hostname;
   return `[${label}${hash.startsWith("#page=") ? `, p. ${hash.slice(6)}` : ""}](${url})`;
 }
 

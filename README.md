@@ -616,7 +616,7 @@ console.log(svg.includes('lang="nl"')); // true
 | MLB | 1903 on (no World Series in 1904 or postseason in 1994) | Wild Card Series, Division Series, League Championship Series, World Series |
 | NFL | 1970 on, with 1982 as its own | Wild Card, Divisional, Conference Championship, Super Bowl |
 | CFL | 1995–2026 (no season in 2020) | Division Semi-Final, Division Final, Grey Cup |
-| MLS | 1996–99 and 2003 on (2020 outside coverage) | Wild Card Round, Round One (best of three), Conference Semifinals, Conference Finals, MLS Cup |
+| MLS | 1996–99 and 2003 on (2020 outside coverage), including the 2027 Sprint Season and the format from 2028 | First Round (two legs), Quarterfinals (two legs), Semifinals, MLS Cup |
 | FIFA World Cup | every edition with a knockout, 1930 to 2026 (1950 had none) | Round of 32 (2026), Round of 16, Quarter-finals, Semi-finals, Final |
 | Judo (IJF rules of 21 January 2026) | any weight category: `judoBracket` with the quarter-final repechage or a direct knockout | Round of N … Final, repechage, two bronze medal contests |
 | Any other | single elimination for any number of teams | Round of N … Final |

@@ -9,6 +9,7 @@ All notable changes to this project are written here. The format follows
 ### Added
 
 - Historical NHL formats from 1943 to 1974, the 1975–76 NBA playoffs, the World Series from 1903 to 1968, the CFL's 1995 playoffs and six earlier MLS eras, with league sources in the format tables.
+- MLS formats for the 2027 Sprint Season and the new calendar from the 2028 playoffs.
 
 ### Fixed
 
