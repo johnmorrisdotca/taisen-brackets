@@ -25,7 +25,7 @@ What is planned and not built. Nothing here is promised for a date; each item sa
 
 Everything the 0.5.0 roadmap planned for 0.6.0 is in the package: see the [changelog](../CHANGELOG.md) and [layouts](./layouts.md).
 
-- `layout`: `rows`, `shields`, `update`, `columns` (with `at` and `Matchup.home`), `playin`, `series` and `groups`, beside the default `tree`; each with the backgrounds, both looks, the four sizes, the five languages, links, seeds, codes, flags and tiles, and a geometry test over every layout, size and look.
+- `layout`: `rows`, `shields`, `update`, `columns` (with `at` and `Matchup.home`), `playin`, `series` and `groups`, beside the default `tree`; each with the backgrounds, both looks, the four sizes, the seven languages, links, seeds, codes, flags and tiles, and a geometry test over every layout, size and look.
 - Loser edges: a `feeds` entry can be `{ tie, result: "winner" | "loser" }`, `Tie.from` says where each side comes from, `stage: "play-in"` keeps a game out of the tree, a cycle is refused with the ties named, and the table says "Loser of …".
 - `headers`: big title tiles over each half, in any layout.
 - A group-stage table drawing: `groups`, with `groupStandings` and `groupsTable`.

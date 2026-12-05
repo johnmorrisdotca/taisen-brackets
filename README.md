@@ -544,7 +544,7 @@ for (const locale of ["en", "fr", "ja", "es", "de", "zh-Hans", "ko"]) console.lo
 // 2개 팀, 1라운드. 결승: 아르헨티나 3–3 프랑스 (연장전 끝에, 승부차기 4–2). 승자: 아르헨티나. 우승: 아르헨티나.
 ```
 
-<p align="center"><img alt="The same bracket, the World Cup of 2022 on a phone's layout, in English, French, Japanese, Spanish and German side by side: the rounds, the notes, the label under the champion and the names of the countries are each in their language." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/languages-wc2022.webp" width="900"></p>
+<p align="center"><img alt="The same bracket, the World Cup of 2022 on a phone's layout, in English, French, Japanese, Spanish, German, Simplified Chinese and Korean side by side: the rounds, the notes, the label under the champion and the names of the countries are each in their language." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/languages-wc2022.webp" width="900"></p>
 
 - `locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"`, `"zh-Hans"` (also `zh`, `zh-CN`, `zh-SG`), `"ko"`, or a `Locale` you made with `defineLocale`. It sets the words, the names of the rounds, the `lang` of the `<svg>` and of the `<table>`, the digits and the dates (`Intl`), and capitals by the language's rules (not for Japanese, Chinese or Korean).
 - Team names come from a team's `names`, the option `teamName(team, locale)` or `countryName("DE", locale)`; `words` replaces any string of any language; `defineLocale("nl", { words: { champion: "Kampioen" } })` fills what you leave out from English. [Languages and accessibility](./docs/guides/languages-and-accessibility.md) has each.
@@ -569,7 +569,7 @@ console.log(svg.includes('lang="nl"')); // true
 | MLB | 1903 on (no World Series in 1904 or postseason in 1994) | Wild Card Series, Division Series, League Championship Series, World Series |
 | NFL | 1970 on, with 1982 as its own | Wild Card, Divisional, Conference Championship, Super Bowl |
 | CFL | 1995–2026 (no season in 2020) | Division Semi-Final, Division Final, Grey Cup |
-| MLS | 1996–99 and 2003 on (2020 outside coverage), including the 2027 Sprint Season and the format from 2028 | First Round (two legs), Quarterfinals (two legs), Semifinals, MLS Cup |
+| MLS | 1996–99, 2003–19, 2021–26 and 2028 on (none for 2000–02, 2020 or the 2027 Sprint Season) | First Round (two legs), Quarterfinals (two legs), Semifinals, MLS Cup |
 | FIFA World Cup | every edition with a knockout, 1930 to 2026 (1950 had none) | Round of 32 (2026), Round of 16, Quarter-finals, Semi-finals, Final |
 | Judo (IJF rules of 21 January 2026) | any weight category: `judoBracket` with the quarter-final repechage or a direct knockout | Round of N … Final, repechage, two bronze medal contests |
 | Any other | single elimination for any number of teams | Round of N … Final |

@@ -127,7 +127,7 @@ try {
     await shoot("poster-desk-ja", "ex=poster&lang=ja", { width: 1280, height: 900 });
     await shoot("hero-desk-fr", "ex=wc2022&lang=fr", { width: 1280, height: 900 });
     await shoot("phone-ja", "ex=wc2022&lang=ja", { width: 390, height: 844, phone: true });
-    // The same bracket in all five languages, side by side: the World Cup of 2022 on a phone's layout, drawn by the package itself in the demo's page.
+    // The same bracket in all seven languages, side by side: the World Cup of 2022 on a phone's layout, drawn by the package itself in the demo's page.
     {
       const { page, context } = await open("ex=wc2022", { width: 2000, height: 1200, scale: 1.5 });
       await page.evaluate(async () => {
