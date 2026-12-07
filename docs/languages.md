@@ -1,6 +1,6 @@
 # Languages
 
-`locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"`, `"zh-Hans"`, `"ko"`, or a `Locale` made with `defineLocale`. This page lists every word and every round name of every built-in language, what each was checked against, and what still needs a native reader. It is written by `scripts/make-languages-doc.mjs` from the tables in `src/locales.ts`, except for the text around them; do not edit the tables by hand.
+`locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"`, `"zh-Hans"`, `"ko"`, or a `Locale` made with `defineLocale`. This page lists every word and every round name of every built-in language, what each was checked against, and what still needs a native reader. It is written by `scripts/make-languages-doc.ts` from the tables in `src/locales.ts`, except for the text around them; do not edit the tables by hand.
 
 ## How the words were checked
 

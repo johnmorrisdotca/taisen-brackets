@@ -51,7 +51,7 @@ console.log(drawBracket(ties, { id: "x" }).includes('id="x'));
 
 ## データはスクリプトから、ドキュメントはデータから
 
-`docs/formats.md` と `docs/languages.md` は、`src/presets.ts` と `src/locales.ts` から `scripts/make-formats-doc.mjs` と `scripts/make-languages-doc.mjs` が書き出します。`pnpm test:readme` はそれらを `--check` つきで実行するので、表がコードに遅れることはありません。`pnpm docs:site` は共通の生成ツールを使い、ソースのドキュメントコメントから API リファレンスを生成します。生成ファイルを更新するには、元のファイルを編集して生成ツールを実行してください。
+`docs/formats.md` と `docs/languages.md` は、`src/presets.ts` と `src/locales.ts` から `scripts/make-formats-doc.ts` と `scripts/make-languages-doc.ts` が書き出します。`pnpm test:readme` はそれらを `--check` つきで実行するので、表がコードに遅れることはありません。`pnpm docs:site` は共通の生成ツールを使い、ソースのドキュメントコメントから API リファレンスを生成します。生成ファイルを更新するには、元のファイルを編集して生成ツールを実行してください。
 
 ## 正しさを保つしくみ
 

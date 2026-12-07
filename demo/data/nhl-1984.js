@@ -1,4 +1,4 @@
-// Made by scripts/fetch-demo-data.mjs from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
+// Made by scripts/fetch-demo-data.ts from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
 // Every game of the 1984 Stanley Cup playoffs (the 1983-84 season, which spxn.com calls 1983), with each team's conference (the Campbell and
 // Wales conferences). Source: the NHL (credited "NHL", as spxn.com credits it).
 export const NHL_1984 = {

@@ -40,7 +40,7 @@ const WORDS = {
 };
 
 /** A demo page with its shared header, metadata and credits. */
-export function renderPage(file) {
+export function renderPage(file: string) {
   const texts = PAGES[file];
   const embed = file === "embed.html";
   const html = readFileSync(new URL(`../demo/${file}`, import.meta.url), "utf8")
@@ -48,7 +48,7 @@ export function renderPage(file) {
     .replace("<!--frame:credits-->", pageCreditsHtml(file === "builder.html" ? SAMPLE_CREDITS : undefined, { href: NOTICE, embed }));
   if (file !== "index.html") return html.replace("<!--frame:head-->", pageHeadHtml(texts));
   return html
-    .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en, "en"), description: texts.en.description }))
+    .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en, "en"), description: texts.en.description, ogTitle: undefined, ogDescription: undefined }))
     .replace("<!--family:header-->", familyHeader({ id }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
     .replace("<!--family:footer-->", familyFooter({ id }))

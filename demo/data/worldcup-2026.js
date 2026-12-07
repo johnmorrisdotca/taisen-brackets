@@ -1,4 +1,4 @@
-// Made by scripts/fetch-demo-data.mjs from spxn.com's public API (soccer_matches), retrieved 2026-10-14; do not edit.
+// Made by scripts/fetch-demo-data.ts from spxn.com's public API (soccer_matches), retrieved 2026-10-14; do not edit.
 // The knockout matches of the men's World Cup of 2026, from openfootball/worldcup, https://github.com/openfootball/worldcup, under CC0.
 export const WORLD_CUP_2026 = {
  "retrieved": "2026-10-14",

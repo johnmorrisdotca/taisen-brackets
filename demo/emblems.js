@@ -1,7 +1,7 @@
 // The demo's trophies: the emblems of @johnmorrisdotca/dougu-sports that the leagues' default emblems name (LEAGUE_EMBLEMS), each imported from its own
 // module, so the page fetches seven small files and not the whole package. Taisen does not depend on it: this is the plug-in a caller writes
 // (`drawBracket(data, { emblems: renderEmblem, trophy: "trophy:hockey-cup" })`, with the package's own renderEmblem), written out here for a page
-// with no bundler. The Pages build and scripts/dev.mjs serve the package's compiled files at ./dougu-sports/.
+// with no bundler. The Pages build and scripts/dev.ts serve the package's compiled files at ./dougu-sports/.
 import { TROPHY_BASEBALL } from "./dougu-sports/emblems/trophy/baseball.js";
 import { TROPHY_BASKETBALL } from "./dougu-sports/emblems/trophy/basketball.js";
 import { TROPHY_CANADIAN_BOWL } from "./dougu-sports/emblems/trophy/canadian-bowl.js";

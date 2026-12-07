@@ -1,5 +1,5 @@
 // The demo's brackets, as the data a caller would pass to drawBracket. The results are real, read from spxn.com's public API by
-// scripts/fetch-demo-data.mjs into demo/data/ (their sources and terms are in NOTICE.md); this file only turns those rows into teams and matchups.
+// scripts/fetch-demo-data.ts into demo/data/ (their sources and terms are in NOTICE.md); this file only turns those rows into teams and matchups.
 // Two examples are made up and say so: the two-legged ties (the clubs do not exist) and the 32-team field.
 import { CFL_2024 } from "./data/cfl-2024.js";
 import { JUDO_SAMPLE } from "./data/judo-sample.js";

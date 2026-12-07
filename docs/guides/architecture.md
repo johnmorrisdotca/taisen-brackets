@@ -51,7 +51,7 @@ Import from the narrowest entry that has what you need.
 
 ## Data comes from a script, docs from the data
 
-`docs/formats.md` and `docs/languages.md` are written from `src/presets.ts` and `src/locales.ts` by `scripts/make-formats-doc.mjs` and `scripts/make-languages-doc.mjs`, and `pnpm test:readme` runs them with `--check`, so a table cannot fall behind the code. `pnpm docs:site` uses the shared generator to write the API reference from the source comments. To update a generated file, edit its source and run the generator.
+`docs/formats.md` and `docs/languages.md` are written from `src/presets.ts` and `src/locales.ts` by `scripts/make-formats-doc.ts` and `scripts/make-languages-doc.ts`, and `pnpm test:readme` runs them with `--check`, so a table cannot fall behind the code. `pnpm docs:site` uses the shared generator to write the API reference from the source comments. To update a generated file, edit its source and run the generator.
 
 ## How it is kept true
 

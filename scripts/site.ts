@@ -4,10 +4,10 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { build } from "esbuild";
 import { pageProblems } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
-import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
-import { renderPage } from "./page.mjs";
+import { publishThumbnails, thumbnailHead, type PackageJson } from "./family-thumbnail.mjs";
+import { renderPage } from "./page.ts";
 
-/** What the family's card shows (scripts/screenshots.mjs makes it): the words of og:image:alt and of the README's top picture. */
+/** What the family's card shows (scripts/screenshots.ts makes it): the words of og:image:alt and of the README's top picture. */
 const ALT = "Taisen Brackets: the knockout stage of the 2022 World Cup in two halves that meet at the final, with a round flag for each nation, the scores and Argentina under a cup as champion.";
 
 rmSync("site", { recursive: true, force: true });
@@ -18,7 +18,7 @@ cpSync("dist", "site/dist", { recursive: true, filter: (from) => !/\.d\.ts$/.tes
 // The trophies of the demo: the emblems package's compiled files, loaded one module per emblem.
 cpSync("node_modules/@johnmorrisdotca/dougu-sports/dist", "site/dougu-sports", { recursive: true, filter: (from) => !/\.d\.ts$/.test(from) });
 // The demo's page carries the family's card in its <head> (og:image, twitter:image, the icon); the three pictures are published beside it.
-const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+const pkg = JSON.parse(readFileSync("package.json", "utf8")) as PackageJson;
 for (const file of ["index.html", "builder.html", "embed.html"]) {
   const html = renderPage(file);
   const problems = pageProblems(html, { embed: file === "embed.html" });

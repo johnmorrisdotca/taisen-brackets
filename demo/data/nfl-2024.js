@@ -1,4 +1,4 @@
-// Made by scripts/fetch-demo-data.mjs from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
+// Made by scripts/fetch-demo-data.ts from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
 // Every game of the playoffs of the 2024 NFL season (played January and February 2025), with each team's conference. The games come
 // from nflverse (https://github.com/nflverse/nflverse-data), under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 export const NFL_2024 = {

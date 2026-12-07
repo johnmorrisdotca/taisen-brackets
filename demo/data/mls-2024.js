@@ -1,4 +1,4 @@
-// Made by scripts/fetch-demo-data.mjs from spxn.com's public API (soccer_matches, mls_season_teams), retrieved 2026-10-14; do not edit.
+// Made by scripts/fetch-demo-data.ts from spxn.com's public API (soccer_matches, mls_season_teams), retrieved 2026-10-14; do not edit.
 // Every match of the 2024 MLS Cup Playoffs, with each club's conference. spxn.com's MLS data is from openfootball/world (CC0,
 // https://github.com/openfootball/world) checked against English Wikipedia (CC BY-SA 4.0, https://en.wikipedia.org/wiki/2024_MLS_Cup_Playoffs).
 // This file is an adaptation of both and is shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/legalcode); the rest of

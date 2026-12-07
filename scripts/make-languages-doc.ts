@@ -1,24 +1,26 @@
 // Writes docs/languages.md: the hand-written part of the page (how the words were checked and what is still open) and, from the
 // built package, every word and every round name of every language, so that the page and the tables cannot disagree.
-//   node scripts/make-languages-doc.mjs           write the page
-//   node scripts/make-languages-doc.mjs --check   exit 1 when the page is not the one the tables make
+//   node scripts/make-languages-doc.ts           write the page
+//   node scripts/make-languages-doc.ts --check   exit 1 when the page is not the one the tables make
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { LOCALES, LOCALE_CODES } from "../dist/index.js";
+import type { Locale } from "../src/index.ts";
+
+const { LOCALES, LOCALE_CODES } = (await import(new URL("../dist/index.js", import.meta.url).href)) as typeof import("../src/index.ts");
 
 const NAMES = { en: "English", fr: "French", ja: "Japanese", es: "Spanish", de: "German", "zh-Hans": "Simplified Chinese", ko: "Korean" };
-const cell = (text) => `\`${String(text).replace(/\u00a0/g, "\u2423").replace(/\|/g, "\\|")}\``;
+const cell = (text: string) => `\`${String(text).replace(/\u00a0/g, "\u2423").replace(/\|/g, "\\|")}\``;
 
 export function languagesPage() {
-  const codes = LOCALE_CODES;
+  const codes = LOCALE_CODES as readonly (keyof typeof LOCALES)[];
   const head = `| | ${codes.map((c) => NAMES[c]).join(" | ")} |\n| --- | ${codes.map(() => "---").join(" | ")} |`;
-  const wordRows = Object.keys(LOCALES.en.words).map((key) => `| \`${key}\` | ${codes.map((c) => cell(LOCALES[c].words[key])).join(" | ")} |`);
+  const wordRows = (Object.keys(LOCALES.en.words) as (keyof Locale["words"])[]).map((key) => `| \`${key}\` | ${codes.map((c) => cell(LOCALES[c].words[key])).join(" | ")} |`);
   const roundNames = [...new Set(Object.keys(LOCALES.fr.rounds))];
   const roundRows = roundNames.map((name) => `| ${name} | ${codes.filter((c) => c !== "en").map((c) => cell(LOCALES[c].rounds[name])).join(" | ")} |`);
   return `# Languages
 
-\`locale\` is \`"en"\` (the default), \`"fr"\`, \`"ja"\`, \`"es"\`, \`"de"\`, \`"zh-Hans"\`, \`"ko"\`, or a \`Locale\` made with \`defineLocale\`. This page lists every word and every round name of every built-in language, what each was checked against, and what still needs a native reader. It is written by \`scripts/make-languages-doc.mjs\` from the tables in \`src/locales.ts\`, except for the text around them; do not edit the tables by hand.
+\`locale\` is \`"en"\` (the default), \`"fr"\`, \`"ja"\`, \`"es"\`, \`"de"\`, \`"zh-Hans"\`, \`"ko"\`, or a \`Locale\` made with \`defineLocale\`. This page lists every word and every round name of every built-in language, what each was checked against, and what still needs a native reader. It is written by \`scripts/make-languages-doc.ts\` from the tables in \`src/locales.ts\`, except for the text around them; do not edit the tables by hand.
 
 ## How the words were checked
 
@@ -110,7 +112,7 @@ Holes in a phrase are filled in (\`{n}\`, \`{a}\`, \`{b}\`, \`{sa}\`, \`{sb}\`, 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const path = new URL("../docs/languages.md", import.meta.url);
   if (process.argv.includes("--check")) {
-    if (readFileSync(path, "utf8") !== languagesPage()) { console.error("docs/languages.md is not what the tables make: run node scripts/make-languages-doc.mjs"); process.exit(1); }
+    if (readFileSync(path, "utf8") !== languagesPage()) { console.error("docs/languages.md is not what the tables make: run node scripts/make-languages-doc.ts"); process.exit(1); }
     console.log("ok   docs/languages.md matches the tables");
   } else writeFileSync(path, languagesPage());
 }
