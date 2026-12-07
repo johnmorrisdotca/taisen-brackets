@@ -3,9 +3,9 @@
 // The pictures are WebP, made in the browser (no tool beyond Chromium): at the quality used here they are 2 to 3 times smaller than the JPEG they replaced, with no loss anyone can see.
 // It serves the demo on port 7101 (this package's own block, tests and tools from 7101 up) and stops the server it started.
 //
-//   node scripts/screenshots.mjs                   every picture of docs/images
-//   node scripts/screenshots.mjs --extra <folder>  also the review shots (taisen-bg-*.png, taisen-layout-*.png) into <folder>
-//   node scripts/screenshots.mjs --thumbnail       only the family's thumbnail, dark thumbnail and icon (docs/images/thumbnail.png, thumbnail-dark.png,
+//   node scripts/screenshots.ts                   every picture of docs/images
+//   node scripts/screenshots.ts --extra <folder>  also the review shots (taisen-bg-*.png, taisen-layout-*.png) into <folder>
+//   node scripts/screenshots.ts --thumbnail       only the family's thumbnail, dark thumbnail and icon (docs/images/thumbnail.png, thumbnail-dark.png,
 //                                                  icon.png; scripts/family-thumbnail.mjs), which every run also takes
 // TEST_PORT serves the demo on another port of the block (a worktree: 7102 and up).
 import { spawn } from "node:child_process";
@@ -16,6 +16,17 @@ import { chromium } from "@playwright/test";
 
 import { captureDrawing, composeThumbnails } from "./family-thumbnail.mjs";
 
+import type { BackgroundPresetName, DrawOptions, Matchup } from "../src/index.ts";
+
+type Scheme = "light" | "dark";
+interface ShotOptions {
+  width: number;
+  height: number;
+  scheme?: Scheme;
+  phone?: boolean;
+  scale?: number;
+}
+
 const root = fileURLToPath(new URL("..", import.meta.url));
 const out = `${root}docs/images`;
 const extraAt = process.argv.indexOf("--extra");
@@ -24,9 +35,9 @@ const onlyThumbnail = process.argv.includes("--thumbnail");
 mkdirSync(out, { recursive: true });
 if (extra) mkdirSync(extra, { recursive: true });
 const port = Number(process.env.TEST_PORT ?? 7101);
-const server = spawn(process.execPath, ["scripts/dev.mjs"], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: "ignore" });
+const server = spawn(process.execPath, ["scripts/dev.ts"], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: "ignore" });
 try {
-  await new Promise((resolve, reject) => {
+  await new Promise<void>((resolve, reject) => {
     const started = Date.now();
     const poll = async () => {
       try { if ((await fetch(`http://127.0.0.1:${port}/`)).ok) return resolve(); } catch { /* not up yet */ }
@@ -38,7 +49,7 @@ try {
   const browser = await chromium.launch();
   /** A PNG as a WebP, made by the browser's own encoder. */
   const webpPage = await browser.newPage();
-  const toWebp = async (png) => {
+  const toWebp = async (png: Buffer) => {
     const base64 = await webpPage.evaluate(async (data) => {
       const image = new globalThis.Image();
       image.src = `data:image/png;base64,${data}`;
@@ -46,16 +57,16 @@ try {
       const canvas = document.createElement("canvas");
       canvas.width = image.width;
       canvas.height = image.height;
-      canvas.getContext("2d").drawImage(image, 0, 0);
-      const blob = await new Promise((done) => canvas.toBlob(done, "image/webp", 0.86));
+      canvas.getContext("2d")!.drawImage(image, 0, 0);
+      const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/webp", 0.86));
       const reader = new globalThis.FileReader();
-      reader.readAsDataURL(blob);
-      await new Promise((done) => { reader.onloadend = done; });
+      reader.readAsDataURL(blob!);
+      await new Promise<ProgressEvent<FileReader>>((done) => { reader.onloadend = done; });
       return String(reader.result).split(",")[1];
     }, png.toString("base64"));
     return Buffer.from(base64, "base64");
   };
-  const open = async (query, { width, height, scheme = "light", phone = false, scale = 2 }) => {
+  const open = async (query: string, { width, height, scheme = "light", phone = false, scale = 2 }: ShotOptions) => {
     const context = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, hasTouch: phone, isMobile: phone, deviceScaleFactor: scale, reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto(`http://127.0.0.1:${port}/?${query}`);
@@ -63,9 +74,9 @@ try {
     return { page, context };
   };
   // The README pictures are WebP (a gradient and a pattern are far smaller so); the review shots in `--extra` are PNG.
-  const shoot = async (name, query, options, dir = out, selector = "#stage svg") => {
+  const shoot = async (name: string, query: string, options: ShotOptions, dir = out, selector = "#stage svg") => {
     const { page, context } = await open(query, options);
-    const element = await page.$(selector);
+    const element = (await page.$(selector))!;
     if (dir === out) writeFileSync(`${dir}/${name}.webp`, await toWebp(await element.screenshot({ type: "png" })));
     else await element.screenshot({ path: `${dir}/${name}.png` });
     await context.close();
@@ -133,20 +144,20 @@ try {
       await page.evaluate(async () => {
         const T = await import("/dist/index.js");
         const { examples } = await import("/examples.js");
-        const example = examples(T).find((e) => e.key === "wc2022");
-        const teamName = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
-        const names = { en: "English", fr: "Français", ja: "日本語", es: "Español", de: "Deutsch", "zh-Hans": "简体中文", ko: "한국어" };
+        const example = examples(T).find((e) => e.key === "wc2022")!;
+        const teamName: NonNullable<DrawOptions["teamName"]> = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
+        const names: Record<string, string> = { en: "English", fr: "Français", ja: "日本語", es: "Español", de: "Deutsch", "zh-Hans": "简体中文", ko: "한국어" };
         const box = document.createElement("div");
         box.id = "languages";
         box.style.cssText = "display:flex;gap:14px;align-items:flex-start;padding:14px;background:#f4efe4;width:max-content;font:700 15px system-ui,sans-serif;color:#1f2320";
         box.innerHTML = T.LOCALE_CODES.map((code) => `<figure style="margin:0;width:390px"><figcaption style="padding:0 0 8px">${names[code]}</figcaption>${T.drawBracket(example.data, { ...example.options, size: "phone", locale: code, teamName, id: `l-${code}`, title: example.titles?.[code] ?? example.options.title, background: false })}</figure>`).join("");
         document.body.replaceChildren(box);
       });
-      writeFileSync(`${out}/languages-wc2022.webp`, await toWebp(await (await page.$("#languages")).screenshot({ type: "png" })));
+      writeFileSync(`${out}/languages-wc2022.webp`, await toWebp(await (await page.$("#languages"))!.screenshot({ type: "png" })));
       await context.close();
     }
     // The twenty-five backgrounds, each on the sport it suits, in the dark and in the light variant: two grids of five by five.
-    for (const scheme of ["dark", "light"]) {
+    for (const scheme of ["dark", "light"] as const) {
       const { page, context } = await open("ex=wc2022", { width: 2000, height: 1200, scale: 1, scheme });
       await page.evaluate(async (theme) => {
         const T = await import("/dist/index.js");
@@ -154,24 +165,25 @@ try {
         const { renderEmblem } = await import("/emblems.js");
         const { FLAGS } = await import("/flags-data.js");
         const all = examples(T);
-        const pick = { midnight: "nhl2024", crimson: "mls2024", royal: "wc2022", emerald: "cfl2024", pitch: "wc2022", ice: "nhl2024", hardwood: "nba2024", infield: "mlb2022", turf: "nfl2024", "ball-panels": "wc1938", swirl: "nba2024", waves: "mls2024", glow: "poster", floodlights: "wc2022", confetti: "twoLegs", carbon: "nfl2024", aurora: "nhl1984", sunburst: "cfl2024", chevrons: "mlb2022", halftone: "generic32", argyle: "nhl1984", contour: "wc1938", stardust: "poster", mesh: "nba2024", spotlight: "wc2022" };
-        const teamName = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
+        const pick: Record<BackgroundPresetName, string> = { midnight: "nhl2024", crimson: "mls2024", royal: "wc2022", emerald: "cfl2024", pitch: "wc2022", ice: "nhl2024", hardwood: "nba2024", infield: "mlb2022", turf: "nfl2024", "ball-panels": "wc1938", swirl: "nba2024", waves: "mls2024", glow: "poster", floodlights: "wc2022", confetti: "twoLegs", carbon: "nfl2024", aurora: "nhl1984", sunburst: "cfl2024", chevrons: "mlb2022", halftone: "generic32", argyle: "nhl1984", contour: "wc1938", stardust: "poster", mesh: "nba2024", spotlight: "wc2022" };
+        const teamName: NonNullable<DrawOptions["teamName"]> = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
         const box = document.createElement("div");
         box.id = "grid";
         box.style.cssText = "display:grid;grid-template-columns:repeat(5,384px);gap:8px;padding:8px;background:#20242b;width:max-content";
+        const emblems: Partial<Record<string, string>> = T.LEAGUE_EMBLEMS;
         box.innerHTML = T.BACKGROUND_PRESETS.map((name) => {
-          const e = all.find((x) => x.key === pick[name]);
-          const emblem = T.LEAGUE_EMBLEMS[e.sport === "wc" ? "worldcup" : e.sport];
+          const e = all.find((x) => x.key === pick[name])!;
+          const emblem = emblems[e.sport === "wc" ? "worldcup" : e.sport];
           const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), look: "road", flags: (c) => FLAGS[c], size: "wide", theme, background: name, id: `g-${name}`, teamName, seeds: e.key === "nhl2024" });
           return `<figure style="margin:0;position:relative;width:384px"><figcaption style="position:absolute;left:8px;bottom:8px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.62);color:#fff;font:700 13px system-ui,sans-serif;z-index:2">${name}</figcaption>${svg.replace('style="max-width:100%;height:auto"', 'style="display:block;width:100%;height:auto"')}</figure>`;
         }).join("");
         document.body.replaceChildren(box);
       }, scheme);
-      writeFileSync(`${out}/backgrounds-${scheme}.webp`, await toWebp(await (await page.$("#grid")).screenshot({ type: "png" })));
+      writeFileSync(`${out}/backgrounds-${scheme}.webp`, await toWebp(await (await page.$("#grid"))!.screenshot({ type: "png" })));
       await context.close();
     }
     // Every layout, on the sport that suits it, on its own background; the playground opens each from the address.
-    const LAYOUT_SHOTS = [
+    const LAYOUT_SHOTS: [name: string, layout: string, query: string, options: ShotOptions][] = [
       ["layout-rows-nhl", "rows", "ex=nhl2024&layout=rows&bg=ice", { width: 1280, height: 900 }],
       ["layout-update-nhl", "update", "ex=nhl2024&layout=update&bg=aurora", { width: 1280, height: 900 }],
       ["layout-shields-wc2022", "shields", "ex=wc2022&layout=shields&bg=floodlights", { width: 1280, height: 900 }],
@@ -194,10 +206,10 @@ try {
         const { FLAGS } = await import("/flags-data.js");
         const { renderEmblem } = await import("/emblems.js");
         const teams = [{ id: "NED", name: "Netherlands", flag: "NL", abbr: "NED" }, { id: "GER", name: "West Germany", flag: "DE", abbr: "FRG" }, { id: "POL", name: "Poland", flag: "PL", abbr: "POL" }, { id: "BRA", name: "Brazil", flag: "BR", abbr: "BRA" }];
-        const matchups = [{ id: "F", sides: ["NED", "GER"], round: 1, score: [1, 2] }, { id: "T", sides: ["POL", "BRA"], third: true, score: [1, 0] }];
-        document.getElementById("stage").innerHTML = T.drawBracket({ teams, matchups }, { look: "road", flags: (c) => FLAGS[c], background: "pitch", title: "FIFA World Cup 1974", subtitle: "The final and the third-place match", emblems: renderEmblem, trophy: T.LEAGUE_EMBLEMS.worldcup, id: "lone" });
+        const matchups: Matchup[] = [{ id: "F", sides: ["NED", "GER"], round: 1, score: [1, 2] }, { id: "T", sides: ["POL", "BRA"], third: true, score: [1, 0] }];
+        document.getElementById("stage")!.innerHTML = T.drawBracket({ teams, matchups }, { look: "road", flags: (c) => FLAGS[c], background: "pitch", title: "FIFA World Cup 1974", subtitle: "The final and the third-place match", emblems: renderEmblem, trophy: T.LEAGUE_EMBLEMS.worldcup, id: "lone" });
       });
-      writeFileSync(`${out}/layout-lone-final.webp`, await toWebp(await (await page.$("#stage svg")).screenshot({ type: "png" })));
+      writeFileSync(`${out}/layout-lone-final.webp`, await toWebp(await (await page.$("#stage svg"))!.screenshot({ type: "png" })));
       await context.close();
     }
     // The review shots, when asked for: the World Cup 2022 card on four backgrounds, the NHL wide, a phone in the dark, and a picture of your own.
@@ -216,30 +228,30 @@ try {
         const { examples } = await import("/examples.js");
         const { renderEmblem } = await import("/emblems.js");
         const { FLAGS } = await import("/flags-data.js");
-        const e = examples(T).find((x) => x.key === "wc2022");
+        const e = examples(T).find((x) => x.key === "wc2022")!;
         const photo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b26b"/><stop offset=".55" stop-color="#c0504d"/><stop offset="1" stop-color="#2b2a4c"/></linearGradient></defs><rect width="400" height="500" fill="url(#s)"/><circle cx="270" cy="170" r="70" fill="#ffe9b0"/><path d="M0 380 L90 300 L170 370 L260 280 L400 390 V500 H0Z" fill="#1b1f3a"/></svg>`;
         const image = `data:image/svg+xml;base64,${window.btoa(photo)}`;
         const svg = T.drawBracket(e.data, { ...e.options, emblems: renderEmblem, trophy: T.LEAGUE_EMBLEMS.worldcup, look: "road", flags: (c) => FLAGS[c], size: "card", theme: "dark", background: { image, fit: "cover", dim: 0.5 }, id: "mine", teamName: (t, l) => (t.region ? T.countryName(t.region, l) : undefined) });
-        document.getElementById("stage").innerHTML = svg;
+        document.getElementById("stage")!.innerHTML = svg;
       });
-      await (await page.$("#stage svg")).screenshot({ path: `${extra}/taisen-bg-custom-image.png` });
+      await (await page.$("#stage svg"))!.screenshot({ path: `${extra}/taisen-bg-custom-image.png` });
       await context.close();
     }
   }
   // The family's thumbnail: the World Cup of 2022 from the round of 16 in the road look, with a round flag for each nation, the scores and the champion under
   // a plain cup (not the tournament's own trophy), drawn with no background and laid by scripts/family-thumbnail.mjs on the family's paper (light) and its black
   // cloth (dark). The icon is the last four alone, the two semi-finals and the final, as round flags with no words, so that it reads at 40 pixels.
-  const thumbnailDrawing = async (scheme, lastFour) => {
+  const thumbnailDrawing = async (scheme: Scheme, lastFour: boolean) => {
     const { page } = await open("ex=wc2022", { width: 1600, height: 1400, scheme });
     await page.evaluate(async ({ theme, lastFour }) => {
       const T = await import("/dist/index.js");
       const { examples } = await import("/examples.js");
       const { renderEmblem } = await import("/emblems.js");
       const { FLAGS } = await import("/flags-data.js");
-      const e = examples(T).find((x) => x.key === "wc2022");
-      const teamName = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
+      const e = examples(T).find((x) => x.key === "wc2022")!;
+      const teamName: NonNullable<DrawOptions["teamName"]> = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
       const rounds = Math.max(...e.data.matchups.map((m) => m.round ?? 0));
-      const matchups = lastFour ? e.data.matchups.filter((m) => !m.third && m.round >= rounds - 1) : e.data.matchups;
+      const matchups = lastFour ? e.data.matchups.filter((m) => !m.third && m.round! >= rounds - 1) : e.data.matchups;
       const svg = T.drawBracket({ teams: e.data.teams, matchups }, { look: "road", flags: (c) => FLAGS[c], emblems: renderEmblem, trophy: "trophy:cup", size: lastFour ? { width: 560, height: 560 } : "wide", theme, background: false, thirdPlace: "hide", ...(lastFour ? { detail: "mark", roundLabels: false, scores: false, words: { champion: "" }, teamName: () => "" } : { teamName }), id: "thumbnail" });
       const box = document.createElement("div");
       box.id = "thumbnail-stage";

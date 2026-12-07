@@ -1,5 +1,5 @@
 // The demo's "Road to the final" section, and the finalists the tests of `roadToFinal` and of the round mark are made from. Everything here is real: the results of the men's
-// World Cups of 2022 and 2026 and of the 2024 Stanley Cup playoffs, read from spxn.com's public API by scripts/fetch-demo-data.mjs into demo/data/ (sources and terms: NOTICE.md),
+// World Cups of 2022 and 2026 and of the 2024 Stanley Cup playoffs, read from spxn.com's public API by scripts/fetch-demo-data.ts into demo/data/ (sources and terms: NOTICE.md),
 // and the round flags are Hata's (demo/flags-data.js). Nothing is made up. The rows hold the knockout rounds only, so a road has no group stage to draw.
 import { WORLD_CUPS } from "./data/worldcup-1938-2022.js";
 import { WORLD_CUP_2026 } from "./data/worldcup-2026.js";

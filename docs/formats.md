@@ -1,6 +1,6 @@
 # Formats by era
 
-`playoffFormat(league, year)` returns the entry for the season, or `null` when the league had no playoff, or this package does not cover it. This page is written from the data in `src/presets.ts` by `scripts/make-formats-doc.mjs`; do not edit it by hand.
+`playoffFormat(league, year)` returns the entry for the season, or `null` when the league had no playoff, or this package does not cover it. This page is written from the data in `src/presets.ts` by `scripts/make-formats-doc.ts`; do not edit it by hand.
 
 The last column cites league records and English Wikipedia. The original Wikipedia checks used the MediaWiki API on 2026-10-13. Wikipedia's text is under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Entries use facts such as years, round names, series lengths, team counts and byes. The year is the year the playoffs are played in (the NHL's and the NBA's 2024 are the playoffs of the 2023–24 season), except for the NFL, whose 2024 season had playoffs in January and February 2025. Open-ended league eras apply to later seasons. World Cup formats apply only to the editions covered.
 

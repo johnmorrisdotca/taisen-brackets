@@ -9,12 +9,32 @@ import { dirname, join } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
+import type { BracketInput } from "../src/index.ts";
+
+interface PackageManifest {
+  name: string;
+  version: string;
+  main: string;
+  module: string;
+  types: string;
+  exports: Record<string, string | Record<string, string>>;
+  files: string[];
+  dependencies?: Record<string, string>;
+}
+
+interface PackedFileList {
+  filename: string;
+  files: { path: string }[];
+  size: number;
+  unpackedSize: number;
+}
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as PackageManifest;
 const windows = process.platform === "win32";
 const scratch = mkdtempSync(join(tmpdir(), "taisen-package-"));
 
-function run(command, args, cwd, viaShell = false) {
+function run(command: string, args: string[], cwd: string, viaShell = false) {
   const shell = viaShell && windows;
   const ran = spawnSync(shell && /[\\/]/.test(command) ? `"${command}"` : command, args, { cwd, encoding: "utf8", shell });
   if (ran.status !== 0) {
@@ -25,7 +45,7 @@ function run(command, args, cwd, viaShell = false) {
 }
 
 // 1. Pack, with npm.
-const packed = JSON.parse(run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true));
+const packed = JSON.parse(run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true)) as PackedFileList[];
 const tarball = join(scratch, packed[0].filename);
 const inTarball = new Set(packed[0].files.map((file) => file.path));
 console.log(`ok   npm pack: ${packed[0].filename}, ${packed[0].files.length} files`);
@@ -78,8 +98,8 @@ run("npm", ["install", "--no-audit", "--no-fund", "--silent", tarball], project,
 console.log("ok   npm install of the tarball");
 
 // What the built package in this checkout makes: the installed one must make the same.
-const local = await import(new URL("../dist/index.js", import.meta.url).href);
-const input = {
+const local = (await import(new URL("../dist/index.js", import.meta.url).href)) as typeof import("../src/index.ts");
+const input: BracketInput = {
   teams: [{ id: "a", name: "Alpha" }, { id: "b", name: "Beta" }, { id: "c", name: "Gamma" }, { id: "d", name: "Delta" }],
   matchups: [{ sides: ["a", "b"], score: [2, 1], date: "1" }, { sides: ["c", "d"], score: [0, 1], date: "1" }, { sides: ["a", "d"], score: [1, 1], pens: [4, 3], extraTime: true, date: "2" }],
 };

@@ -1,4 +1,4 @@
-// Made by scripts/fetch-demo-data.mjs from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
+// Made by scripts/fetch-demo-data.ts from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
 // Every game of the 2024 Stanley Cup playoffs (the 2023-24 season, which spxn.com calls 2023), with each team's conference. Source: the NHL
 // (credited "NHL", as spxn.com credits it).
 export const NHL_2024 = {

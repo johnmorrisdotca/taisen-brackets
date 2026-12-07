@@ -1,4 +1,4 @@
-// Made by scripts/fetch-demo-data.mjs from spxn.com's public API (soccer_matches), retrieved 2026-10-14; do not edit.
+// Made by scripts/fetch-demo-data.ts from spxn.com's public API (soccer_matches), retrieved 2026-10-14; do not edit.
 // The knockout matches of the men's World Cups of 1938 and 2022, from The Fjelstul World Cup Database, https://github.com/jfjelstul/worldcup,
 // © 2023 Joshua C. Fjelstul, Ph.D., under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/legalcode). This file is an adaptation
 // of that database (a selection of its fields) and is shared under the same licence; the rest of this repository is MIT.

@@ -1,4 +1,4 @@
-// Made by scripts/fetch-demo-data.mjs from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
+// Made by scripts/fetch-demo-data.ts from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
 // Every game of the 2022 MLB postseason, with each team's league. The information was obtained free of charge from and is copyrighted by
 // Retrosheet (www.retrosheet.org).
 export const MLB_2022 = {

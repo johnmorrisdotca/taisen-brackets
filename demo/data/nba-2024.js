@@ -1,4 +1,4 @@
-// Made by scripts/fetch-demo-data.mjs from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
+// Made by scripts/fetch-demo-data.ts from spxn.com's public API (games, alignment), retrieved 2026-10-14; do not edit.
 // Every game of the 2024 NBA playoffs (the 2023-24 season, which spxn.com calls 2023), with each team's conference. The games come from
 // English Wikipedia (https://en.wikipedia.org/wiki/2024_NBA_playoffs), under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/legalcode).
 // This file is an adaptation of that and is shared under the same licence; the rest of this repository is MIT.

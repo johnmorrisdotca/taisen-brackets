@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The package’s build and maintenance scripts and demo tests use TypeScript and are type-checked by `pnpm check`.
+
 ## [1.2.0] - 2026-12-06
 
 ### Added
@@ -114,7 +118,7 @@ The npm page and the demo open on the best of it, in motion. No change to the pa
 ### Changed
 
 - **README: the first thing is a bracket filling in.** The 2022 World Cup knockout fills in game by game (`docs/images/hero-fill-*.webp`), then "The best of it", a picture each: the judo scoreboard on flip cards from the first second to ippon, the mat queue, a provincial ranking list re-ordering with its movement arrows, the broadcast results board, a medal table changing from one Games to the next, and the road look. Every animation is an animated webp in a light and a dark twin, under 150 kB each. The README is shorter than before: "Every sport" moved to `docs/every-sport.md` and the per-layout pictures and examples to the end of `docs/layouts.md` (nothing removed).
-- **The pictures are made by a script from the demo:** `pnpm animations` (`scripts/animations.mjs`) takes one frame per step with Playwright, from the demo's own data, and joins them with `img2webp`.
+- **The pictures are made by a script from the demo:** `pnpm animations` (`scripts/animations.ts`) takes one frame per step with Playwright, from the demo's own data, and joins them with `img2webp`.
 - **Demo: it opens on the World Cup bracket filling in game by game**, with its options beside it on a desk (the bracket and its play bar stay in view while the options scroll) and under it on a phone, where the bar is pinned at the top. Pause, Play again and a slider hold or replay any game; changing the sport's options, the look, the language or the layout while it plays leaves the games coming in; the stage keeps room for the finished bracket so nothing below moves. The address holds `game` and `play=0` once it is paused (an address that names a game opens paused at it); a reader who prefers reduced motion gets the finished bracket. A jump bar leads to the judo, ranking, medal and broadcast sections.
 
 ## [0.17.2] - 2026-10-20
@@ -383,7 +387,7 @@ No change to the package's code. The README's pictures were checked against 0.6.
 - **Team names in a language.** `Team.names` (by locale code), the `teamName(team, locale)` option, and `countryName(isoCode, locale)`, which asks `Intl.DisplayNames` (the home nations too), so a World Cup shows every country in the chosen language with no list written. `Team.region` carries the ISO code.
 - A tie can be a `walkover`; a side that had a bye says so beside its score in the language.
 - **A real example for every sport**, read from spxn.com like the others: the 2024 NBA playoffs, the playoffs of the 2024 NFL season (byes, the Super Bowl at the centre), the 2024 CFL playoffs (byes, the Grey Cup), and the 1984 Stanley Cup playoffs (the Campbell and Wales conferences, a best-of-five first round), beside the NHL 2024, MLB 2022 and the World Cups. Each has its source in NOTICE.md and the demo's footer, and a test that pins its champion and final score.
-- **The demo** has a sport picker with its editions, a language switcher (EN, FR, JA, ES, DE) that drives every example, the poster included, remembered in `localStorage`, and the shared family header and footer (the family template of 2026-10-15b, `scripts/page.mjs`, the family block of the README).
+- **The demo** has a sport picker with its editions, a language switcher (EN, FR, JA, ES, DE) that drives every example, the poster included, remembered in `localStorage`, and the shared family header and footer (the family template of 2026-10-15b, `scripts/page.ts`, the family block of the README).
 - docs/languages.md: every term of every language, what it was checked against, and what still needs a native reader. The README has a "Languages" section and a gallery of the sports.
 
 ### Changed

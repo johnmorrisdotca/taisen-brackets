@@ -1,5 +1,5 @@
-import type { RankingCard, RankingEntry, RankingMeeting } from "../../src/index.ts";
-interface SampleList { category: { age?: string; sex?: "men" | "women"; weight?: string }; date: string; entries: RankingEntry[] }
+import type { RankingCard, RankingEntry, RankingMeeting, RankingName } from "../../src/index.ts";
+interface SampleList { category: { age?: string; sex?: "men" | "women"; weight?: string }; date: string; entries: (RankingEntry & { name: RankingName; points: number })[] }
 export const RANKING_SAMPLE: {
   title: string;
   source: string;

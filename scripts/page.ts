@@ -1,5 +1,5 @@
 // The demo's one page, made from demo/index.html and the family's shared head, header, footer and language chooser
-// (family-template.mjs). The Pages build (site.mjs) writes it into site/, and the dev server (dev.mjs) serves the same
+// (family-template.mjs). The Pages build (site.ts) writes it into site/, and the dev server (dev.ts) serves the same
 // text, so the tests play the page that is published.
 import { readFileSync } from "node:fs";
 
@@ -28,7 +28,7 @@ const WORDS = {
 /** demo/index.html with the family's blocks put in where its comments say. */
 export function renderIndex() {
   return readFileSync(new URL("../demo/index.html", import.meta.url), "utf8")
-    .replace("<!--family:head-->", familyHead({ id, title: TITLE, description: DESCRIPTION }))
+    .replace("<!--family:head-->", familyHead({ id, title: TITLE, description: DESCRIPTION, ogTitle: undefined, ogDescription: undefined }))
     .replace("<!--family:header-->", familyHeader({ id }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
     .replace("<!--family:footer-->", familyFooter({ id }))

@@ -4,10 +4,11 @@ export interface Example {
   key: string;
   label: string;
   title: string;
-  sport: string;
+  sport: Taisen.League | "wc" | "judo" | "made" | "softball";
   /** The tournament as `drawBracket` takes it. */
-  data: Taisen.BracketInput;
-  options: { roundNames?: readonly string[] | { rounds: readonly { name: string }[] }; roundLabels?: boolean; title?: string };
+  data: Taisen.BracketInput & { teams: readonly Taisen.Team[] };
+  options: Taisen.DrawOptions;
+  titles?: Record<string, string>;
   layouts: string[];
   theme?: string;
 }

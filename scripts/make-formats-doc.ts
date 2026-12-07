@@ -1,13 +1,13 @@
 // Writes docs/formats.md from the formats in the built package, so that the page and the data cannot disagree.
-//   node scripts/make-formats-doc.mjs           write the page
-//   node scripts/make-formats-doc.mjs --check   exit 1 when the page is not the one the data makes
+//   node scripts/make-formats-doc.ts           write the page
+//   node scripts/make-formats-doc.ts --check   exit 1 when the page is not the one the data makes
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { LEAGUES, LEAGUE_EMBLEMS, playoffEras } from "../dist/index.js";
+const { LEAGUES, LEAGUE_EMBLEMS, playoffEras } = (await import(new URL("../dist/index.js", import.meta.url).href)) as typeof import("../src/index.ts");
 
 const TITLE = { nhl: "NHL (Stanley Cup playoffs)", nba: "NBA", mlb: "MLB", nfl: "NFL", cfl: "CFL", mls: "MLS", worldcup: "FIFA World Cup" };
-const RECORDS = {
+const RECORDS: Record<string, string> = {
   "media.nhl.com": "NHL playoff formats",
   "cdn.nba.com": "NBA Guide playoff results",
   "static.www.nfl.com": "NFL Record & Fact Book",
@@ -17,14 +17,14 @@ const RECORDS = {
   "static.cfl.ca": "BC Lions season records",
   "press.cfl.ca": "CFL season cancellation",
 };
-const RECORD_PAGES = {
+const RECORD_PAGES: Record<string, string> = {
   "/wp-content/uploads/2026-CFL-Guide.pdf": "CFL standings and results",
   "/league-reports/competition-guidelines/": "2026 MLS competition guidelines",
   "/news/major-league-soccer-announces-2027-sprint-season-schedule": "2027 MLS Sprint Season schedule",
   "/news/mls-announces-new-competition-format-for-the-2027-28-mls-season": "2027–28 MLS competition announcement",
 };
 
-function sourceLink(url) {
+function sourceLink(url: string) {
   const { hostname, pathname, hash } = new URL(url);
   const label = hostname === "en.wikipedia.org"
     ? decodeURIComponent(pathname.slice("/wiki/".length)).replace(/_/g, " ")
@@ -36,7 +36,7 @@ export function formatsPage() {
   const out = [
     "# Formats by era",
     "",
-    "`playoffFormat(league, year)` returns the entry for the season, or `null` when the league had no playoff, or this package does not cover it. This page is written from the data in `src/presets.ts` by `scripts/make-formats-doc.mjs`; do not edit it by hand.",
+    "`playoffFormat(league, year)` returns the entry for the season, or `null` when the league had no playoff, or this package does not cover it. This page is written from the data in `src/presets.ts` by `scripts/make-formats-doc.ts`; do not edit it by hand.",
     "",
     "The last column cites league records and English Wikipedia. The original Wikipedia checks used the MediaWiki API on 2026-10-13. Wikipedia's text is under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Entries use facts such as years, round names, series lengths, team counts and byes. The year is the year the playoffs are played in (the NHL's and the NBA's 2024 are the playoffs of the 2023–24 season), except for the NFL, whose 2024 season had playoffs in January and February 2025. Open-ended league eras apply to later seasons. World Cup formats apply only to the editions covered.",
     "",
@@ -66,7 +66,7 @@ export function formatsPage() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const path = new URL("../docs/formats.md", import.meta.url);
   if (process.argv.includes("--check")) {
-    if (readFileSync(path, "utf8") !== formatsPage()) { console.error("docs/formats.md is not what the data makes: run node scripts/make-formats-doc.mjs"); process.exit(1); }
+    if (readFileSync(path, "utf8") !== formatsPage()) { console.error("docs/formats.md is not what the data makes: run node scripts/make-formats-doc.ts"); process.exit(1); }
     console.log("ok   docs/formats.md matches the data");
   } else writeFileSync(path, formatsPage());
 }
