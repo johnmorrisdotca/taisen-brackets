@@ -1,12 +1,13 @@
 // The demo's medal table, played in a real browser: the state is in the address, the filters change the rows, every size draws, and nothing scrolls sideways.
-import { expect, test } from "./demo-fixture.mjs";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./demo-fixture.ts";
 
-const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-const table = (page) => page.locator("#medal-stage > svg");
+const noSidewaysScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+const table = (page: Page) => page.locator("#medal-stage > svg");
 
 test("the medal table draws for each size from the address, without scrolling sideways", async ({ page }) => {
   test.setTimeout(180_000);
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const [size, box] of [["tv", "1920 1080"], ["tablet", "1280 800"], ["tablet-tall", "800 1280"], ["phone", "600 1300"], ["square", "1080 1080"], ["portrait", "1080 1350"]]) {
     await page.goto(`/?msize=${size}`);

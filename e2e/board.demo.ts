@@ -1,11 +1,12 @@
 // The demo's judo scoreboard, played in a real browser: the state is in the address, the controls change the drawing, both styles and every size draw, and nothing scrolls sideways.
-import { expect, test } from "./demo-fixture.mjs";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./demo-fixture.ts";
 
-const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-const board = (page) => page.locator("#board-stage > svg");
+const noSidewaysScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+const board = (page: Page) => page.locator("#board-stage > svg");
 
 test("the scoreboard draws in each style and size from the address, without scrolling sideways", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const [size, box] of [["tv", "1920 1080"], ["tablet", "1280 800"], ["tablet-tall", "800 1280"]]) {
     for (const style of ["board", "flip"]) {
@@ -54,16 +55,16 @@ test("the controls are at least 44 pixels, and the call that draws the board is 
   await page.goto("/");
   for (const button of await page.locator("#board-controls button").all()) {
     const box = await button.boundingBox();
-    expect(box.height).toBeGreaterThanOrEqual(43.5);
+    expect(box!.height).toBeGreaterThanOrEqual(43.5);
   }
   await page.locator("#board-code-box summary").click();
   await expect(page.locator("#board-code")).toContainText("judoScoreboard(");
 });
 
-const queue = (page) => page.locator("#queue-stage > svg");
+const queue = (page: Page) => page.locator("#queue-stage > svg");
 
 test("the mat queue board draws one to six mats in each size from the address, and the number of mats is in the address", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const mats of [1, 3, 6]) for (const size of ["tv", "tablet", "tablet-tall"]) {
     await page.goto(`/?qmats=${mats}&qsize=${size}`);
@@ -90,10 +91,10 @@ test("the contest card shows the category and the two athletes, and the language
   await expect(page.locator("#queue-code")).toContainText("judoContestCard(");
 });
 
-const roadPanel = (page) => page.locator("#judoroad-stage > svg");
+const roadPanel = (page: Page) => page.locator("#judoroad-stage > svg");
 
 test("the road to the final of a judoka draws from the address for each size and athlete, and the address follows the controls", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const size of ["tv", "tablet", "tablet-tall"]) {
     await page.goto(`/?rsize=${size}&rathlete=J02`);

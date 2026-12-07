@@ -1,8 +1,8 @@
 // The builder page: each row of choices redraws the bracket and rewrites the code, the code is the family's embed panel with the call that draws it, and nothing is wider than the screen.
-import { expect, test } from "./demo-fixture.mjs";
+import { expect, test } from "./demo-fixture.ts";
 
 test("a choice redraws the bracket and rewrites the code", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await page.goto("/builder.html");
   await page.waitForSelector('body[data-ready="true"]');
@@ -26,7 +26,7 @@ test("a choice redraws the bracket and rewrites the code", async ({ page }) => {
   const embedded = page.frameLocator('#embed-panel [part="preview"] iframe').locator("#bracket > svg");
   await expect(frame).toBeAttached();
   await expect(embedded).toBeAttached();
-  const [width, height] = (await stage.getAttribute("viewBox")).split(" ").slice(2).map(Number);
+  const [width, height] = (await stage.getAttribute("viewBox"))!.split(" ").slice(2).map(Number);
   await expect(frame).toHaveAttribute("width", String(Math.round(width)));
   await expect(frame).toHaveAttribute("height", String(Math.ceil(height) + 32));
   await expect(page.frameLocator('#embed-panel [part="preview"] iframe').locator("kazoku-page-credits")).toBeVisible();
@@ -39,7 +39,7 @@ test("nothing the builder had before the shared panel is gone: the six rows, The
   await page.goto("/builder.html");
   await page.waitForSelector('body[data-ready="true"]');
   const panel = page.locator("#embed-panel");
-  for (const [key, values] of [["teams", ["4", "8", "16"]], ["size", ["wide", "square", "card", "phone"]], ["look", ["classic", "road"]], ["theme", ["auto", "light", "dark", "poster"]], ["layout", ["tree", "rows", "shields", "update", "columns"]], ["background", ["none", "midnight", "ice", "hardwood", "pitch", "turf"]]]) {
+  for (const [key, values] of [["teams", ["4", "8", "16"]], ["size", ["wide", "square", "card", "phone"]], ["look", ["classic", "road"]], ["theme", ["auto", "light", "dark", "poster"]], ["layout", ["tree", "rows", "shields", "update", "columns"]], ["background", ["none", "midnight", "ice", "hardwood", "pitch", "turf"]]] as const) {
     await expect(page.locator(`[data-choice="${key}"] button`), key).toHaveText(values);
   }
   await expect(page.locator('[data-testid="stage"] > svg')).toBeVisible();
