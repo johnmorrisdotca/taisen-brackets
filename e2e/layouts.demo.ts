@@ -1,7 +1,8 @@
 // The demo's layout switcher, played in a real browser: each layout on the sports that suit it, at a phone's width and a desk's, without scrolling sideways.
-import { expect, test } from "./demo-fixture.mjs";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./demo-fixture.ts";
 
-const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+const noSidewaysScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const LAYOUTS = [
   ["nhl2024", "rows", ".tb-slot"], ["nhl2024", "update", ".tb-emptybar, .tb-slot"], ["nfl2024", "columns", ".tb-cslot"], ["wc2022", "shields", ".tb-shield"],
   ["nba2024playin", "playin", ".tb-arrow"], ["nba2024", "series", ".tb-series"], ["cupGroups", "groups", ".tb-gtile"], ["softballGroups", "groups", ".tb-gtile"], ["mlb2025", "picture", ".tb-ptile"], ["nhl2024", "picture", ".tb-pbadge"],
@@ -9,7 +10,7 @@ const LAYOUTS = [
 
 test("every layout opens from the address and from its button, draws what it is, and does not scroll sideways", async ({ page }) => {
   test.setTimeout(120_000);
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const [ex, layout, marker] of LAYOUTS) {
     await page.goto(`/?ex=${ex}&layout=${layout}`);

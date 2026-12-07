@@ -1,8 +1,8 @@
 // The embed page: a page made for an iframe, drawing what its address says and nothing else.
-import { expect, test } from "./demo-fixture.mjs";
+import { expect, test } from "./demo-fixture.ts";
 
 test("the embed page draws a bracket from its address, with nothing else on the page", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/embed.html?look=road&theme=dark&locale=ja&size=square&title=Aurora%20Cup");
   const svg = page.locator("#bracket > svg");

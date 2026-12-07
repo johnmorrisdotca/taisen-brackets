@@ -1,9 +1,10 @@
 // The demo's first screen, played in a real browser: the World Cup bracket opens whole and still, with its play bar in view on a phone and on a desk; the games come in while the mouse is over the bracket (a tap on a touch screen), stop when it leaves, and Play, Pause and a change to an option work as before.
-import { expect, test } from "./demo-fixture.mjs";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./demo-fixture.ts";
 
-const played = async (page) => Number((await page.locator('[data-testid="game-out"]').textContent()).split(" of ")[0]);
+const played = async (page: Page) => Number((await page.locator('[data-testid="game-out"]').textContent())!.split(" of ")[0]);
 // Measured in the page in one go: the bracket is drawn again every game, so an element found a moment ago may be gone.
-const inView = (page, selector) =>
+const inView = (page: Page, selector: string) =>
   page.evaluate((query) => {
     const box = document.querySelector(query)?.getBoundingClientRect();
     return box !== undefined && box.y >= 0 && box.y + Math.min(box.height, 120) <= window.innerHeight;

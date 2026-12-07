@@ -1,12 +1,13 @@
 // The demo's broadcast boards, played in a real browser: the state is in the address, every example draws at each width, the size of the board is the one resultsBoardSize says, and nothing scrolls sideways.
-import { expect, test } from "./demo-fixture.mjs";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./demo-fixture.ts";
 
-const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-const board = (page) => page.locator("#boards-stage > svg");
+const noSidewaysScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+const board = (page: Page) => page.locator("#boards-stage > svg");
 
 test("every example draws at each width and look from the address, without scrolling sideways", async ({ page }) => {
   test.setTimeout(180_000);
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const ex of ["apparatus", "allAround", "swimming", "athletics", "skating"]) {
     await page.goto(`/?gex=${ex}&gwidth=720`);

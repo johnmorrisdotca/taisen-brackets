@@ -1,6 +1,14 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": { "noEmit": true, "rootDir": ".", "types": ["node"] },
-  "include": ["src", "test"],
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "allowJs": true,
+    "types": ["node"],
+    // Resolve imports inside browser callbacks to the corresponding files in the checkout.
+    "paths": { "/dist/*": ["./src/*"], "/*": ["./demo/*"] }
+  },
+  "include": ["src", "test", "e2e/**/*.ts", "scripts/**/*.ts"],
   "exclude": []
 }

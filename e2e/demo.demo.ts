@@ -1,9 +1,9 @@
-import { expect, test } from "./demo-fixture.mjs";
+import { expect, test } from "./demo-fixture.ts";
 
 const examples = ["nhl2024", "nhl1984", "nba2024", "nba2024playin", "mlb2022", "mlb2025", "nfl2024", "cfl2024", "mls2024", "poster", "wc2022", "wc1938", "generic32", "twoLegs", "cupGroups", "softballGroups"];
 
 test("the demo draws a bracket and does not scroll sideways", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page.locator("#stage > svg")).toBeVisible();
@@ -18,10 +18,10 @@ test("every example draws, and at the width of the page: a phone gets the tall d
   for (const key of examples) {
     await page.goto(`/?ex=${key}`);
     const box = await page.locator("#stage > svg").boundingBox();
-    expect(box.width).toBeGreaterThan(200);
+    expect(box!.width).toBeGreaterThan(200);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const viewBox = await page.locator("#stage > svg").getAttribute("viewBox");
-    const [, , w, h] = viewBox.split(" ").map(Number);
+    const [, , w, h] = viewBox!.split(" ").map(Number);
     if (phone) expect(w).toBe(390);
     else expect(w).toBe(1200);
     if (phone) expect(h).toBeGreaterThan(w);
@@ -53,7 +53,7 @@ test("the table and the call are there, and 44 pixels is the least a control giv
     // A control the example has no use for is hidden (the AT chip outside the columns layout).
     if (!(await button.isVisible())) continue;
     const box = await button.boundingBox();
-    expect(box.height).toBeGreaterThanOrEqual(43.5);
+    expect(box!.height).toBeGreaterThanOrEqual(43.5);
   }
 });
 
@@ -91,7 +91,7 @@ test("the language switcher changes the rounds, the notes and the countries, and
 });
 
 test("a league's champion gets its emblem, which the Trophy switch and style choice change, and a made-up bracket has none", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?ex=nhl2024");
   const emblem = page.locator("#stage > svg .tb-emblem");
@@ -117,7 +117,7 @@ test("a league's champion gets its emblem, which the Trophy switch and style cho
 const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
 
 test("the background picker: every example opens on its own, twenty-five presets, custom colours, and a picture read in the browser", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?ex=nhl2024");
   const svg = page.locator("#stage > svg");
@@ -176,7 +176,7 @@ test("the bracket's picture, table and call are three tabs in one place, and no 
   await expect(page.locator("#table-panel")).toBeHidden();
   await expect(page.locator("#code-panel")).toBeHidden();
   // The tabs are beside the picture: the table and the call open where the picture was, not at the foot of the page.
-  const below = async (id) => { const tabs = await page.locator("#viewtabs").boundingBox(), box = await page.locator(id).boundingBox(); return box.y - (tabs.y + tabs.height); };
+  const below = async (id: string) => { const tabs = await page.locator("#viewtabs").boundingBox(), box = await page.locator(id).boundingBox(); return box!.y - (tabs!.y + tabs!.height); };
   expect(await below("#stage")).toBeLessThan(40);
   await page.locator("#tab-table").click();
   await expect(page.locator("#stage")).toBeHidden();

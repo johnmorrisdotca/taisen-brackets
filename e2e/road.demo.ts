@@ -1,12 +1,13 @@
 /* global getComputedStyle */
 // The demo's road look, road to the final, links, path and flags, played in a real browser.
-import { expect, test } from "./demo-fixture.mjs";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./demo-fixture.ts";
 
-const noSidewaysScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+const noSidewaysScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const SPORTS = ["nhl2024", "nba2024", "mlb2022", "nfl2024", "cfl2024", "mls2024", "wc2022", "poster"];
 
 test("the road look is the demo's default, the classic look is one tap away, and a tap on the size card draws a tall post", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?ex=wc2022");
   await expect(page.locator("#stage > svg")).toHaveClass(/tb-look-road/);
@@ -25,12 +26,12 @@ test("the road look is the demo's default, the classic look is one tap away, and
 
 test("every sport draws in the road look at every size, and in the road to the final, without scrolling sideways", async ({ page }, info) => {
   test.setTimeout(240_000);
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const key of SPORTS) {
     for (const size of ["wide", "card", "phone"]) {
       await page.goto(`/?ex=${key}&size=${size}`);
-      const [, , w] = (await page.locator("#stage > svg").getAttribute("viewBox")).split(" ").map(Number);
+      const [, , w] = (await page.locator("#stage > svg").getAttribute("viewBox"))!.split(" ").map(Number);
       expect(w).toBe(size === "wide" ? 1200 : size === "card" ? 1080 : 390);
       expect(await noSidewaysScroll(page)).toBe(true);
       await page.goto(`/?ex=${key}&size=${size}&view=road`);
@@ -72,7 +73,7 @@ test("the champion's path is dotted and the other ties are quieter; the boxes ca
   expect(await svg.locator("a.tb-link").count()).toBe(16);
   const first = svg.locator("a.tb-link").first();
   expect(await first.getAttribute("href")).toMatch(/^#tie-/);
-  expect((await first.getAttribute("aria-label")).length).toBeGreaterThan(10);
+  expect((await first.getAttribute("aria-label"))!.length).toBeGreaterThan(10);
   await expect(page.locator("#code")).not.toBeEmpty();
   expect(page.url()).toContain("links=1");
 });
