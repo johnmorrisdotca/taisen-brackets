@@ -1,6 +1,6 @@
 # References
 
-Pictures sent as inspiration for the road look, the backgrounds and the layouts to come. They are **mood only**: nothing is traced from them, and no layout, artwork, logo, trophy or brand mark of theirs is copied into this package. No image of them is committed; each is listed here with a line on what it shows and the date it was received, so that the reason for a design can be found later. The numbers are the order they were sent in.
+Pictures John Morris sent as inspiration for the road look, the backgrounds and the layouts to come. They are **mood only**: nothing is traced from them, and no layout, artwork, logo, trophy or brand mark of theirs is copied into this package. No image of them is committed; each is listed here with a line on what it shows and the date it was received, so that the reason for a design can be found later. The numbers are the order they were sent in.
 
 ## The road look (0.4.0)
 
@@ -48,4 +48,4 @@ Pictures sent as inspiration for the road look, the backgrounds and the layouts 
 
 ## Asked for
 
-- A group-stage table drawing, from the group cards above (62, 63, 65): groups with flags and wins and losses or points. It was requested on 2026-10-14. Built in 0.6.0 as the `groups` layout; the other layouts above (rows, shields, update, columns, play-in, the series card, headers) are 0.6.0 too. See the [roadmap](./roadmap.md) and [layouts](./layouts.md).
+- A group-stage table drawing, from the group cards above (62, 63, 65): groups with flags and wins and losses or points. John Morris asked for it on 2026-10-14. Built in 0.6.0 as the `groups` layout; the other layouts above (rows, shields, update, columns, play-in, the series card, headers) are 0.6.0 too. See the [roadmap](./roadmap.md) and [layouts](./layouts.md).

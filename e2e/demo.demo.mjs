@@ -169,7 +169,7 @@ for (const code of ["fr", "ja", "es", "de", "zh-Hans", "ko"]) {
   });
 }
 
-// Decided 2026-11-02: the bracket's table and call were two folds at the foot of a very long page, and every road card had a fold of its own.
+// John, 2026-11-02 (MODULES-113): the bracket's table and call were two folds at the foot of a very long page, and every road card had a fold of its own.
 test("the bracket's picture, table and call are three tabs in one place, and no road card holds a fold", async ({ page }) => {
   await page.goto("/?ex=wc2022");
   await expect(page.locator("#stage > svg")).toBeVisible();
