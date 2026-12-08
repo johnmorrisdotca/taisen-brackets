@@ -345,7 +345,7 @@ function roadCards() {
   }).join("");
 }
 
-/** One switch for the four road cards: their pictures, or their tables (John, 2026-11-02: no fold in every card). */
+/** One switch for the four road cards: their pictures, or their tables (decided 2026-11-02: no fold in every card). */
 $("road-view").addEventListener("click", (event) => {
   const b = event.target.closest("button");
   if (!b) return;
