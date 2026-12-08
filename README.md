@@ -24,7 +24,7 @@ Give it the games, series, two-legged ties or replays of a tournament and it wor
 
 ## The best of it
 
-The moving pictures below are drawn by the package from the demo's own data and made by `pnpm animations` (slowly, a step at a time) and `pnpm images`. In the demo they stand still until the pointer is over them (a tap on a phone) and Play and Pause work as well. Brackets of every sport and layout are in [Every sport](./docs/every-sport.md) and [Layouts](./docs/layouts.md).
+The animations use the demo data and are made with `pnpm animations` and `pnpm images`. In the demo, hover or tap to play, or use Play and Pause. Brackets of every sport and layout are in [Every sport](./docs/every-sport.md) and [Layouts](./docs/layouts.md).
 
 ### A bracket filling in, game by game
 
@@ -218,7 +218,7 @@ Guides: [script tag](./docs/guides/html-and-cdn.md), [Vite and webpack](./docs/g
 
 ## Guides
 
-Eighteen guides, each with a Japanese twin in [`docs/guides/ja/`](./docs/guides/ja/), are published on the [documentation site](https://johnmorrisdotca.github.io/taisen-brackets/docs/) with the reference for every export. `pnpm docs:check` checks the guides, API reference and runnable examples against the built package. The ways in (a script tag, Vite and webpack, React, Vue, Svelte, Angular, an iframe, TypeScript and Node) are under "Every way to use it" above; the rest are here.
+The [documentation site](https://johnmorrisdotca.github.io/taisen-brackets/docs/) publishes 18 guides in [English and Japanese](./docs/guides/ja/) and a reference for every export. `pnpm docs:check` checks the guides, API reference and runnable examples.
 
 | Guide | What it is for |
 | --- | --- |
@@ -596,9 +596,9 @@ From 1.0.0 the package follows [semantic versioning](https://semver.org/):
 | Minor (1.**1**.0) | New leagues, eras, layouts, looks, languages, exports and options. A format or a word corrected from its source is named in the changelog. |
 | Major (**2**.0.0) | Removing an id or an export, or a breaking change to the API, to an option's values or to the custom properties (`--tb-*`). |
 
-Ids are a promise. A league id (`LEAGUES`), a layout, a look, a theme, a size, a background preset, a language code, an emblem id and every export are never renamed so that they stop working. If one is renamed, the old name keeps working until the next major version. `playoffFormat(league, year)` keeps answering for every league and year it answers for now.
+League ids (`LEAGUES`), layouts, looks, themes, sizes, backgrounds, language codes, emblem ids and exports stay valid until the next major version. `playoffFormat(league, year)` keeps covering every league and year it already supports.
 
-The drawings are tested byte for byte, so a release that changes one says so. If your pages need a bracket to be drawn exactly as it is today, pin an exact version (`"@johnmorrisdotca/taisen-brackets": "1.0.0"`, or `taisen-brackets@1.0.0` in a CDN address) rather than a range or `@1`. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
+The drawings are tested byte for byte, and the changelog records drawing changes. To keep a drawing the same, pin an exact npm or CDN version such as `taisen-brackets@1.0.0`.
 
 ## Limits
 
@@ -631,7 +631,7 @@ Any current browser, and Node 22 or later. The package makes no network request 
 
 ## How it compares
 
-Libraries that draw brackets exist for several frameworks. Taisen's difference is what it does with the data: it takes the games as they were played (series, legs, replays, shoot-outs), works out the tree, and draws one deterministic SVG string that needs no framework, no DOM and no script. [docs/compare.md](./docs/compare.md) has the table: brackets-viewer.js, react-tournament-brackets, react-brackets, bracketry and jquery-bracket, with each one's licence read from its repository and package. Only ideas are taken from them, no code.
+Taisen builds the tree from results, including series, legs, replays and shoot-outs, and returns a deterministic SVG string. The [comparison table](./docs/compare.md) lists the features and licences of five bracket libraries.
 
 ## Where it comes from
 
@@ -639,8 +639,8 @@ The layout began as the playoff bracket of [spxn.com](https://spxn.com), the his
 
 ### The family
 
-<!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
-Taisen Brackets is one of forty-one packages, each made for the same site, each at
+<!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
+Taisen Brackets is one of forty-three packages, each made for the same site, each at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). The code of every one is MIT.
 
 **Games — board**
@@ -682,6 +682,7 @@ Taisen Brackets is one of forty-one packages, each made for the same site, each 
 - [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し): a drawer of small Japanese text tools: era dates, kanji numerals, readings and sentence difficulty. [Demo](https://johnmorrisdotca.github.io/hikidashi/).
 - [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書): words of Japanese looked up by reading or written form, and the grades, JLPT levels, readings and look-alike pairs of 2,999 kanji. [Demo](https://johnmorrisdotca.github.io/jisho/).
 - [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉): word lists and word-game rules in English, French, German and Japanese. [Demo](https://johnmorrisdotca.github.io/kotoba/).
+- [Nanori](https://github.com/johnmorrisdotca/nanori) (名乗り): Japanese names for test data, weighted by real frequency. [Demo](https://johnmorrisdotca.github.io/nanori/).
 
 **Space Program X**
 
@@ -707,12 +708,16 @@ Taisen Brackets is one of forty-one packages, each made for the same site, each 
 - [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手): sports jerseys, sweaters, kits, caps, helmets and retired-number banners as SVG, front and back, with optional 2.5D turning. [Demo](https://johnmorrisdotca.github.io/senshu-jerseys/).
 - [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦): a sport-agnostic tournament bracket, drawn as SVG, from a list of ties. [Demo](https://johnmorrisdotca.github.io/taisen-brackets/).
 
+**Emblems & heraldry**
+
+- [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (家紋): Japanese family crests as SVG drawn from their construction, searchable by their parts, with a construction animation. [Demo](https://johnmorrisdotca.github.io/kamon-crests/).
+
 **Developer tools**
 
 - [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ): seeded test data and REST APIs for frontend development, with latency and error drills. [Demo](https://spxis.github.io/rest-in-pieces/).
 
 
-**This package is Taisen Brackets.** The demos of all forty-one share one header and footer, so each links the rest.
+**This package is Taisen Brackets.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
 ## Development

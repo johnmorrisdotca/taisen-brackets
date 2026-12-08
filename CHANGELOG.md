@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The playground, builder and embed use the shared page frame and link to their credits.
+
 ## [1.2.0] - 2026-12-06
 
 ### Added

@@ -127,8 +127,8 @@ export function frameQuery(state) {
   }).toString();
 }
 
-/** The `iframe` way. `width` and `height` are the drawn bracket's own, from its `viewBox`; `preview` writes the address as the page sees it. */
+/** The iframe uses the bracket's viewBox dimensions and leaves 32 px for the credit line. */
 export function frameCode(state, width, height, preview) {
   const src = `${preview ? "" : SITE}embed.html?${frameQuery(state)}`.replaceAll("&", "&amp;");
-  return `<iframe\n  src="${src}"\n  title="A knockout bracket"\n  width="${width}"\n  height="${height}"\n  loading="lazy"\n  style="border: 0"\n></iframe>`;
+  return `<iframe\n  src="${src}"\n  title="A knockout bracket"\n  width="${width}"\n  height="${height + 32}"\n  loading="lazy"\n  style="border: 0"\n></iframe>`;
 }

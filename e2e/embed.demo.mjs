@@ -1,7 +1,7 @@
-// The embed page: a page made for an iframe, drawing what its address says and nothing else.
+// The embed page draws the bracket from its address and shows the compact credit link.
 import { expect, test } from "./demo-fixture.mjs";
 
-test("the embed page draws a bracket from its address, with nothing else on the page", async ({ page }) => {
+test("the embed page draws a bracket from its address and shows its credit link", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/embed.html?look=road&theme=dark&locale=ja&size=square&title=Aurora%20Cup");
@@ -9,7 +9,10 @@ test("the embed page draws a bracket from its address, with nothing else on the 
   await expect(svg).toBeVisible();
   await expect(svg).toHaveAttribute("lang", "ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  expect(await page.locator("body > *:not(script)").count()).toBe(1);
+  const credits = page.locator("kazoku-page-credits[embed]");
+  await expect(credits.getByRole("link")).toHaveAttribute("target", "_blank");
+  await expect(credits.getByRole("link")).toContainText("データと出典");
+  await expect(page.locator("body > *:not(script)")).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

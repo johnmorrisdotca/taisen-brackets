@@ -6,7 +6,7 @@ import { extname, join, normalize } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-import { renderIndex } from "./page.mjs";
+import { renderPage } from "./page.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const port = Number(process.env.PORT ?? 7100);
@@ -17,13 +17,13 @@ createServer(async (request, response) => {
   const rel = normalize(path === "/" ? "/index.html" : path).replace(/^([/\\])+/, "");
   // The demo's trophies come from the emblems package (a dev dependency), served at /dougu-sports/ as the Pages build copies them.
   const emblems = rel.startsWith("dougu-sports/");
-  // What `pnpm site` and the docs build make (the family header's picker, the documentation site) is served from site/.
-  const built = rel.startsWith("docs/") || ["kazoku-parts.js", "embed-panel.js", "api.html", "llms.txt", "llms-full.txt"].includes(rel);
+  // The shared assets and the documentation site are served from site/.
+  const built = rel.startsWith("docs/") || ["family.css", "kazoku-parts.js", "embed-panel.js", "api.html", "llms.txt", "llms-full.txt"].includes(rel);
   const base = built ? join(root, "site") : emblems ? join(root, "node_modules", "@johnmorrisdotca", "dougu-sports", "dist") : rel.startsWith("dist/") ? root : join(root, "demo");
   const file = join(base, emblems ? rel.slice("dougu-sports/".length) : rel);
   if (!file.startsWith(root)) { response.writeHead(403).end("no"); return; }
   try {
-    const body = rel === "index.html" ? Buffer.from(renderIndex()) : await readFile(file);
+    const body = ["index.html", "builder.html", "embed.html"].includes(rel) ? renderPage(rel) : await readFile(file);
     response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" }).end(body);
   } catch {
     response.writeHead(404, { "content-type": "text/plain" }).end("not found");

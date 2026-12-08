@@ -1,10 +1,11 @@
-// Builds the static demo for GitHub Pages into ./site: the page (made by page.mjs from the family's shared header and footer), its scripts and styles, and the compiled library beside them.
+// Builds the demo pages, scripts, styles and compiled library into ./site for GitHub Pages.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { build } from "esbuild";
+import { pageProblems } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
-import { renderIndex } from "./page.mjs";
+import { renderPage } from "./page.mjs";
 
 /** What the family's card shows (scripts/screenshots.mjs makes it): the words of og:image:alt and of the README's top picture. */
 const ALT = "Taisen Brackets: the knockout stage of the 2022 World Cup in two halves that meet at the final, with a round flag for each nation, the scores and Argentina under a cup as champion.";
@@ -18,17 +19,13 @@ cpSync("dist", "site/dist", { recursive: true, filter: (from) => !/\.d\.ts$/.tes
 cpSync("node_modules/@johnmorrisdotca/dougu-sports/dist", "site/dougu-sports", { recursive: true, filter: (from) => !/\.d\.ts$/.test(from) });
 // The demo's page carries the family's card in its <head> (og:image, twitter:image, the icon); the three pictures are published beside it.
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-writeFileSync("site/index.html", renderIndex().replace("</head>", `  ${thumbnailHead(pkg, { alt: ALT })}\n</head>`));
+for (const file of ["index.html", "builder.html", "embed.html"]) {
+  const html = renderPage(file);
+  const problems = pageProblems(html, { embed: file === "embed.html" });
+  if (problems.length > 0) throw new Error(`${file}: ${problems.join(", ")}`);
+  writeFileSync(`site/${file}`, file === "index.html" ? html.replace("</head>", `  ${thumbnailHead(pkg, { alt: ALT })}\n</head>`) : html);
+}
 publishThumbnails(".", "site");
-// The family header's language picker and theme switch, as one small module for every page of the site (the demo, the embed page and the docs).
-await build({
-  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\n', resolveDir: process.cwd() },
-  outfile: "site/kazoku-parts.js",
-  bundle: true,
-  format: "esm",
-  minify: true,
-  logLevel: "silent",
-});
 // The family's embed panel for the builder page, as one small module.
 await build({
   stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/embed-panel/define";\n', resolveDir: process.cwd() },

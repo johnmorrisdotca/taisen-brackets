@@ -49,12 +49,12 @@ test("the options are what the rows chose: a road look adds seeds and a backgrou
   assert.deepEqual(drawOptions({ ...STATE, look: "classic", background: "pitch" }), { size: "wide", look: "classic", theme: "light", layout: "tree", background: "pitch" });
 });
 
-test("the frame uses the drawn dimensions and preserves all the builder choices", () => {
+test("the iframe fits the bracket and its credit line and preserves the builder choices", () => {
   const query = new URLSearchParams(frameQuery({ ...STATE, teams: "16", theme: "dark", size: "card", layout: "shields", background: "ice" }));
   assert.deepEqual(Object.fromEntries(query), { look: "road", theme: "dark", size: "card", teams: "16", layout: "shields", background: "ice" });
   const copied = frameCode(STATE, 960, 540, false);
   assert.match(copied, /src="https:\/\/johnmorrisdotca\.github\.io\/taisen-brackets\/embed\.html\?look=road&amp;theme=light&amp;size=wide&amp;teams=8&amp;layout=tree&amp;background=none"/);
   assert.match(copied, /width="960"/);
-  assert.match(copied, /height="540"/);
+  assert.match(copied, /height="572"/);
   assert.match(frameCode(STATE, 960, 540, true), /src="embed\.html\?look=road/);
 });

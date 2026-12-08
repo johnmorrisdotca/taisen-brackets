@@ -57,5 +57,5 @@ Knockout brackets as SVG for the NHL, NBA, MLB, NFL, CFL, MLS and the World Cup,
 - Every drawing is plain SVG made from data: no DOM, no network, no script; tests compare drawings byte for byte (`test/__snapshots__`).
 - Tests run with `node --test` on TypeScript source (Node 22.18 or later); there is no test runner dependency.
 - Every export has a TSDoc summary, `@param`, `@returns` and an `@example` that runs: `pnpm docs:check` runs them, and `pnpm test` checks they are there.
-- Shared files are copied unchanged and held to recorded hashes (`test/family.test.ts`, `test/docs-site.test.ts`, `test/standard.test.ts`): `scripts/family-template.mjs`, `scripts/family-readme.mjs`, `demo/family.css`, `scripts/docs-site.mjs`, `e2e/docs-site.demo.mjs`, `scripts/check-standard.mjs`.
+- The shared template, stylesheet, README generator and docs site come from kazoku-ui. The shared copies `e2e/docs-site.demo.mjs` and `scripts/check-standard.mjs` are held to recorded hashes.
 - First npm publication and trusted publisher setup are the maintainer's.
