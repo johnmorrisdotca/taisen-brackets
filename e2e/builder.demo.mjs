@@ -28,7 +28,8 @@ test("a choice redraws the bracket and rewrites the code", async ({ page }) => {
   await expect(embedded).toBeAttached();
   const [width, height] = (await stage.getAttribute("viewBox")).split(" ").slice(2).map(Number);
   await expect(frame).toHaveAttribute("width", String(Math.round(width)));
-  await expect(frame).toHaveAttribute("height", String(Math.ceil(height)));
+  await expect(frame).toHaveAttribute("height", String(Math.ceil(height) + 32));
+  await expect(page.frameLocator('#embed-panel [part="preview"] iframe').locator("kazoku-page-credits")).toBeVisible();
   expect(await embedded.evaluate((svg) => svg.outerHTML)).toBe(await stage.evaluate((svg) => svg.outerHTML));
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);

@@ -13,7 +13,7 @@ const ALLOWED: Allowed[] = [
   {
     file: "README.md",
     between: ["<!-- family:start", "<!-- family:end -->"],
-    reason: "The list of the family is made by scripts/family-readme.mjs from the family's own template, the same in every package; each sibling is listed with its own Japanese name, a proper noun.",
+    reason: "The shared README generator lists each package with its Japanese name.",
   },
   {
     file: "README.md",

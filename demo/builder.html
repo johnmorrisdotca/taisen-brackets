@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Taisen Brackets: build a bracket and copy the code</title>
-  <meta name="description" content="Choose the number of teams, the size, the look, the theme, the layout and a background, see the bracket, and copy the code that draws it." />
+  <!--frame:head-->
   <style>
     :root { color-scheme: light dark; --bg: #f6f4ee; --ink: #10151b; --muted: #434b54; --card: #fff; --line: #b9b3a3; --accent: #1f5fa8; --tab: #10151b; --tab-ink: #fff; }
     @media (prefers-color-scheme: dark) { :root { --bg: #0d1218; --ink: #f6f3ea; --muted: #bcc3cb; --card: #18212a; --line: #475463; --accent: #7fb2ee; --tab: #f6f3ea; --tab-ink: #0d1218; } }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; }
-    main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 32px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 32px; --kazoku-ink: var(--ink); --kazoku-surface: var(--card); --kazoku-line: var(--line); --kazoku-accent: var(--accent); }
     h1 { font-size: 1.6rem; margin: 0 0 4px; }
     p { margin: 0 0 10px; max-width: 70ch; }
     .lede, .note { color: var(--muted); }
@@ -26,12 +25,13 @@
     .chips button[aria-pressed="true"] { border-color: var(--tab); background: var(--tab); color: var(--tab-ink); }
     .stage { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; overflow-x: auto; display: grid; justify-items: center; min-height: 240px; }
     .stage svg { max-width: 100%; height: auto; }
-    kazoku-embed-panel { margin-top: 12px; --kazoku-ink: var(--ink); --kazoku-surface: var(--card); --kazoku-line: var(--line); --kazoku-accent: var(--accent); --kazoku-preview-width: 380px; }
+    kazoku-page-header, kazoku-page-credits { margin: 12px 0; }
+    kazoku-embed-panel { margin-top: 12px; --kazoku-preview-width: 380px; }
   </style>
 </head>
 <body>
   <main>
-    <p><a href="./">← The demo</a></p>
+    <!--frame:header-->
     <h1>Build a bracket, copy the code</h1>
     <p class="lede">Choose what you want and the bracket is drawn by the package, here, in your browser. The code under it draws the same one.</p>
     <div class="layout">
@@ -42,7 +42,9 @@
         <p class="note" style="margin-top:12px"><a href="docs/guides/getting-started.html">Getting started</a> · <a href="docs/guides/layouts-and-looks.html">Layouts, looks and backgrounds</a> · <a href="docs/api/main/index.html">API reference</a></p>
       </div>
     </div>
+    <!--frame:credits-->
   </main>
+  <script type="module" src="kazoku-parts.js"></script>
   <script type="module" src="embed-panel.js"></script>
   <script type="module">
     // The builder: the number of teams, the size, the look, the theme, the layout and a background, each a row of buttons; the bracket is drawn with the package's own build
@@ -53,6 +55,7 @@
     const T = { advanceWinners, singleElimination };
     const state = Object.fromEntries(Object.entries(CHOICES).map(([key, one]) => [key, one.default]));
     const query = new URLSearchParams(location.search);
+    if (query.get("lang") === "ja") document.documentElement.lang = "ja";
     for (const [key, one] of Object.entries(CHOICES)) if (one.values.includes(query.get(key))) state[key] = query.get(key);
     const $ = (id) => document.getElementById(id);
     const panel = $("embed-panel");
@@ -118,7 +121,9 @@
       return box;
     };
     panel.note = ({ kind }) => (kind === "iframe" ? "The embed page draws a sample knockout. For your own games, use the call." : "");
-    panel.credits = "Taisen Brackets 対戦 by John Morris (MIT). Every drawing is our own: no team's logo or mark.";
+    panel.credits = document.documentElement.lang === "ja"
+      ? "Taisen Brackets（MIT）。独自の図を使用し、チームのロゴやマークは使用していません。"
+      : "Taisen Brackets (MIT). Original drawings, with no team logos or marks.";
     panel.addEventListener("kazoku-embedchange", (event) => {
       const { kind, reason } = event.detail;
       if (reason === "init") return;

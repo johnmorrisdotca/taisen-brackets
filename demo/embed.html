@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- One bracket and nothing else, for another site's iframe. What it draws comes from its own address, the options of drawBracket:
+<!-- A bracket with its data credit, for another site's iframe. What it draws comes from its own address, the options of drawBracket:
      embed.html?look=road&theme=dark&locale=ja&size=wide&title=Semi-finals (after a # works too). It draws a small made-up knockout,
      stores nothing, tracks nothing and loads nothing from anywhere else. When the bracket is drawn it tells the page around it:
      postMessage({ taisen: "load" }), or { taisen: "error", reason }. -->
@@ -9,16 +9,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="light dark" />
-    <title>Taisen Brackets · a bracket</title>
+    <!--frame:head-->
     <style>
       html, body { margin: 0; background: transparent; }
       body { padding: 4px; line-height: 0; }
       body.builder { padding: 0; }
       #bracket svg { display: block; width: 100%; height: auto; }
+      kazoku-page-credits { display: block; padding-inline: 4px; }
+      kazoku-page-credits:not(:defined) { font: 13px/1.45 system-ui, sans-serif; }
     </style>
   </head>
   <body>
     <div id="bracket"></div>
+    <!--frame:credits-->
+    <script type="module" src="kazoku-parts.js"></script>
     <script type="module">
       import { advanceWinners, drawBracket, LOCALE_CODES, singleElimination } from "./dist/index.js";
       import { CHOICES, tournament } from "./embed-code.js";
