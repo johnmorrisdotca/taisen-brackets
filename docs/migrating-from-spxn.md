@@ -26,7 +26,7 @@ Do (1) first, then (2) where there is a use for it.
 
 ## Steps for (1)
 
-1. `pnpm add @johnmorrisdotca/taisen-brackets` in `web/` (pinned at an exact version, as spxn pins the family's packages).
+1. `pnpm add @johnmorrisdotca/taisen-brackets` in `web/` (pinned at an exact version, as spxn pins John's packages).
 2. Replace `import { buildBracket, type Bracket } from "@/lib/bracket"` with the package's `layoutBracket` and `BracketLayout`. Where `loadPlayoffs` builds a bracket, build `Matchup`s from the `Series` list:
 
    ```js no-run
