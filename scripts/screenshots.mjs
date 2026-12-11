@@ -1,13 +1,13 @@
 // Takes the README's pictures of the demo into docs/images, all of them in one command (`pnpm images`): a desk and a phone, light and dark, the poster, every sport on the background that
 // suits it, the road look and the road to the final, the classic look beside it, the languages, the twenty-five backgrounds as two grids (dark and light), and every layout.
 // The pictures are WebP, made in the browser (no tool beyond Chromium): at the quality used here they are 2 to 3 times smaller than the JPEG they replaced, with no loss anyone can see.
-// It serves the demo on port 7101 (this package's own block, tests and tools from 7101 up) and stops the server it started.
+// It serves the demo on port 7102 (this package's own block, 7100-7124: 7101 tests, 7102 pictures, 7103 and up the rest) and stops the server it started.
 //
 //   node scripts/screenshots.mjs                   every picture of docs/images
 //   node scripts/screenshots.mjs --extra <folder>  also the review shots (taisen-bg-*.png, taisen-layout-*.png) into <folder>
 //   node scripts/screenshots.mjs --thumbnail       only the family's thumbnail, dark thumbnail and icon (docs/images/thumbnail.png, thumbnail-dark.png,
 //                                                  icon.png; scripts/family-thumbnail.mjs), which every run also takes
-// TEST_PORT serves the demo on another port of the block (a worktree: 7102 and up).
+// TEST_PORT serves the demo on another port of the block (a worktree: 7104 and up).
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import process from "node:process";
@@ -23,7 +23,7 @@ const extra = extraAt > -1 ? process.argv[extraAt + 1] : null;
 const onlyThumbnail = process.argv.includes("--thumbnail");
 mkdirSync(out, { recursive: true });
 if (extra) mkdirSync(extra, { recursive: true });
-const port = Number(process.env.TEST_PORT ?? 7101);
+const port = Number(process.env.TEST_PORT ?? 7102);
 const server = spawn(process.execPath, ["scripts/dev.mjs"], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: "ignore" });
 try {
   await new Promise((resolve, reject) => {
