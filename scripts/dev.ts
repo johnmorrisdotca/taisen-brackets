@@ -23,7 +23,7 @@ createServer(async (request, response) => {
   const file = join(base, emblems ? rel.slice("dougu-sports/".length) : rel);
   if (!file.startsWith(root)) { response.writeHead(403).end("no"); return; }
   try {
-    const body = ["index.html", "builder.html", "embed.html"].includes(rel) ? renderPage(rel) : await readFile(file);
+    const body = (rel === "index.html" || rel === "builder.html" || rel === "embed.html") ? renderPage(rel) : await readFile(file);
     response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" }).end(body);
   } catch {
     response.writeHead(404, { "content-type": "text/plain" }).end("not found");

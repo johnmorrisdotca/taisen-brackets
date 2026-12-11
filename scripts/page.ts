@@ -40,7 +40,7 @@ const WORDS = {
 };
 
 /** A demo page with its shared header, metadata and credits. */
-export function renderPage(file: string) {
+export function renderPage(file: keyof typeof PAGES) {
   const texts = PAGES[file];
   const embed = file === "embed.html";
   const html = readFileSync(new URL(`../demo/${file}`, import.meta.url), "utf8")

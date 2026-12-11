@@ -19,7 +19,7 @@ cpSync("dist", "site/dist", { recursive: true, filter: (from) => !/\.d\.ts$/.tes
 cpSync("node_modules/@johnmorrisdotca/dougu-sports/dist", "site/dougu-sports", { recursive: true, filter: (from) => !/\.d\.ts$/.test(from) });
 // The demo's page carries the family's card in its <head> (og:image, twitter:image, the icon); the three pictures are published beside it.
 const pkg = JSON.parse(readFileSync("package.json", "utf8")) as PackageJson;
-for (const file of ["index.html", "builder.html", "embed.html"]) {
+for (const file of (["index.html", "builder.html", "embed.html"] as const)) {
   const html = renderPage(file);
   const problems = pageProblems(html, { embed: file === "embed.html" });
   if (problems.length > 0) throw new Error(`${file}: ${problems.join(", ")}`);
