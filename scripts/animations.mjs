@@ -10,7 +10,7 @@
 //   SLOW=2                                       how many times longer than a scene says each step stays (2: half the speed, which is how the README's pictures are made)
 //   FRAMES_OUT=dir                               also keeps every step as a png there, to look at
 //
-// It serves the demo on port 7103, or TEST_PORT (this package's own block, tests and tools from 7101 up), and stops the server it started.
+// It serves the demo on port 7103, or TEST_PORT (this package's own block, 7100-7124: 7101 tests, 7102 pictures, 7103 and up the rest), and stops the server it started.
 import { spawn, spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
