@@ -91,10 +91,12 @@ export function problems(svg: string, { pad = 1.5, namesOverLines = false }: { p
       if (!inside(b, box, 1)) found.push(`tie ${k}: the text "${t.text}" (${f(b)}) is not inside its box (${f(box)})`);
       marks.forEach((m) => { if (overlap(b, m, 0)) found.push(`tie ${k}: the text "${t.text}" (${f(b)}) is on a mark (${f(m)})`); });
     });
-    texts.forEach((t, i) => texts.slice(i + 1).forEach((u) => {
-      const a = textBox(t), b = textBox(u);
-      if (overlap({ x: a.x + 0.5, y: a.y + 2, w: a.w - 1, h: a.h - 4 }, { x: b.x + 0.5, y: b.y + 2, w: b.w - 1, h: b.h - 4 })) found.push(`tie ${k}: the texts "${t.text}" and "${u.text}" overlap`);
-    }));
+    texts.forEach((t, i) => {
+      texts.slice(i + 1).forEach((u) => {
+        const a = textBox(t), b = textBox(u);
+        if (overlap({ x: a.x + 0.5, y: a.y + 2, w: a.w - 1, h: a.h - 4 }, { x: b.x + 0.5, y: b.y + 2, w: b.w - 1, h: b.h - 4 })) found.push(`tie ${k}: the texts "${t.text}" and "${u.text}" overlap`);
+      });
+    });
   });
   // The champion's mark is not on any box.
   for (const g of all.filter((x) => has(x, "tb-champ"))) {

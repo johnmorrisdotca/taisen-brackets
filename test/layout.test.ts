@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as T from "../src/index.ts";
 import type { Matchup } from "../src/index.ts";
 import { finished } from "./helpers.ts";

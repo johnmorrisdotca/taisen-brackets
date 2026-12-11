@@ -1,6 +1,6 @@
 // The scoreboard of a judo contest: the state it shows, both styles, every size, light and dark, five languages, and that nothing sticks out of its panel or the canvas.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { FLAGS } from "../demo/flags-data.js";
 import * as T from "../src/index.ts";
 import type { JudoBoardOptions, JudoContest } from "../src/index.ts";

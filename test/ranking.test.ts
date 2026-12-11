@@ -1,7 +1,7 @@
 // The ranking list: the ranks and ties, what it writes for a champion, movement and newly ranked athletes, the podium and the other styles, paging, every size, theme and language,
 // and that every text sits inside its row and nothing is stretched.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { FLAGS } from "../demo/flags-data.js";
 import { RANKING_SAMPLE } from "../demo/data/ranking-sample.js";
 import * as T from "../src/index.ts";
@@ -287,7 +287,9 @@ test("every text stays inside the drawing and inside its row, and the texts of a
       for (const { n, b } of ts) {
         if (b.x < box.x - 0.5 || b.x + b.w > box.x + box.w + 0.5 || b.y < box.y - 0.5 || b.y + b.h > box.y + box.h + 0.5) bad.push(`${tag}: "${n.text}" leaves its row`);
       }
-      ts.forEach(({ n, b }, i) => ts.slice(i + 1).forEach(({ n: m, b: c }) => { if (overlap(b, { ...c, h: c.h * 0.8, y: c.y + c.h * 0.1 }, -1) && overlap({ ...b, h: b.h * 0.8, y: b.y + b.h * 0.1 }, c, -1)) bad.push(`${tag}: "${n.text}" touches "${m.text}"`); }));
+      ts.forEach(({ n, b }, i) => {
+        ts.slice(i + 1).forEach(({ n: m, b: c }) => { if (overlap(b, { ...c, h: c.h * 0.8, y: c.y + c.h * 0.1 }, -1) && overlap({ ...b, h: b.h * 0.8, y: b.y + b.h * 0.1 }, c, -1)) bad.push(`${tag}: "${n.text}" touches "${m.text}"`); });
+      });
     }
   }
   assert.deepEqual(bad.slice(0, 8), [], `${bad.length} problems`);

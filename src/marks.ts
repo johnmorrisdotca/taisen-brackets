@@ -145,7 +145,7 @@ export interface MarkContext {
  */
 export function safeHref(url: string): boolean {
   const u = url.trim();
-  // eslint-disable-next-line no-control-regex
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: Reject control characters in link destinations.
   if (u.length === 0 || /[\u0000-\u001f\u007f]/.test(u)) return false;
   if (/^https?:\/\//i.test(u)) return true;
   return !/^[a-z][a-z0-9+.-]*:/i.test(u) && !u.startsWith("//");

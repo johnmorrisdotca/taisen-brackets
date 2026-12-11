@@ -176,7 +176,10 @@ export function build(T, flags = {}) {
   })();
 
   // ----- Made up: the group stage of two cups of clubs that do not exist. The results come from a fixed recipe, so they are the same every time.
-  const lcg = (seed) => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const lcg = (seed) => () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
   const groupCup = (groups, score, seed) => {
     const next = lcg(seed);
     const teams = [];
@@ -184,7 +187,9 @@ export function build(T, flags = {}) {
     groups.forEach((names, gi) => {
       const letter = String.fromCharCode(65 + gi);
       const ids = names.map((n, i) => `${letter}${i + 1}`);
-      names.forEach((name, i) => teams.push({ id: ids[i], name, abbr: name.slice(0, 3).toUpperCase(), group: letter, seed: i + 1, color: ["#1b6ca8", "#b3261e", "#2a7f3f", "#8a5a00", "#6b3fa0", "#00796b", "#c2185b", "#37474f"][(gi * 4 + i) % 8] }));
+      names.forEach((name, i) => {
+        teams.push({ id: ids[i], name, abbr: name.slice(0, 3).toUpperCase(), group: letter, seed: i + 1, color: ["#1b6ca8", "#b3261e", "#2a7f3f", "#8a5a00", "#6b3fa0", "#00796b", "#c2185b", "#37474f"][(gi * 4 + i) % 8] });
+      });
       for (let i = 0; i < ids.length; i += 1) for (let j = i + 1; j < ids.length; j += 1) matchups.push({ id: `${letter}-${i + 1}${j + 1}`, round: 0, sides: [ids[i], ids[j]], score: score(next, i, j) });
     });
     return { teams, matchups };

@@ -1,6 +1,6 @@
 // A caller's `id` option reaches element ids, a class name and the selectors of the <style>: every drawing that takes one lets only letters, digits, `_` and `-` through.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "../demo/data.js";
 import { FLAGS } from "../demo/flags-data.js";
 import * as T from "../src/index.ts";

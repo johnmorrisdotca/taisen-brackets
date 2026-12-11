@@ -1,6 +1,6 @@
 // The road to the final of a judoka: the wins read from a bracket, and the panel that draws them.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "../demo/data.js";
 import { FLAGS } from "../demo/flags-data.js";
 import * as T from "../src/index.ts";

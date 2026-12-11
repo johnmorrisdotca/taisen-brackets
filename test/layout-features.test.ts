@@ -1,6 +1,6 @@
 // What each layout draws, beyond keeping everything inside its box (test/layouts.test.ts): the groups' tables, the play-in's arrows, the columns' tall slots, the series card, headers, and the options between them.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "../demo/data.js";
 import { FLAGS } from "../demo/flags-data.js";
 import * as T from "../src/index.ts";

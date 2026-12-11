@@ -50,7 +50,7 @@ export interface Model {
   subtitle: string | undefined;
 }
 
-const own = (object: object | undefined, key: string): boolean => object !== undefined && Object.prototype.hasOwnProperty.call(object, key);
+const own = (object: object | undefined, key: string): boolean => object !== undefined && Object.hasOwn(object, key);
 
 /** A number from a number or from text that is one, else undefined. */
 export function numeric(value: unknown): number | undefined {

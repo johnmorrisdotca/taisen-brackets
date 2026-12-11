@@ -1,5 +1,5 @@
 // What each layout is made of, as a count of every element and class of its drawing: a change to any layout shows here, and `UPDATE_SNAPSHOTS=1 pnpm test` accepts it when it is meant.
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "../demo/data.js";
 import { FLAGS } from "../demo/flags-data.js";
 import * as T from "../src/index.ts";

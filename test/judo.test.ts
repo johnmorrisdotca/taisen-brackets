@@ -1,6 +1,6 @@
 // Judo: the scoring rules (IJF Sport and Organisation Rules, Refereeing Rules of 21 January 2026), the repechage bracket, and the drawing of a judo contest in a box.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as T from "../src/index.ts";
 import type { JudoResult, Matchup, SizeName, Team } from "../src/index.ts";
 import { problems } from "./geometry.ts";

@@ -1,6 +1,6 @@
 // The results board: its size from its rows, what a row says (rank, code, flag, name, values, record badge, note), ranks and ties, precision, looks, languages, and that every text sits inside its row.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { FLAGS, FLAGS_RECT } from "../demo/flags-data.js";
 import { RESULTS_SAMPLE as R } from "../demo/data/results-sample.js";
 import * as T from "../src/index.ts";
@@ -195,7 +195,9 @@ test("every text stays inside the board and inside its row, and no two texts of 
       const bx = { x: Number(r.attrs.x), y: Number(r.attrs.y), w: Number(r.attrs.width), h: Number(r.attrs.height) };
       const ts = walk(g).filter((n) => n.name === "text").map((n) => ({ n, b: textBox(n) }));
       for (const { n, b } of ts) if (b.x < bx.x - 0.5 || b.x + b.w > bx.x + bx.w + 0.5 || b.y < bx.y - 0.5 || b.y + b.h > bx.y + bx.h + 0.5) bad.push(`${tag}: "${n.text}" leaves its row`);
-      ts.forEach(({ n, b }, i) => ts.slice(i + 1).forEach(({ n: m, b: c }) => { if (overlap({ ...b, h: b.h * 0.7, y: b.y + b.h * 0.15 }, { ...c, h: c.h * 0.7, y: c.y + c.h * 0.15 }, -1)) bad.push(`${tag}: "${n.text}" touches "${m.text}"`); }));
+      ts.forEach(({ n, b }, i) => {
+        ts.slice(i + 1).forEach(({ n: m, b: c }) => { if (overlap({ ...b, h: b.h * 0.7, y: b.y + b.h * 0.15 }, { ...c, h: c.h * 0.7, y: c.y + c.h * 0.15 }, -1)) bad.push(`${tag}: "${n.text}" touches "${m.text}"`); });
+      });
       for (const badge of withClass(g, "bc-badge")) {
         const b = { x: Number(badge.attrs.x), y: Number(badge.attrs.y), w: Number(badge.attrs.width), h: Number(badge.attrs.height) };
         for (const { n, b: tb } of ts) if (overlap(b, { ...tb, h: tb.h * 0.7, y: tb.y + tb.h * 0.15 }, -1) && !["OR", "WR", "NR"].includes(n.text)) bad.push(`${tag}: a badge touches "${n.text}"`);

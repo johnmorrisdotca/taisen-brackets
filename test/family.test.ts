@@ -1,7 +1,7 @@
 // Check the shared family template and the README block it generates for this package.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 interface Template {
   FAMILY: { id: string; name: string; kana: string }[];

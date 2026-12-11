@@ -8,7 +8,7 @@ export interface Node {
   text: string;
 }
 
-const unescape = (s: string): string => s.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const decodeEntities = (s: string): string => s.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
 export function parseXml(xml: string): Node {
   const root: Node = { name: "#root", attrs: {}, children: [], text: "" };
@@ -16,7 +16,7 @@ export function parseXml(xml: string): Node {
   const token = /<(\/?)([a-zA-Z][\w:-]*)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*(\/?)>|([^<]+)/g;
   for (let m = token.exec(xml); m; m = token.exec(xml)) {
     if (m[5] !== undefined) {
-      const text = unescape(m[5]);
+      const text = decodeEntities(m[5]);
       for (const n of stack) n.text += text;
       continue;
     }
@@ -26,7 +26,7 @@ export function parseXml(xml: string): Node {
       continue;
     }
     const attrs: Record<string, string> = {};
-    for (const a of m[3].matchAll(/([\w:-]+)(?:="([^"]*)")?/g)) attrs[a[1]] = unescape(a[2] ?? "");
+    for (const a of m[3].matchAll(/([\w:-]+)(?:="([^"]*)")?/g)) attrs[a[1]] = decodeEntities(a[2] ?? "");
     const node: Node = { name: m[2], attrs, children: [], text: "" };
     stack[stack.length - 1].children.push(node);
     if (!m[4]) stack.push(node);

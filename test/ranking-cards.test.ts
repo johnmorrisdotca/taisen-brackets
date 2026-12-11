@@ -1,6 +1,6 @@
 // The number-one cards and the entry list: what they show, the order, every size, theme and language, and that every text sits inside its card or row and nothing is stretched.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { FLAGS } from "../demo/flags-data.js";
 import { RANKING_SAMPLE } from "../demo/data/ranking-sample.js";
 import * as T from "../src/index.ts";
@@ -148,7 +148,9 @@ test("every text of the cards and the rows stays inside the drawing and its own 
       const box = boxOf(g);
       const ts = walk(g).filter((n) => n.name === "text").map((n) => ({ n, b: textBox(n) }));
       for (const { n, b } of ts) if (b.x < box.x - 0.5 || b.x + b.w > box.x + box.w + 0.5 || b.y < box.y - 0.5 || b.y + b.h > box.y + box.h + 0.5) bad.push(`${tag}: "${n.text}" leaves its ${cls}`);
-      ts.forEach(({ n, b }, i) => ts.slice(i + 1).forEach(({ n: m, b: c }) => { if (overlap({ ...b, h: b.h * 0.7, y: b.y + b.h * 0.15 }, { ...c, h: c.h * 0.7, y: c.y + c.h * 0.15 }, -1)) bad.push(`${tag}: "${n.text}" touches "${m.text}"`); }));
+      ts.forEach(({ n, b }, i) => {
+        ts.slice(i + 1).forEach(({ n: m, b: c }) => { if (overlap({ ...b, h: b.h * 0.7, y: b.y + b.h * 0.15 }, { ...c, h: c.h * 0.7, y: c.y + c.h * 0.15 }, -1)) bad.push(`${tag}: "${n.text}" touches "${m.text}"`); });
+      });
     }
   };
   const rectOf = (g: ReturnType<typeof withClass>[number]) => ({ x: Number(g.children[0].attrs.x), y: Number(g.children[0].attrs.y), w: Number(g.children[0].attrs.width), h: Number(g.children[0].attrs.height) });

@@ -11,7 +11,7 @@ import { hash, safeId } from "./text.ts";
 export type { RoadChart, RoadDecided, RoadFinal, RoadFinalist, RoadGroupMatch, RoadInput, RoadMatch, RoadOptions, RoadRecord, RoadScore, RoadSize, RoadTeam, RoadTotals } from "./road.types.ts";
 
 const check = (o: RoadOptions): void => {
-  if (o.size !== undefined && !Object.prototype.hasOwnProperty.call(SIZES, o.size)) throw new RangeError(`Unknown size "${String(o.size)}": use one of ${Object.keys(SIZES).join(", ")}`);
+  if (o.size !== undefined && !Object.hasOwn(SIZES, o.size)) throw new RangeError(`Unknown size "${String(o.size)}": use one of ${Object.keys(SIZES).join(", ")}`);
 };
 
 /**

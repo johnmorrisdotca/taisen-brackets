@@ -534,7 +534,9 @@ function picture(e: PaintEnv): string[] {
     const region1 = toRight ? x + w - padI : innerEdge - gapX;
     const cx = (region0 + region1) / 2;
     const cyT = y + h / 4, cyB = y + (3 * h) / 4;
-    e.order.forEach((k, n) => side(k, tileLeft + size / 2, n === 0 ? cyT : cyB, toRight, [x, y + (n * h) / 2, w, h / 2]));
+    e.order.forEach((k, n) => {
+      side(k, tileLeft + size / 2, n === 0 ? cyT : cyB, toRight, [x, y + (n * h) / 2, w, h / 2]);
+    });
     const bx = toRight ? x + w : x;
     if (e.side === "l" || e.side === "r") out.push(haveLine(`M${num(innerEdge)} ${num(cyT)}H${num(bx)}V${num(cyB)}H${num(innerEdge)}`));
     out.push(...pictureText(lines, cx, y + h / 2));
@@ -552,7 +554,9 @@ function picture(e: PaintEnv): string[] {
     const left = x + pad, right = x + w - pad - size;
     const cy = y + h / 2;
     const lines = cands.find((c) => c.length === 0 || w - 2 * pad - 2 * size - 2 * 6 - blockWidth(c) >= 0) ?? [];
-    e.order.forEach((k, n) => side(k, (n === 0 ? left : right) + size / 2, cy, n === 0, [n === 0 ? x : x + w / 2, y, w / 2, h]));
+    e.order.forEach((k, n) => {
+      side(k, (n === 0 ? left : right) + size / 2, cy, n === 0, [n === 0 ? x : x + w / 2, y, w / 2, h]);
+    });
     const mid = x + w / 2;
     if (lines.length > 0) out.push(...pictureText(lines, mid, cy));
     else if (tie.winner === null && w - 2 * pad - 2 * size >= bw(v.words.vs, 11) + 8) out.push(`<text class="tb-vs" x="${num(mid)}" y="${num(cy + 4)}" font-size="11" text-anchor="middle">${esc(v.words.vs)}</text>`);
@@ -565,7 +569,9 @@ function picture(e: PaintEnv): string[] {
   const tilesTop = flip ? y + h - padY - size : y + padY;
   const textCy = flip ? tilesTop - gapY - blockHeight(lines) / 2 : tilesTop + size + gapY + blockHeight(lines) / 2;
   const cyTiles = tilesTop + size / 2;
-  e.order.forEach((k, n) => side(k, x + (n === 0 ? w / 4 : (3 * w) / 4), cyTiles, n === 0, [x + (n * w) / 2, y, w / 2, h]));
+  e.order.forEach((k, n) => {
+    side(k, x + (n === 0 ? w / 4 : (3 * w) / 4), cyTiles, n === 0, [x + (n * w) / 2, y, w / 2, h]);
+  });
   if (lines.length) out.push(...pictureText(lines, x + w / 2, textCy));
   return out;
 }

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "../demo/data.js";
 import * as T from "../src/index.ts";
 import type { Locale, Team } from "../src/index.ts";

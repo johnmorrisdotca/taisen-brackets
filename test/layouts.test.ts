@@ -1,6 +1,6 @@
 // The layouts: every sport drawn every way, in both looks and all four sizes, keeps its marks, text and slots inside their boxes and its names of rounds off the lines.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "../demo/data.js";
 import { FLAGS } from "../demo/flags-data.js";
 import * as T from "../src/index.ts";

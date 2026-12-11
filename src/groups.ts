@@ -234,7 +234,9 @@ export function drawGroups(layout: BracketLayout, o: DrawOptions, v: Voice, size
     parts.push(`<text class="tb-gtile-t" x="${num(x + cardW / 2)}" y="${num(y + 10 + tileH / 2 + 5)}" font-size="14" letter-spacing=".06em" text-anchor="middle">${esc(fit(o.theme === "poster" ? v.upper(g.name) : g.name, 14, cardW - 36, (t, s) => bold(t, s) * 1.06))}</text>`);
     const headY = y + 10 + tileH + 6;
     const colsX = x + cardW - 10 - colsW;
-    heads.forEach((h, i) => parts.push(`<text class="tb-ghead" x="${num(colsX + i * colW + colW / 2)}" y="${num(headY + 12)}" font-size="10" text-anchor="middle">${esc(h)}</text>`));
+    heads.forEach((h, i) => {
+      parts.push(`<text class="tb-ghead" x="${num(colsX + i * colW + colW / 2)}" y="${num(headY + 12)}" font-size="10" text-anchor="middle">${esc(h)}</text>`);
+    });
     const rows0 = headY + headH;
     g.rows.forEach((r, i) => {
       const ry = rows0 + i * rowH;
@@ -253,7 +255,9 @@ export function drawGroups(layout: BracketLayout, o: DrawOptions, v: Voice, size
       while (nf > 10 && bold(label, nf) > room) nf -= 0.5;
       if (bold(label, nf) > room) { label = abbr; nf = road ? 14 : 13; while (nf > 10 && bold(label, nf) > room) nf -= 0.5; }
       row.push(`<text class="tb-gname" x="${num(nx)}" y="${num(cy + nf * 0.35)}" font-size="${num(nf)}">${esc(fit(label, nf, Math.max(room, 8), bold))}</text>`);
-      cells(r, mode, v).forEach((c, k) => row.push(`<text class="tb-gcell${k === heads.length - 1 ? " tb-gcell-p" : ""}" x="${num(colsX + k * colW + colW / 2)}" y="${num(cy + 4.2)}" font-size="12.5" text-anchor="middle">${esc(c)}</text>`));
+      cells(r, mode, v).forEach((c, k) => {
+        row.push(`<text class="tb-gcell${k === heads.length - 1 ? " tb-gcell-p" : ""}" x="${num(colsX + k * colW + colW / 2)}" y="${num(cy + 4.2)}" font-size="12.5" text-anchor="middle">${esc(c)}</text>`);
+      });
       parts.push(`<g class="tb-grow${out ? " tb-qualified" : ""}">${row.join("")}</g>`);
     });
     const summary = g.rows.map((r) => `${v.team(r.team)} ${cells(r, mode, v).join(" ")}`).join(w.noteJoin);

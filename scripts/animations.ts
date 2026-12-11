@@ -155,6 +155,7 @@ try {
         box.id = "scene";
         box.style.cssText = `width:${width}px;line-height:0;background:transparent`;
         document.body.replaceChildren(box);
+        // biome-ignore lint/security/noGlobalEval: Run the local scene function in the browser so it can access the page.
         const made = (await (0, eval)(`(${source})`)(scheme)) as Animation;
         const animation: AnimationWindow = globalThis;
         animation.paint = (i) => { box.innerHTML = made.paint(i); const svg = box.querySelector("svg")!; svg.removeAttribute("height"); svg.style.cssText = "display:block;width:100%;height:auto"; };

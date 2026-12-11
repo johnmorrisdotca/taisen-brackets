@@ -1,0 +1,39 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "linter": {
+    "rules": {
+      "a11y": { "preset": "recommended" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["examples/react/**"],
+      "linter": { "domains": { "react": "recommended" } }
+    },
+    {
+      "includes": ["examples/react/Bracket.tsx"],
+      "linter": { "rules": { "security": { "noDangerouslySetInnerHtml": "off" } } }
+    },
+    {
+      "includes": ["examples/svelte/Bracket.svelte", "examples/vue/Bracket.vue"],
+      "linter": { "rules": { "correctness": { "noUnusedVariables": "off" } } }
+    },
+    {
+      "includes": ["demo/index.html"],
+      "linter": { "rules": { "a11y": { "useSemanticElements": "off" } } }
+    },
+    {
+      "includes": ["src/**"],
+      "linter": { "rules": { "suspicious": { "noFocusedTests": "off" } } }
+    },
+    {
+      "includes": ["scripts/**/*.mjs", "e2e/**/*.mjs", "playwright.config.mjs"],
+      "javascript": { "globals": ["console", "process", "URL", "Buffer", "document", "window", "fetch", "setTimeout"] }
+    },
+    {
+      "includes": ["demo/**/*.js"],
+      "javascript": { "globals": ["document", "window", "location", "history", "navigator", "URLSearchParams", "localStorage", "matchMedia", "Blob", "URL", "console", "requestAnimationFrame", "setTimeout", "setInterval", "getComputedStyle", "CSS", "IntersectionObserver", "FileReader"] }
+    }
+  ]
+}

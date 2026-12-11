@@ -1,7 +1,7 @@
 // The postseason picture (`layout: "picture"`): each club a logo tile with its seed, the result beside each pair, the round's name and length under its column, the champion big in the middle.
 // The geometry test of test/layouts.test.ts counts marks and slots; the tiles are the picture's own, so they are measured here: inside their box, apart from each other and from the text, and the lines lead to them.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "../demo/data.js";
 import { FLAGS } from "../demo/flags-data.js";
 import * as T from "../src/index.ts";
@@ -60,9 +60,11 @@ for (const look of ["classic", "road"] as const) {
               const isSeed = (x.node.attrs.class ?? "").includes("tb-pseed");
               if (!isSeed) for (const tile of t.tiles) if (overlap({ x: x.b.x + 0.5, y: x.b.y + 2, w: x.b.w - 1, h: x.b.h - 4 }, tile, 0)) bad.push(`${name}${what} tie ${k}: the text "${x.node.text}" (${f(x.b)}) is on a tile (${f(tile)})`);
             }
-            t.texts.forEach((x, i) => t.texts.slice(i + 1).forEach((y) => {
-              if (overlap({ x: x.b.x + 0.5, y: x.b.y + 2, w: x.b.w - 1, h: x.b.h - 4 }, { x: y.b.x + 0.5, y: y.b.y + 2, w: y.b.w - 1, h: y.b.h - 4 })) bad.push(`${name}${what} tie ${k}: the texts "${x.node.text}" and "${y.node.text}" overlap`);
-            }));
+            t.texts.forEach((x, i) => {
+              t.texts.slice(i + 1).forEach((y) => {
+                if (overlap({ x: x.b.x + 0.5, y: x.b.y + 2, w: x.b.w - 1, h: x.b.h - 4 }, { x: y.b.x + 0.5, y: y.b.y + 2, w: y.b.w - 1, h: y.b.h - 4 })) bad.push(`${name}${what} tie ${k}: the texts "${x.node.text}" and "${y.node.text}" overlap`);
+              });
+            });
             for (const b of t.badges) if (b.tile === null) bad.push(`${name}${what} tie ${k}: a seed badge (${f(b.b)}) is not on a tile`);
           }
         }

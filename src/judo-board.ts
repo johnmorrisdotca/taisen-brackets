@@ -491,7 +491,9 @@ export function judoScoreboard(contest: JudoContest, options: JudoBoardOptions =
       g.push(`<text class="jb-num${on ? "" : " jb-zero"}" x="${num(x0 + cw / 2)}" y="${num(cy + topH / 2 + ds * 0.36)}" font-size="${num(ds)}" font-weight="800" text-anchor="middle">${esc(v.number(n))}</text>`);
       const lt = capitals(label);
       const lines = labelLines(lt, cw - 10, lowH - 10);
-      lines.lines.forEach((line, li) => g.push(`<text class="jb-lab" x="${num(x0 + cw / 2)}" y="${num(cy + topH + (lowH - lines.height) / 2 + lines.size * (li + 0.88))}" font-size="${num(lines.size)}" font-weight="800" text-anchor="middle">${esc(line)}</text>`));
+      lines.lines.forEach((line, li) => {
+        g.push(`<text class="jb-lab" x="${num(x0 + cw / 2)}" y="${num(cy + topH + (lowH - lines.height) / 2 + lines.size * (li + 0.88))}" font-size="${num(lines.size)}" font-weight="800" text-anchor="middle">${esc(line)}</text>`);
+      });
       void id;
     });
     // The group is as tall as its plate and its stand, and sits in the middle of the room it has.

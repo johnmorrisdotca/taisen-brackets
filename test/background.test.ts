@@ -1,6 +1,6 @@
 // The `background` option of drawBracket and roadToFinal, the seed tags, the codes and the vs, and the tile a team with no picture is drawn as.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "../demo/data.js";
 import { FLAGS } from "../demo/flags-data.js";
 import { WORLD_CUP_ROWS, roadFinalists } from "../demo/road-data.js";

@@ -1,7 +1,7 @@
 // The geometry of every drawing: nothing sticks out of its box. For each example, each size and both looks, every mark's bounding box (ring and hairline included) lies inside its tie's
 // box with padding and off the other marks and the text, every text lies inside its box, and the names of the rounds (pills in the road look) stand clear of the connector lines, the boxes and each other.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "../demo/data.js";
 import { FLAGS } from "../demo/flags-data.js";
 import * as T from "../src/index.ts";

@@ -211,7 +211,9 @@ export function rankingMatchup(source: MatchupSource, options: MatchupOptions = 
   const hasMeetings = meetings.length > 0;
   const panelH = Math.min(hasMeetings ? avail * 0.5 : avail * 0.9, unit * (panelW / unit < 0.6 ? 0.5 : 0.42));
   const names = [nameText(source.a.name, style, v), nameText(source.b.name, style, v)];
-  [source.a, source.b].forEach((e, k) => body.push(drawPanel(f, { x: bx + k * (panelW + vsW), y: head.top, w: panelW, h: panelH }, e, names[k], k === 0 ? "rk-sa" : "rk-sb", options, k)));
+  [source.a, source.b].forEach((e, k) => {
+    body.push(drawPanel(f, { x: bx + k * (panelW + vsW), y: head.top, w: panelW, h: panelH }, e, names[k], k === 0 ? "rk-sa" : "rk-sb", options, k));
+  });
   // The VS between the panels.
   const vr = Math.min(vsW * 0.42, panelH * 0.3);
   const vcx = bx + panelW + vsW / 2, vcy = head.top + panelH / 2;
@@ -274,7 +276,9 @@ function drawPanel(f: BoardFrame, r: R, e: RankingEntry, name: string, sideCls: 
   const fl = fitLines(name, nameW, blockH - (second ? ss * 1.4 : 0), he * 0.2);
   const total = fl.height + (second ? ss * 1.35 : 0);
   let ty = y0 + (blockH - total) / 2;
-  fl.lines.forEach((line, i) => g.push(label(x, ty + fl.size * (i + 0.86), fl.size, fit(line, fl.size, nameW + 1, bw), "rk-ink", "start", 800)));
+  fl.lines.forEach((line, i) => {
+    g.push(label(x, ty + fl.size * (i + 0.86), fl.size, fit(line, fl.size, nameW + 1, bw), "rk-ink", "start", 800));
+  });
   ty += fl.height;
   if (second) {
     const s2 = fitSize(second, ss, nameW, 0.7);

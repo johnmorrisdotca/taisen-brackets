@@ -1,6 +1,6 @@
 // The contest card and the mat queue board: what they show, the order of the contests, the colours of the mats, every size, theme and language, and that nothing sticks out.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { FLAGS } from "../demo/flags-data.js";
 import * as T from "../src/index.ts";
 import type { JudoAthlete, JudoCardContest, JudoMat } from "../src/index.ts";

@@ -244,7 +244,9 @@ export function judoRoadPanel(source: JudoRoadSource, options: JudoRoadOptions =
       const ty = inner.y + flagD + ip * 0.8;
       const codeH = A.code ? inner.h * 0.07 : 0, coachH = showCoach ? inner.h * 0.045 : 0;
       const fl = fitLines(A.name, inner.w, inner.h - flagD - ip * 0.8 - codeH - coachH - ip, Math.min(inner.h * 0.14, 150));
-      fl.lines.forEach((line, i) => g.push(text(inner.x + inner.w / 2, ty + fl.size * (i + 0.86), fl.size, fit(line, fl.size, inner.w + 1, bw), "jb-pink", "middle")));
+      fl.lines.forEach((line, i) => {
+        g.push(text(inner.x + inner.w / 2, ty + fl.size * (i + 0.86), fl.size, fit(line, fl.size, inner.w + 1, bw), "jb-pink", "middle"));
+      });
       let yy = ty + fl.height + ip * 0.3;
       if (A.code) { g.push(text(inner.x + inner.w / 2, yy + codeH * 0.9, codeH, A.code, "jb-psub", "middle", 800, ' letter-spacing=".1em"')); yy += codeH + ip * 0.2; }
       if (showCoach) g.push(text(inner.x + inner.w / 2, yy + coachH * 0.9, coachH, fit(fill(w.judoCoach, { name: A.coach! }), coachH, inner.w, bw), "jb-psub", "middle", 600));
@@ -256,7 +258,9 @@ export function judoRoadPanel(source: JudoRoadSource, options: JudoRoadOptions =
       const fl = fitLines(A.name, tw, inner.h - codeH - coachH - ip * 0.4, Math.min(inner.h * 0.42, 130));
       const blockH = fl.height + codeH + coachH + (A.code ? ip * 0.2 : 0);
       let yy = inner.y + (inner.h - blockH) / 2;
-      fl.lines.forEach((line, i) => g.push(text(tx, yy + fl.size * (i + 0.86), fl.size, fit(line, fl.size, tw + 1, bw), "jb-pink", "start")));
+      fl.lines.forEach((line, i) => {
+        g.push(text(tx, yy + fl.size * (i + 0.86), fl.size, fit(line, fl.size, tw + 1, bw), "jb-pink", "start"));
+      });
       yy += fl.height + ip * 0.2;
       if (A.code) { g.push(text(tx, yy + codeH * 0.9, codeH, A.code, "jb-psub", "start", 800, ' letter-spacing=".1em"')); yy += codeH; }
       if (showCoach) g.push(text(tx, yy + coachH * 0.95, coachH, fit(fill(w.judoCoach, { name: A.coach! }), coachH, tw, bw), "jb-psub", "start", 600));

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { flag } from "@johnmorrisdotca/hata/load";
 import { build } from "../demo/data.js";
 import { FLAGS } from "../demo/flags-data.js";

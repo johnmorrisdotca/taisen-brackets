@@ -1,6 +1,6 @@
 // The code the builder's embed panel writes for each way a page is made: the call runs and draws what the page draws, and every other way holds the options of the choices made.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { advanceWinners, drawBracket, singleElimination } from "../src/index.ts";
 import { CHOICES, drawOptions, embedCode, frameCode, frameQuery, tournament, type State } from "../demo/embed-code.js";
 

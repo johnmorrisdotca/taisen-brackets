@@ -240,7 +240,9 @@ export function judoContestCard(contest: JudoCardContest, options: JudoBoardOpti
     const fl = fitLines(a.name, tw, bandH - ip * 2 - codeH - (a.code ? ip * 0.4 : 0), Math.min(bandH * 0.5, 220));
     const blockH = fl.height + (a.code ? ip * 0.4 + codeH : 0);
     let yy = y + (bandH - blockH) / 2;
-    fl.lines.forEach((line, li) => g.push(text(tx, yy + fl.size * (li + 0.86), fl.size, fit(line, fl.size, tw + 1, bw), "jb-pink", "start")));
+    fl.lines.forEach((line, li) => {
+      g.push(text(tx, yy + fl.size * (li + 0.86), fl.size, fit(line, fl.size, tw + 1, bw), "jb-pink", "start"));
+    });
     yy += fl.height + ip * 0.4;
     if (a.code) g.push(text(tx, yy + codeH * 0.86, codeH, a.code, "jb-psub", "start", 800, ' letter-spacing=".1em"'));
     body.push(`<g class="${k === 0 ? "jb-w" : "jb-b"}">${g.join("")}</g>`);

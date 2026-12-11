@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { EMBLEM_IDS, emblemName, renderEmblem } from "@johnmorrisdotca/dougu-sports/emblems";
 import { build } from "../demo/data.js";
 import * as T from "../src/index.ts";

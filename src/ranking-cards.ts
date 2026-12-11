@@ -351,7 +351,9 @@ const entryOrder = (source: EntryListSource, sort: EntryListOptions["sort"]): Ra
  */
 export function rankingEntryList(source: EntryListSource, options: EntryListOptions = {}): string {
   if (!source || !Array.isArray(source.entries)) throw new RangeError("taisen-brackets: an entry list needs a list of entries");
-  source.entries.forEach((e, i) => checkEntry(e, `entry ${i + 1} of the entry list`));
+  source.entries.forEach((e, i) => {
+    checkEntry(e, `entry ${i + 1} of the entry list`);
+  });
   if (options.sort !== undefined && options.sort !== "entry" && options.sort !== "ranking") throw new RangeError(`taisen-brackets: sort is "entry" or "ranking", not ${JSON.stringify(options.sort)}`);
   if (options.columns !== undefined && !(Number.isInteger(options.columns) && options.columns >= 1 && options.columns <= 3)) throw new RangeError("taisen-brackets: columns is a whole number from 1 to 3");
   if (options.rows !== undefined && !(Number.isInteger(options.rows) && options.rows >= 1 && options.rows <= 200)) throw new RangeError("taisen-brackets: rows is a whole number from 1 to 200");

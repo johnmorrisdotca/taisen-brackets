@@ -73,9 +73,14 @@ export function drawPlayIn(layout: BracketLayout, o: DrawOptions, v: Voice, size
     const walk = (g: number): void => {
       if (depth.has(g)) return;
       const src = sources(g).filter((s) => inPlayIn.has(s.tie));
-      src.forEach((s) => walk(s.tie));
+      src.forEach((s) => {
+        walk(s.tie);
+      });
       depth.set(g, src.length === 0 ? 0 : 1 + Math.max(...src.map((s) => depth.get(s.tie)!)));
-      pos.set(g, src.length === 0 ? (next += 2) - 2 : src.reduce((sum, s) => sum + pos.get(s.tie)!, 0) / src.length);
+      if (src.length === 0) {
+        pos.set(g, next);
+        next += 2;
+      } else pos.set(g, src.reduce((sum, s) => sum + pos.get(s.tie)!, 0) / src.length);
     };
     [...panel.games].sort((a, b) => a - b).forEach(walk);
     const maxDepth = Math.max(...panel.games.map((g) => depth.get(g)!));
@@ -123,10 +128,15 @@ export function drawPlayIn(layout: BracketLayout, o: DrawOptions, v: Voice, size
       if (label) parts2.push(`<text class="tb-seedn" x="${num(rect.x + rect.w - 6)}" y="${num(rect.y + rect.h / 2 + sf * 0.35)}" font-size="${sf}" font-weight="800" text-anchor="end">${esc(label)}</text>`);
       return `<g class="tb-group"><title>${esc(`${fill(w.seedSlot, { n: label })}: ${v.team(t)}`)}</title><rect class="tb-box" x="${num(rect.x)}" y="${num(rect.y)}" width="${num(rect.w)}" height="${num(rect.h)}" rx="7"/>${parts2.join("")}</g>`;
     };
-    if (wideTiles) d.panel.tiles.forEach((t, i) => body.push(seedTile(t, { x: px, y: by + i * (tileH + tileGap), w: tileW, h: tileH })));
-    else if (d.gridH > 0) {
+    if (wideTiles) {
+      d.panel.tiles.forEach((t, i) => {
+        body.push(seedTile(t, { x: px, y: by + i * (tileH + tileGap), w: tileW, h: tileH }));
+      });
+    } else if (d.gridH > 0) {
       const cell = (panelW - tileGap * (d.gridCols - 1)) / d.gridCols;
-      d.panel.tiles.forEach((t, i) => body.push(seedTile(t, { x: px + (i % d.gridCols) * (cell + tileGap), y: py + d.head + Math.floor(i / d.gridCols) * (tileH + tileGap), w: cell, h: tileH })));
+      d.panel.tiles.forEach((t, i) => {
+        body.push(seedTile(t, { x: px + (i % d.gridCols) * (cell + tileGap), y: py + d.head + Math.floor(i / d.gridCols) * (tileH + tileGap), w: cell, h: tileH }));
+      });
     }
 
     // The games, in columns by depth; the seeds they lead to, in the column after.

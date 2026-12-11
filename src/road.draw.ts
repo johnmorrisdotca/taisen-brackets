@@ -30,7 +30,7 @@ const groupScore = (v: MatchView): string => v.whole ?? `${v.mine}–${v.theirs}
 
 /** Draw the chart as an SVG string. `gid` is the prefix of its ids. */
 export function drawRoad(model: Model, o: RoadOptions, gid: string): string {
-  const size: RoadSize = o.size !== undefined && Object.prototype.hasOwnProperty.call(SIZES, o.size) ? o.size : "card";
+  const size: RoadSize = o.size !== undefined && Object.hasOwn(SIZES, o.size) ? o.size : "card";
   const info = SIZES[size];
   const w = model.words;
   const W = info.width;

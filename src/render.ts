@@ -297,7 +297,9 @@ function planBracket(layout: BracketLayout, o: DrawOptions, v: Voice, size: Size
   const extras: string[] = [];
   // The connector lines as they are drawn, so that the names of the rounds can be placed clear of them.
   const segs: Seg[] = [];
-  const addLine = (...pts: [number, number][]) => pts.slice(1).forEach(([x, y], i) => segs.push({ x0: pts[i][0], y0: pts[i][1], x1: x, y1: y }));
+  const addLine = (...pts: [number, number][]) => pts.slice(1).forEach(([x, y], i) => {
+    segs.push({ x0: pts[i][0], y0: pts[i][1], x1: x, y1: y });
+  });
   const clear = (lo: number, hi: number) => (w: number, pref: number, y: number) => freeX(segs, y - 16, y + 7, w, pref, lo, hi);
   const finish = (plan: Omit<Plan, "texts"> & { texts: (string | Late)[] }): Plan => ({ ...plan, texts: plan.texts.map((t) => (typeof t === "function" ? t() : t)) });
   const W0 = size.width;
@@ -1183,7 +1185,9 @@ function drawBox(p: Placed, plan: Plan, o: DrawOptions, v: Voice, ctx: MarkConte
       if (score) rowParts.push(`<text class="tb-score" x="${num(right)}" y="${num(cy + scoreFont * 0.35)}" font-size="${num(scoreFont)}" text-anchor="end" font-variant-numeric="tabular-nums">${esc(score)}</text>`);
       if (cardsOn) {
         const cw = cardSize * 0.72;
-        cards.forEach((c, n) => rowParts.push(`<rect class="${c === "r" ? "tb-sh-r" : "tb-sh-y"}" x="${num(right - scoreW - pensW - cardsW + 2 + n * (cw + 2))}" y="${num(cy - cardSize / 2)}" width="${num(cw)}" height="${num(cardSize)}" rx="1"/>`));
+        cards.forEach((c, n) => {
+          rowParts.push(`<rect class="${c === "r" ? "tb-sh-r" : "tb-sh-y"}" x="${num(right - scoreW - pensW - cardsW + 2 + n * (cw + 2))}" y="${num(cy - cardSize / 2)}" width="${num(cw)}" height="${num(cardSize)}" rx="1"/>`);
+        });
       }
       if (pensText) rowParts.push(`<text class="tb-muted" x="${num(right - scoreW - (road ? 4 : 3))}" y="${num(cy + small * 0.35)}" font-size="${num(small)}" text-anchor="end">${esc(pensText)}</text>`);
       if (byeText) rowParts.push(`<text class="tb-muted" x="${num(right - (scoreW + pensW) - (scoreW || pensW ? 6 : 0))}" y="${num(cy + small2 * 0.35)}" font-size="${num(small2)}" font-style="italic" text-anchor="end">${esc(byeText)}</text>`);

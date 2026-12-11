@@ -1,6 +1,6 @@
 // The broadcast-style medal table: its size from the rows, the order and ranks it shares with medalTable, what a row says, looks, languages, and that every text sits inside its row.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { FLAGS, FLAGS_RECT } from "../demo/flags-data.js";
 import { MEDALS_SAMPLE as M } from "../demo/data/results-sample.js";
 import * as T from "../src/index.ts";
@@ -115,7 +115,9 @@ test("every text stays inside the board and its row, and no two texts of a row t
       const box = { x: Number(r.attrs.x), y: Number(r.attrs.y), w: Number(r.attrs.width), h: Number(r.attrs.height) };
       const ts = walk(g).filter((n) => n.name === "text").map((n) => ({ n, b: textBox(n) }));
       for (const { n, b } of ts) if (b.x < box.x - 0.5 || b.x + b.w > box.x + box.w + 0.5 || b.y < box.y - 0.5 || b.y + b.h > box.y + box.h + 0.5) bad.push(`${tag}: "${n.text}" leaves its row`);
-      ts.forEach(({ n, b }, i) => ts.slice(i + 1).forEach(({ n: m, b: c }) => { if (overlap({ ...b, h: b.h * 0.7, y: b.y + b.h * 0.15 }, { ...c, h: c.h * 0.7, y: c.y + c.h * 0.15 }, -1)) bad.push(`${tag}: "${n.text}" touches "${m.text}"`); }));
+      ts.forEach(({ n, b }, i) => {
+        ts.slice(i + 1).forEach(({ n: m, b: c }) => { if (overlap({ ...b, h: b.h * 0.7, y: b.y + b.h * 0.15 }, { ...c, h: c.h * 0.7, y: c.y + c.h * 0.15 }, -1)) bad.push(`${tag}: "${n.text}" touches "${m.text}"`); });
+      });
     }
   }
   assert.deepEqual(bad.slice(0, 8), [], `${bad.length} problems`);
