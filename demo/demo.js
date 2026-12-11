@@ -310,7 +310,7 @@ function gallery() {
   $("gallery").innerHTML = ALL.map((e) => {
     const emblem = emblemOf(e);
     const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), ...(e.layouts[0] !== "tree" && { layout: e.layouts[0] }), look: "road", flags, size: "wide", id: `g-${e.key}`, locale: state.lang, teamName, title: titleOf(e), subtitle: e.subtitles?.[state.lang] ?? e.options.subtitle, background: bgKey(e), seeds: e.key === "nhl2024" });
-    return `<li><button type="button" data-value="${e.key}" aria-label="${e.title}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${SPORTS.find((s) => s.key === e.sport).label}: ${e.label}</b></button></li>`;
+    return `<li><button type="button" data-value="${e.key}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${SPORTS.find((s) => s.key === e.sport).label}: ${e.label}</b></button></li>`;
   }).join("");
 }
 
@@ -321,7 +321,7 @@ function layoutGallery() {
     const e = ALL.find((x) => x.key === key);
     const emblem = emblemOf(e);
     const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), layout, look: "road", flags, size: layout === "series" ? "card" : "wide", id: `l-${key}-${layout}`, locale: state.lang, teamName, title: titleOf(e), subtitle: e.subtitles?.[state.lang] ?? e.options.subtitle, background: bg, seeds: SEEDED.includes(layout) || key === "nhl2024" });
-    return `<li><button type="button" data-value="${key}" data-layout="${layout}" data-bg="${bg}" aria-label="${LAYOUT_NAMES[layout]}: ${e.title}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${LAYOUT_NAMES[layout]}: ${SPORTS.find((s) => s.key === e.sport).label} ${e.label}</b></button></li>`;
+    return `<li><button type="button" data-value="${key}" data-layout="${layout}" data-bg="${bg}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${LAYOUT_NAMES[layout]}: ${SPORTS.find((s) => s.key === e.sport).label} ${e.label}</b></button></li>`;
   }).join("");
 }
 $("layout-gallery").addEventListener("click", (event) => {
@@ -466,7 +466,7 @@ function backgroundGallery() {
     const e = ALL.find((x) => x.key === BG_SPORTS[name]);
     const emblem = emblemOf(e);
     const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), look: "road", flags, size: "wide", id: `bg-${name}`, locale: state.lang, teamName, title: titleOf(e), subtitle: e.subtitles?.[state.lang] ?? e.options.subtitle, background: name, seeds: e.key === "nhl2024" });
-    return `<li><button type="button" data-value="${name}" data-example="${e.key}" aria-label="${name}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${name}: ${SPORTS.find((s) => s.key === e.sport).label}</b></button></li>`;
+    return `<li><button type="button" data-value="${name}" data-example="${e.key}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${name}: ${SPORTS.find((s) => s.key === e.sport).label}</b></button></li>`;
   }).join("");
 }
 let bgBuilt = false;

@@ -3,6 +3,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+const port = Number(process.env.TEST_PORT ?? 7101);
 
 export default defineConfig({
   testDir: "e2e",
@@ -12,7 +13,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
-  use: { baseURL: "https://demo.taisen-brackets.test", reducedMotion: "reduce", locale: "en-US" },
+  use: { baseURL: `https://demo.taisen-brackets.test:${port}`, reducedMotion: "reduce", locale: "en-US" },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },

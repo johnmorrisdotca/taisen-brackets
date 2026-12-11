@@ -14,13 +14,17 @@
       html, body { margin: 0; background: transparent; }
       body { padding: 4px; line-height: 0; }
       body.builder { padding: 0; }
+      h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       #bracket svg { display: block; width: 100%; height: auto; }
       kazoku-page-credits { display: block; padding-inline: 4px; }
       kazoku-page-credits:not(:defined) { font: 13px/1.45 system-ui, sans-serif; }
     </style>
   </head>
   <body>
-    <div id="bracket"></div>
+    <main>
+      <h1>Taisen Brackets</h1>
+      <div id="bracket"></div>
+    </main>
     <!--frame:credits-->
     <script type="module" src="kazoku-parts.js"></script>
     <script type="module">

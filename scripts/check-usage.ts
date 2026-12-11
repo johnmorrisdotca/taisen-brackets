@@ -13,6 +13,8 @@ import { build as esbuild } from "esbuild";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const at = (...parts: string[]) => join(root, ...parts);
 const usage = at(".usage");
+const port = Number(process.env.TEST_PORT ?? 7101);
+const origin = `https://examples.taisen-brackets.test:${port}`;
 const NAME = "@johnmorrisdotca/taisen-brackets";
 const require = createRequire(import.meta.url);
 
@@ -76,7 +78,8 @@ const serve = async (page: Page, origin: string, folder: string, prefix = ""): P
 
 let browser: Promise<Browser> | undefined;
 const opened = async (run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
-  const context = await (await (browser ??= chromium.launch())).newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
+  browser ??= chromium.launch();
+  const context = await (await browser).newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
@@ -212,10 +215,10 @@ await step("cdn-jsdelivr", async () => {
         ? route.fulfill({ body: readFileSync(file), contentType: TYPES[extname(file)] ?? "text/javascript" })
         : route.fulfill({ status: 404, body: "" });
     });
-    await page.route("https://page.test/**", (route) =>
+    await page.route(`${origin}/**`, (route) =>
       route.fulfill({ body: pageOf(join(examples(""), "cdn-jsdelivr.html")), contentType: "text/html" }),
     );
-    await page.goto("https://page.test/");
+    await page.goto(origin);
     await seesBracket(page);
   });
 });
@@ -230,10 +233,10 @@ await step("cdn-unpkg", async () => {
         ? route.fulfill({ status: 404, body: "" })
         : route.fulfill({ body, contentType: "text/javascript" });
     });
-    await page.route("https://page.test/**", (route) =>
+    await page.route(`${origin}/**`, (route) =>
       route.fulfill({ body: pageOf(join(examples(""), "cdn-unpkg.html")), contentType: "text/html" }),
     );
-    await page.goto("https://page.test/");
+    await page.goto(origin);
     await seesBracket(page);
   });
 });
@@ -243,10 +246,10 @@ await step("iframe", async () => {
     throw new Error("site/ is not built: `pnpm test:usage` builds it");
   await opened(async (page) => {
     await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/taisen-brackets");
-    await page.route("https://page.test/**", (route) =>
+    await page.route(`${origin}/**`, (route) =>
       route.fulfill({ body: pageOf(join(examples(""), "iframe.html")), contentType: "text/html" }),
     );
-    await page.goto("https://page.test/");
+    await page.goto(origin);
     await seesBracket(page.frameLocator("iframe"));
   });
 });
@@ -265,8 +268,8 @@ const viteApp = async (name: string, plugins: unknown[] = []): Promise<void> => 
     configFile: false,
   });
   await opened(async (page) => {
-    await serve(page, "https://app.test", out);
-    await page.goto("https://app.test/");
+    await serve(page, origin, out);
+    await page.goto(origin);
     await seesBracket(page);
   });
 };
@@ -294,8 +297,8 @@ await step("webpack", async () => {
   const out = join(usage, "out", "webpack");
   writeFileSync(join(out, "index.html"), `<!doctype html><html><body><script src="main.js"></script></body></html>`);
   await opened(async (page) => {
-    await serve(page, "https://app.test", out);
-    await page.goto("https://app.test/");
+    await serve(page, origin, out);
+    await page.goto(origin);
     await seesBracket(page);
   });
 });
@@ -327,8 +330,8 @@ await step("angular", async () => {
   });
   writeFileSync(join(out, "index.html"), readFileSync(join(dir, "index.html")));
   await opened(async (page) => {
-    await serve(page, "https://app.test", out);
-    await page.goto("https://app.test/");
+    await serve(page, origin, out);
+    await page.goto(origin);
     await seesBracket(page);
   });
 });
