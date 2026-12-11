@@ -724,13 +724,13 @@ Taisen Brackets is one of forty-three packages, each made for the same site, eac
 
 ```sh
 pnpm install
-pnpm check        # lint, type-check, tests, build, and the packed package installed and run
+pnpm check        # Biome lint, strict TypeScript, Vitest coverage, build and package checks
 pnpm test:readme  # the README's and the docs' examples, run against the built package
 pnpm test:usage   # the usage examples against the packed package
-pnpm test:demo    # the demo, played in a real browser at a phone's and a desk's width
+pnpm test:demo    # Playwright on phone and desktop, including screenshots and axe
 ```
 
-The tests use `node:test` on the TypeScript source (Node 22.18 or later runs it as it is).
+`pnpm test:coverage` runs Vitest against the TypeScript source and enforces the coverage floors in `vitest.config.ts`. Development requires Node 22.18 or later.
 
 ## Contributing
 

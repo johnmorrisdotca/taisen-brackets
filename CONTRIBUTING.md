@@ -24,8 +24,8 @@ Bug reports and ideas go in the
 - **Option values and names are kebab case where they are words** (`"poster"`, `"ltr"`).
 - **Art and data are shipped only when their licence lets them be**, with the notice kept in `NOTICE.md`. No GPL or LGPL code.
   The demo's flags are made with `pnpm flags` from Hata, and the package ships none.
-- **Needs Node 22 or later**; the tests run the TypeScript source with `node --test`, which needs 22.18 or later.
-- **Ports.** Demo tests serve the built site through browser routes. The package's block is 7100–7124. See `AGENTS.md` before starting a local server.
+- **Development needs Node 22.18 or later and pnpm 10.34.10.** Vitest tests the TypeScript source, and the build and maintenance scripts run on Node.
+- **Ports.** Browser tests fulfill requests for their test origin from built files. Use `TEST_PORT` to select the assigned test port. The package's block is 7100–7124. See `AGENTS.md` before starting a local server.
 
 ## Versions and ids
 
@@ -49,14 +49,17 @@ for a change a user would notice, and for one to the repository alone.
 ## Commands
 
 ```sh
-pnpm check          # lint, types, tests, the build and the packed package
+pnpm check          # Biome lint, strict TypeScript, Vitest coverage, build and package
+pnpm test:coverage  # Vitest and the V8 coverage floors
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
-pnpm test:demo      # build the demo and play it in a real browser at a phone's width and a desk's
+pnpm test:demo      # Playwright on phone and desktop, including screenshots and axe
 pnpm test:readme    # run the examples of the README and of docs/ against the built package
 pnpm images         # every picture of docs/images, in one command (WebP, made in the browser; the same as pnpm screenshots)
 pnpm screenshots    # the same, with `-- --extra <folder>` for review shots too
 pnpm dev            # the demo on http://127.0.0.1:7100/
 ```
+
+The screenshot baselines use x64 Chromium in the Playwright Linux image named in `.github/workflows/ci.yml`. When a drawing intentionally changes, run `pnpm test:demo e2e/quality.demo.ts --project=chromium-desk --update-snapshots=changed` in that image and review the changed screenshots.
 
 ## A release that adds something to look at
 

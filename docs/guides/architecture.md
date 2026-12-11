@@ -57,9 +57,10 @@ Import from the narrowest entry that has what you need.
 
 | Check | What it holds |
 | --- | --- |
-| `pnpm check` | lint, types, the unit tests (snapshots of every layout, the geometry of every drawing, the contrast of every background, hostile input), the build and the packed package |
+| `pnpm check` | Biome lint, strict TypeScript, Vitest with V8 coverage floors, the build and the packed package |
 | `pnpm test:readme` | the made documents, then every example in the README, the docs and these guides, run against the built package, with the output their comments state |
-| `pnpm test:demo` | the demo in a real browser at a phone's width and a desk's |
+| `pnpm test:demo` | the demo and docs in Playwright at phone and desktop widths, with Linux Chromium screenshot baselines and axe accessibility checks on the demo pages |
+| `pnpm test:usage` | the usage examples against the packed package |
 | `pnpm docs:check` | the documentation site's checks: every export has a doc comment and a running example, every guide has its front matter and its links lead somewhere |
 
 `family-backgrounds.ts` and the family's other shared files are copied byte for byte between packages; do not edit one here, change it in every repository at once.

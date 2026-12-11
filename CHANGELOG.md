@@ -10,6 +10,7 @@ All notable changes to this project are written here. The format follows
 
 - The playground, builder and embed use the shared page frame and link to their credits.
 - The package’s build and maintenance scripts and demo tests use TypeScript and are type-checked by `pnpm check`.
+- Development uses Biome, Vitest with coverage floors, and pnpm with dependency age and build-script controls. Playwright checks demo drawings against screenshots and scans the demo pages with axe.
 
 ## [1.2.0] - 2026-12-06
 

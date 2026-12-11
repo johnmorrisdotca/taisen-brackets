@@ -21,6 +21,13 @@ test("with no background asked for, the drawing is what it was: true and left ou
   assert.ok(T.drawBracket(wc2022, { id: "x" }).includes('class="tb-bg"'));
 });
 
+test("the public background resolver accepts an empty option and rejects other primitive values", () => {
+  for (const option of [undefined, null, true, false]) {
+    assert.equal(T.resolveBackground(option, "light", 400, 300, "tb"), null);
+  }
+  assert.throws(() => T.resolveBackground(42, "light", 400, 300, "tb"), /background is a preset's name or an object/);
+});
+
 test("a preset's name draws that background under the bracket, in the look's variant, with the colours that read over it", () => {
   for (const [theme, dark] of [["dark", true], ["light", false], ["poster", true]] as const) {
     const svg = T.drawBracket(nhl2024, { id: "x", look: "road", theme, background: "ice", flags });

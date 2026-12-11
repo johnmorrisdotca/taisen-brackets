@@ -44,7 +44,7 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 | Repo | `johnmorrisdotca/taisen-brackets` |
 | Board | `modules` (Modules and misc; see the one-home table in spx-stats `docs/package-work.md`) |
 | Title prefix and `--area` | `taisen-brackets` |
-| Ports | 7100–7124: 7100 demo and dev, 7101 tests, 7102 pictures (`scripts/screenshots.mjs`), 7103 animations, 7104 and up for worktrees and anything else; the browser demo tests serve `site/` through routes with no port |
+| Ports | 7100–7124: 7100 demo and dev, 7101 demo and usage test origins (`TEST_PORT`), 7102 pictures (`scripts/screenshots.ts`), 7103 animations, 7104 and up for worktrees. The browser tests fulfill the test origins from built files. |
 | Checks before a push | `pnpm check`, `pnpm test:readme`, `pnpm test:usage`, `pnpm test:demo` (or the files you touched with `pnpm exec playwright test`) |
 | Release | `release.yml` (waits for CI to be green on the commit) → `reusable-release.yml`, with the GitHub release page; trusted publisher entry: `release.yml` |
 | Hand-off project | `taisen-brackets` |
@@ -55,7 +55,8 @@ Knockout brackets as SVG for the NHL, NBA, MLB, NFL, CFL, MLS and the World Cup,
 
 - Zero runtime dependencies. The family's shared parts (`@johnmorrisdotca/kazoku-ui`) and Dougu Sports and Hata are dev dependencies used by the demo site only.
 - Every drawing is plain SVG made from data: no DOM, no network, no script; tests compare drawings byte for byte (`test/__snapshots__`).
-- Tests run with `node --test` on TypeScript source (Node 22.18 or later); there is no test runner dependency.
+- `pnpm check` runs Biome lint, strict TypeScript, Vitest with V8 coverage, the build and the packed-package check. Coverage floors for lines, branches, functions and statements may only rise.
+- `pnpm test:demo` uses Playwright for the demo and docs, with screenshot baselines on the CI Linux image and axe checks on the demo pages. `pnpm test:usage` checks the packaged examples.
 - Every export has a TSDoc summary, `@param`, `@returns` and an `@example` that runs: `pnpm docs:check` runs them, and `pnpm test` checks they are there.
 - The shared template, stylesheet, README generator and docs site come from kazoku-ui. The shared copies `e2e/docs-site.demo.mjs` and `scripts/check-standard.mjs` are held to recorded hashes.
 - First npm publication and trusted publisher setup are John's.

@@ -46,6 +46,32 @@ test("a row says its rank, code, name and values in the order a screen reads the
   assert.ok((svg.match(/<symbol /g) ?? []).length >= 8);
 });
 
+test("broadcast flags use a supplied image, a team's own mark, or initials when the lookup fails", () => {
+  const source: ResultsBoardSource = {
+    title: "Final",
+    rows: [
+      { name: "Aurora", flag: "CA", mark: "marks/club.svg" },
+      { name: "Boreal", flag: "CA" },
+      { name: "Cedar", flag: "US", mark: '<svg viewBox="0 0 4 4"><circle cx="2" cy="2" r="2"/></svg>' },
+      { name: "Delta", flag: "JP", code: "JPN" },
+    ],
+  };
+  const svg = T.resultsBoard(source, { flagHref: (code) => {
+    if (code === "CA") return "flags/ca.svg";
+    if (code === "US") throw new Error("Flag unavailable");
+    return "//example.test/flag.svg";
+  } });
+  const list = rows(svg);
+  const flagRef = (row: number) => walk(list[row]).find((node) => node.name === "use")?.attrs.href;
+  assert.ok(flagRef(0));
+  assert.equal(flagRef(0), flagRef(1), "both rows share one image symbol");
+  assert.notEqual(flagRef(2), flagRef(0));
+  assert.match(svg, /<circle cx="2" cy="2" r="2"/);
+  assert.deepEqual(withClass(list[3], "tb-initials").map((node) => node.text), ["JPN"]);
+  assert.equal(svg.match(/href="flags\/ca\.svg"/g)?.length, 1);
+  assert.doesNotMatch(svg, /marks\/club\.svg|example\.test/);
+});
+
 test("the sub bar holds the phase at the left and the column headings over the columns; the default phase is the language's Result", () => {
   const sub = (src: ResultsBoardSource, o: ResultsBoardOptions = {}) => texts(T.resultsBoard(src, o));
   assert.ok(sub(R.allAround).includes("RESULT"));

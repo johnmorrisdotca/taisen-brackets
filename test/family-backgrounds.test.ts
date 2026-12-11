@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
-import { BACKGROUND_PRESETS, FAMILY_BACKGROUNDS_VERSION, backgroundSvg, contrastRatio, parseColor, type BackgroundPresetName } from "../src/backgrounds-entry.ts";
+import { BACKGROUND_PRESETS, FAMILY_BACKGROUNDS_VERSION, backgroundSvg, contrastRatio, luminance, parseColor, toHex, type BackgroundPresetName } from "../src/backgrounds-entry.ts";
 import { wellFormed } from "./helpers.ts";
 
 /** The sha256 of src/family-backgrounds.ts at FAMILY_BACKGROUNDS_VERSION. Another package that copies the file checks its copy against this; a change to the file changes the version and this line together. */
@@ -34,6 +34,14 @@ test("there are twenty-five presets with distinct names, and every one has a dar
   assert.equal(dark.size, 25, "every dark preset is its own picture");
   assert.equal(light.size, 25);
   assert.throws(() => backgroundSvg("nope" as BackgroundPresetName, { width: 10, height: 10 }), /Unknown background/);
+});
+
+test("the backgrounds entry normalizes colour spellings and measures relative luminance", () => {
+  assert.equal(toHex(rgb("#3A7")), "#33aa77");
+  assert.equal(toHex(rgb("rgb(51, 170, 119)")), "#33aa77");
+  assert.equal(luminance(rgb("#000")), 0);
+  assert.equal(luminance(rgb("#fff")), 1);
+  assert.ok(luminance(rgb("#33aa77")) < luminance(rgb("#ccc")));
 });
 
 for (const name of BACKGROUND_PRESETS) {
