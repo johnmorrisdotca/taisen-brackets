@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-15
+
 ### Added
 
 - **Traditional Chinese (`zh-Hant`)**: every word the drawings, the tooltips, the descriptions and the tables write, and every round name of every league and era, written in Taiwan's sports usage and not converted from the Simplified words. `zh-TW`, `zh-HK`, `zh-MO` and any tag with `Hant` give Traditional Chinese; other `zh` tags still give Simplified Chinese. `LOCALES` and `LOCALE_CODES` have the new code, and the `LOCALES` type has one more key. `zh-TW` and `zh-HK` threw "no language" before. The football terms follow the Chinese Wikipedia articles read in the zh-tw variant on 2026-12-15; the words have not been read by a native speaker yet. The demo has a language button for it.
