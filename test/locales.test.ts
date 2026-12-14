@@ -6,13 +6,18 @@ import type { Locale, Team } from "../src/index.ts";
 import { wellFormed } from "./helpers.ts";
 
 const { wc2022, wc1938, nhl2024 } = build(T);
-const CODES = ["en", "fr", "ja", "es", "de", "zh-Hans", "ko"] as const;
+const CODES = ["en", "fr", "ja", "es", "de", "zh-Hans", "zh-Hant", "ko"] as const;
 const keysOf = (words: object) => Object.keys(words).sort();
 
-test("the built-in languages are English, French, Japanese, Spanish, German, Simplified Chinese and Korean", () => {
-  assert.deepEqual([...T.LOCALE_CODES], ["en", "fr", "ja", "es", "de", "zh-Hans", "ko"]);
+test("the built-in languages are English, French, Japanese, Spanish, German, Simplified Chinese, Traditional Chinese and Korean", () => {
+  assert.deepEqual([...T.LOCALE_CODES], ["en", "fr", "ja", "es", "de", "zh-Hans", "zh-Hant", "ko"]);
   for (const tag of ["zh", "zh-CN", "zh-SG", "zh-Hans-CN"]) assert.equal(T.localeOf(tag).code, "zh-Hans", tag);
-  assert.throws(() => T.localeOf("zh-TW"), /no language/);
+  for (const tag of ["zh-TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-TW", "zh-hant-hk", "ZH-tw", "zh-CN-Hant"]) assert.equal(T.localeOf(tag).code, "zh-Hant", tag);
+  for (const tag of ["zh-Hans-TW", "zh-Hans-HK", "zh-hans", "zh-Latn"]) assert.equal(T.localeOf(tag).code, "zh-Hans", tag);
+  assert.equal(T.localeOf("zh-TW"), T.LOCALES["zh-Hant"]);
+  assert.equal(T.voiceOf({ locale: "zh-TW" }).upper("abc決賽"), "abc決賽");
+  assert.equal(T.LOCALES["zh-Hant"].tag, "zh-Hant");
+  assert.throws(() => T.localeOf("zhx"), /no language/);
   assert.deepEqual(Object.keys(T.LOCALES).sort(), [...CODES].sort());
   for (const code of CODES) assert.equal(T.LOCALES[code].code, code);
 });
@@ -56,6 +61,7 @@ test("the football terms of each language are the ones of its Wikipedia articles
   assert.deepEqual(["Round of 32", "Round of 16", "Quarter-finals", "Semi-finals", "Final"].map((n) => r("es")[n]), ["Dieciseisavos de final", "Octavos de final", "Cuartos de final", "Semifinales", "Final"]);
   assert.deepEqual(["Round of 32", "Round of 16", "Quarter-finals", "Semi-finals", "Final"].map((n) => r("de")[n]), ["Sechzehntelfinale", "Achtelfinale", "Viertelfinale", "Halbfinale", "Finale"]);
   assert.deepEqual(["Round of 32", "Round of 16", "Quarter-finals", "Semi-finals", "Final"].map((n) => r("zh-Hans")[n]), ["三十二强", "十六强", "四分之一决赛", "半决赛", "决赛"]);
+  assert.deepEqual(["Round of 32", "Round of 16", "Quarter-finals", "Semi-finals", "Final"].map((n) => r("zh-Hant")[n]), ["三十二強", "十六強", "八強", "四強", "決賽"]);
   assert.deepEqual(["Round of 32", "Round of 16", "Quarter-finals", "Semi-finals", "Final"].map((n) => r("ko")[n]), ["32강", "16강", "8강", "준결승", "결승"]);
   assert.deepEqual(["Round of 32", "Round of 16", "Quarter-finals", "Semi-finals", "Final"].map((n) => r("ja")[n]), ["ラウンド32", "ラウンド16", "準々決勝", "準決勝", "決勝"]);
   assert.equal(T.LOCALES.fr.words.aetLong, "après prolongation");
@@ -67,6 +73,7 @@ test("the football terms of each language are the ones of its Wikipedia articles
   assert.equal(T.LOCALES.ja.words.pens, "PK戦");
   assert.equal(T.LOCALES.de.words.thirdPlace, "Spiel um Platz 3");
   assert.equal(T.LOCALES.ja.words.thirdPlace, "3位決定戦");
+  assert.deepEqual([T.LOCALES["zh-Hant"].words.thirdPlace, T.LOCALES["zh-Hant"].words.aetLong, T.LOCALES["zh-Hant"].words.pensScore, T.LOCALES["zh-Hant"].words.replay], ["季軍戰", "延長賽後", "PK大戰 {a}–{b}", "重賽"]);
 });
 
 test("a round the language has no word of its own for is 'round of N'", () => {
@@ -117,9 +124,9 @@ test("the same bracket in each language is a different drawing with the same sha
 });
 
 test("country names come from Intl by the ISO code, in every language, with no list", () => {
-  assert.deepEqual(CODES.map((c) => T.countryName("DE", c)), ["Germany", "Allemagne", "ドイツ", "Alemania", "Deutschland", "德国", "독일"]);
-  assert.deepEqual(CODES.map((c) => T.countryName("ES", c)), ["Spain", "Espagne", "スペイン", "España", "Spanien", "西班牙", "스페인"]);
-  assert.deepEqual(CODES.map((c) => T.countryName("GB-ENG", c)), ["England", "Angleterre", "イングランド", "Inglaterra", "England", "英格兰", "잉글랜드"]);
+  assert.deepEqual(CODES.map((c) => T.countryName("DE", c)), ["Germany", "Allemagne", "ドイツ", "Alemania", "Deutschland", "德国", "德國", "독일"]);
+  assert.deepEqual(CODES.map((c) => T.countryName("ES", c)), ["Spain", "Espagne", "スペイン", "España", "Spanien", "西班牙", "西班牙", "스페인"]);
+  assert.deepEqual(CODES.map((c) => T.countryName("GB-ENG", c)), ["England", "Angleterre", "イングランド", "Inglaterra", "England", "英格兰", "英格蘭", "잉글랜드"]);
   assert.equal(T.countryName("ZZZ", "fr"), undefined);
   assert.equal(T.countryName("not a code", "ja"), undefined);
   const teams = T.layoutBracket(wc2022).teams;
@@ -160,7 +167,7 @@ test("a language of your own: defineLocale fills what is left out from English",
 
 test("numbers and dates are written by Intl in the language's own way", () => {
   const dates = CODES.map((c) => T.voiceOf({ locale: c }).date("2022-12-18"));
-  assert.deepEqual(dates, ["Dec 18, 2022", "18 déc. 2022", "2022/12/18", "18 dic 2022", "18.12.2022", "2022年12月18日", "2022. 12. 18."]);
+  assert.deepEqual(dates, ["Dec 18, 2022", "18 déc. 2022", "2022/12/18", "18 dic 2022", "18.12.2022", "2022年12月18日", "2022年12月18日", "2022. 12. 18."]);
   assert.equal(T.voiceOf({ locale: "de" }).date("not a date"), null);
   assert.equal(T.voiceOf({ locale: "fr" }).number(1234567), new Intl.NumberFormat("fr").format(1234567));
   assert.equal(T.voiceOf({ locale: "en" }).number(7), "7");

@@ -1,7 +1,7 @@
 import type { DrawOptions, Locale, Team, Words } from "./types.ts";
 
 /**
- * The languages: English, French, Japanese, Spanish, German, Simplified Chinese and Korean. A language is its words (every text a drawing and a table write),
+ * The languages: English, French, Japanese, Spanish, German, Simplified Chinese, Traditional Chinese and Korean. A language is its words (every text a drawing and a table write),
  * the names of the rounds by their English names, and the tag that `Intl` formats numbers and dates for. Football terms (the
  * rounds of the World Cup, extra time, the shoot-out) were checked against each language's Wikipedia article on the 2022 World Cup
  * (docs/languages.md); the other leagues' round names are the generic words, and a league's own proper name (the Stanley Cup, the
@@ -200,6 +200,38 @@ const ZH: Words = {
   rbBoutPresentation: "比赛介绍", rbBout: "第{n}场", rbOfficials: "裁判组", rbReferee: "主裁判", rbJudge: "裁判{n}",
 };
 
+const ZHT: Words = {
+  tbd: "待定", bye: "輪空", walkover: "不戰而勝", champion: "冠軍", thirdPlace: "季軍戰", other: "其他對戰",
+  aet: "延長賽", pens: "PK大戰", aggregate: "總比分", replay: "重賽",
+  aetLong: "延長賽後", pensScore: "PK大戰 {a}–{b}", aggregateLong: "總比分",
+  inGames: "{n}場", bestOf: "{n}戰{w}勝制", round: "第{n}輪", roundOf: "{n}強",
+  tieVs: "{a} 對 {b}", tieScore: "{a} {sa}–{sb} {b}", scoreText: "{a}–{b}", pictureWins: "{team}以{score}獲勝", winnerIs: "勝方：{name}", championIs: "冠軍：{name}", finalLine: "{round}：{tie}",
+  summary: "{n}支隊伍，{r}輪", summaryOne: "{n}支隊伍，1輪", sep: "。", end: "。", note: "（{notes}）", noteJoin: "，",
+  columnRound: "輪次", columnTie: "對戰", columnNote: "備註", columnDate: "日期", title: "淘汰賽對戰表",
+  roadTitle: "決賽之路", roadVs: "對", roadGroup: "分組賽", roadFt: "正規時間", roadAet: "延長賽", roadPens: "PK大戰 {a}–{b}",
+  roadWon: "勝", roadLost: "敗", roadDrew: "和", roadQuarterFinal: "八強", roadSemiFinal: "四強",
+  roadTableTeam: "隊伍", roadTableOpponent: "對手", roadTableScore: "比分", roadTableDecided: "勝負方式", roadTableResult: "結果",
+  roadCaption: "{a}和{b}：晉級決賽前的每一場比賽。比分先寫第一欄隊伍的得分。",
+  roadName: "{a}和{b}：{title}", roadSummary: "決賽前的出賽場數：{a}（{an}）和{b}（{bn}）。",
+  roadFinal: "決賽：{a} {score} {b}（{how}）。", roadChampion: "{name}贏得決賽。", roadToPlay: "決賽尚未舉行。",
+  vs: "對", at: "@", groupName: "{n}組", colPlayed: "賽", colWon: "勝", colDrawn: "和", colLost: "敗", colDiff: "淨勝球", colPoints: "積分",
+  playIn: "附加賽", playInWinner: "{a}/{b}勝方", playInLoser: "{a}/{b}敗方", seedSlot: "{n}號種子", winnerOf: "{name}勝方", loserOf: "{name}敗方",
+  judoIppon: "I", judoWazaAri: "W", judoYuko: "Y", judoIpponLong: "一本", judoWazaAriLong: "技有", judoYukoLong: "有效",
+  judoMethodIppon: "一本", judoMethodAwasete: "合技一本", judoMethodScore: "優勢勝", judoMethodHansoku: "犯規勝", judoMethodFusen: "不戰而勝", judoMethodKiken: "棄權勝",
+  judoGolden: "GS", judoGoldenLong: "黃金得分", judoTime: "{t}", judoShidoOf: "{name}：指導{n}次", judoShidoShort: "指導 {a}–{b}",
+  judoRepechage: "敗部復活賽", judoBronze: "銅牌戰", judoRepechageBronze: "敗部復活賽與銅牌戰", judoWhite: "白方", judoBlue: "藍方",
+  judoWeightClass: "{sex}{w}公斤級", judoWeightOver: "{sex}{w}公斤以上級", judoMen: "男子", judoWomen: "女子",
+  judoOsaekomi: "壓制", judoShido: "指導", judoMat: "第{n}場地", judoContest: "第{n}場", judoCoach: "教練：{name}", judoBoardTitle: "柔道比賽計分板",
+  judoCardTitle: "柔道對戰資訊", judoQueueTitle: "各場地的下一場比賽",
+  rankTitle: "排名", rankPoints: "積分", rankPointsShort: "分", rankChampion: "冠軍", rankChampionLong: "冠軍", rankInterim: "暫定", rankInterimLong: "暫定冠軍",
+  rankNew: "新", rankNewLong: "新上榜", rankUp: "上升{n}名", rankDown: "下降{n}名", rankSame: "持平", rankRange: "第{a}–{b}名（共{n}人）", rankNone: "尚無上榜選手", rankJoin: "，",
+  rankNumberOnes: "各級別第一名", rankNumberOneIn: "{category}第一名", rankEntryTitle: "參賽名單", rankColRanking: "排名", rankUnranked: "未上榜",
+  rankMatchTitle: "對戰紀錄", rankMeetings: "過往交手", rankNoMeetings: "過往未曾交手", rankMore: "另有{n}場",
+  medalTitle: "獎牌榜", medalNone: "尚無獎牌", medalGold: "金牌", medalSilver: "銀牌", medalBronze: "銅牌", medalGoldShort: "金", medalSilverShort: "銀", medalBronzeShort: "銅", medalTotal: "總計", medalLine: "金牌{g}面、銀牌{s}面、銅牌{b}面，共{t}面", medalRank: "{n}",
+  rbResult: "結果",
+  rbBoutPresentation: "比賽介紹", rbBout: "第{n}場", rbOfficials: "裁判組", rbReferee: "主審", rbJudge: "副審{n}",
+};
+
 const KO: Words = {
   tbd: "미정", bye: "부전승", walkover: "기권승", champion: "우승", thirdPlace: "3위 결정전", other: "기타 대진",
   aet: "연장", pens: "승부차기", aggregate: "합산", replay: "재경기",
@@ -236,51 +268,51 @@ const KO: Words = {
  * The round names, English name first. The football rounds are the terms of each language's Wikipedia article on the World Cup;
  * the leagues' rounds are the generic words (first round, semi-finals), and the league's own name is kept as the language writes it.
  */
-const ROUNDS: Record<string, readonly [fr: string, ja: string, es: string, de: string, zh: string, ko: string]> = {
-  "Round of 32": ["Seizièmes de finale", "ラウンド32", "Dieciseisavos de final", "Sechzehntelfinale", "三十二强", "32강"],
-  "Round of 16": ["Huitièmes de finale", "ラウンド16", "Octavos de final", "Achtelfinale", "十六强", "16강"],
-  "Round Robin": ["Tournoi à la ronde", "総当たり戦", "Todos contra todos", "Jeder gegen jeden", "循环赛", "리그전"],
-  "Quarter-finals": ["Quarts de finale", "準々決勝", "Cuartos de final", "Viertelfinale", "四分之一决赛", "8강"],
-  "Quarterfinals": ["Quarts de finale", "準々決勝", "Cuartos de final", "Viertelfinale", "四分之一决赛", "8강"],
-  "Semi-finals": ["Demi-finales", "準決勝", "Semifinales", "Halbfinale", "半决赛", "준결승"],
-  "Semifinals": ["Demi-finales", "準決勝", "Semifinales", "Halbfinale", "半决赛", "준결승"],
-  "Final": ["Finale", "決勝", "Final", "Finale", "决赛", "결승"],
-  "Preliminary Round": ["Tour préliminaire", "予選ラウンド", "Ronda preliminar", "Vorrunde", "预赛", "예선 라운드"],
-  "Qualifying Round": ["Tour de qualification", "予選ラウンド", "Ronda de clasificación", "Qualifikationsrunde", "资格赛", "예선 라운드"],
-  "First Round": ["Premier tour", "1回戦", "Primera ronda", "Erste Runde", "第一轮", "1라운드"],
-  "Second Round": ["Deuxième tour", "2回戦", "Segunda ronda", "Zweite Runde", "第二轮", "2라운드"],
-  "Division Semifinals": ["Demi-finales de division", "ディビジョン準決勝", "Semifinales de división", "Division-Halbfinale", "赛区半决赛", "디비전 준결승"],
-  "Division Finals": ["Finales de division", "ディビジョン決勝", "Finales de división", "Division-Finale", "赛区决赛", "디비전 결승"],
-  "Conference Quarterfinals": ["Quarts de finale de conférence", "カンファレンス準々決勝", "Cuartos de final de conferencia", "Conference-Viertelfinale", "分区四分之一决赛", "컨퍼런스 8강"],
-  "Conference Semifinals": ["Demi-finales de conférence", "カンファレンス準決勝", "Semifinales de conferencia", "Conference-Halbfinale", "分区半决赛", "컨퍼런스 준결승"],
-  "Conference Finals": ["Finales de conférence", "カンファレンス決勝", "Finales de conferencia", "Conference-Finale", "分区决赛", "컨퍼런스 결승"],
-  "Stanley Cup Semifinals": ["Demi-finales de la Coupe Stanley", "スタンレー・カップ準決勝", "Semifinales de la Stanley Cup", "Stanley-Cup-Halbfinale", "斯坦利杯半决赛", "스탠리 컵 준결승"],
-  "Stanley Cup Final": ["Finale de la Coupe Stanley", "スタンレー・カップ・ファイナル", "Final de la Stanley Cup", "Stanley-Cup-Finale", "斯坦利杯决赛", "스탠리 컵 파이널"],
-  "NBA Finals": ["Finale de la NBA", "NBAファイナル", "Finales de la NBA", "NBA-Finale", "NBA总决赛", "NBA 파이널"],
-  "Wild Card Game": ["Match de wild card", "ワイルドカードゲーム", "Juego de comodín", "Wild-Card-Spiel", "外卡赛", "와일드카드 게임"],
-  "Wild Card Series": ["Série de wild card", "ワイルドカードシリーズ", "Serie de comodín", "Wild-Card-Serie", "外卡系列赛", "와일드카드 시리즈"],
-  "Division Series": ["Série de division", "ディビジョンシリーズ", "Serie divisional", "Division Series", "分区系列赛", "디비전 시리즈"],
-  "League Championship Series": ["Série de championnat", "リーグチャンピオンシップシリーズ", "Serie de Campeonato de Liga", "League Championship Series", "联盟冠军系列赛", "리그 챔피언십 시리즈"],
-  "World Series": ["Série mondiale", "ワールドシリーズ", "Serie Mundial", "World Series", "世界大赛", "월드 시리즈"],
-  "Wild Card Round": ["Tour de wild card", "ワイルドカードラウンド", "Ronda de comodín", "Wild-Card-Runde", "外卡赛", "와일드카드 라운드"],
-  "Knockout Round": ["Tour à élimination directe", "ノックアウトラウンド", "Ronda eliminatoria", "K.-o.-Runde", "淘汰赛", "녹아웃 라운드"],
-  "Round One": ["Premier tour", "1回戦", "Primera ronda", "Erste Runde", "第一轮", "1라운드"],
-  "MLS Cup": ["Coupe MLS", "MLSカップ", "Copa MLS", "MLS Cup", "MLS杯", "MLS컵"],
-  "Wild Card": ["Wild card", "ワイルドカード・プレーオフ", "Comodín", "Wild-Card-Runde", "外卡赛", "와일드카드 라운드"],
-  "Divisional": ["Ronde divisionnaire", "ディビジョナル・プレーオフ", "Ronda divisional", "Divisional Round", "分区赛", "디비저널 라운드"],
-  "Divisional Playoffs": ["Ronde divisionnaire", "ディビジョナル・プレーオフ", "Ronda divisional", "Divisional Round", "分区赛", "디비저널 라운드"],
-  "NFL Playoff Game": ["Match éliminatoire de la NFL", "NFLプレーオフゲーム", "Partido de desempate de la NFL", "NFL-Entscheidungsspiel", "NFL加赛", "NFL 플레이오프 경기"],
-  "Conference Playoffs": ["Barrages de conférence", "カンファレンス・プレーオフ", "Desempates de conferencia", "Conference-Entscheidungsspiele", "联合会加赛", "컨퍼런스 타이브레이크 경기"],
-  "Conference Championship": ["Finale de conférence", "カンファレンス・チャンピオンシップ", "Campeonato de conferencia", "Conference Championship", "联合会冠军赛", "컨퍼런스 챔피언십"],
-  "Conference Championships": ["Finales de conférence", "カンファレンス・チャンピオンシップ", "Campeonatos de conferencia", "Conference Championships", "联合会冠军赛", "컨퍼런스 챔피언십"],
-  "NFL Championship": ["Championnat de la NFL", "NFLチャンピオンシップ", "Campeonato de la NFL", "NFL-Meisterschaft", "NFL冠军赛", "NFL 챔피언십"],
-  "Super Bowl": ["Super Bowl", "スーパーボウル", "Super Bowl", "Super Bowl", "超级碗", "슈퍼볼"],
-  "Division Semi-Final": ["Demi-finale de division", "ディビジョン準決勝", "Semifinal de división", "Division-Halbfinale", "赛区半决赛", "디비전 준결승"],
-  "Division Final": ["Finale de division", "ディビジョン決勝", "Final de división", "Division-Finale", "赛区决赛", "디비전 결승"],
-  "Grey Cup": ["Coupe Grey", "グレイ・カップ", "Grey Cup", "Grey Cup", "格雷杯", "그레이컵"],
+const ROUNDS: Record<string, readonly [fr: string, ja: string, es: string, de: string, zh: string, zht: string, ko: string]> = {
+  "Round of 32": ["Seizièmes de finale", "ラウンド32", "Dieciseisavos de final", "Sechzehntelfinale", "三十二强", "三十二強", "32강"],
+  "Round of 16": ["Huitièmes de finale", "ラウンド16", "Octavos de final", "Achtelfinale", "十六强", "十六強", "16강"],
+  "Round Robin": ["Tournoi à la ronde", "総当たり戦", "Todos contra todos", "Jeder gegen jeden", "循环赛", "循環賽", "리그전"],
+  "Quarter-finals": ["Quarts de finale", "準々決勝", "Cuartos de final", "Viertelfinale", "四分之一决赛", "八強", "8강"],
+  "Quarterfinals": ["Quarts de finale", "準々決勝", "Cuartos de final", "Viertelfinale", "四分之一决赛", "八強", "8강"],
+  "Semi-finals": ["Demi-finales", "準決勝", "Semifinales", "Halbfinale", "半决赛", "四強", "준결승"],
+  "Semifinals": ["Demi-finales", "準決勝", "Semifinales", "Halbfinale", "半决赛", "四強", "준결승"],
+  "Final": ["Finale", "決勝", "Final", "Finale", "决赛", "決賽", "결승"],
+  "Preliminary Round": ["Tour préliminaire", "予選ラウンド", "Ronda preliminar", "Vorrunde", "预赛", "預賽", "예선 라운드"],
+  "Qualifying Round": ["Tour de qualification", "予選ラウンド", "Ronda de clasificación", "Qualifikationsrunde", "资格赛", "資格賽", "예선 라운드"],
+  "First Round": ["Premier tour", "1回戦", "Primera ronda", "Erste Runde", "第一轮", "第一輪", "1라운드"],
+  "Second Round": ["Deuxième tour", "2回戦", "Segunda ronda", "Zweite Runde", "第二轮", "第二輪", "2라운드"],
+  "Division Semifinals": ["Demi-finales de division", "ディビジョン準決勝", "Semifinales de división", "Division-Halbfinale", "赛区半决赛", "分區四強賽", "디비전 준결승"],
+  "Division Finals": ["Finales de division", "ディビジョン決勝", "Finales de división", "Division-Finale", "赛区决赛", "分區決賽", "디비전 결승"],
+  "Conference Quarterfinals": ["Quarts de finale de conférence", "カンファレンス準々決勝", "Cuartos de final de conferencia", "Conference-Viertelfinale", "分区四分之一决赛", "聯盟八強賽", "컨퍼런스 8강"],
+  "Conference Semifinals": ["Demi-finales de conférence", "カンファレンス準決勝", "Semifinales de conferencia", "Conference-Halbfinale", "分区半决赛", "聯盟四強賽", "컨퍼런스 준결승"],
+  "Conference Finals": ["Finales de conférence", "カンファレンス決勝", "Finales de conferencia", "Conference-Finale", "分区决赛", "聯盟決賽", "컨퍼런스 결승"],
+  "Stanley Cup Semifinals": ["Demi-finales de la Coupe Stanley", "スタンレー・カップ準決勝", "Semifinales de la Stanley Cup", "Stanley-Cup-Halbfinale", "斯坦利杯半决赛", "史丹利盃四強賽", "스탠리 컵 준결승"],
+  "Stanley Cup Final": ["Finale de la Coupe Stanley", "スタンレー・カップ・ファイナル", "Final de la Stanley Cup", "Stanley-Cup-Finale", "斯坦利杯决赛", "史丹利盃總決賽", "스탠리 컵 파이널"],
+  "NBA Finals": ["Finale de la NBA", "NBAファイナル", "Finales de la NBA", "NBA-Finale", "NBA总决赛", "NBA總決賽", "NBA 파이널"],
+  "Wild Card Game": ["Match de wild card", "ワイルドカードゲーム", "Juego de comodín", "Wild-Card-Spiel", "外卡赛", "外卡賽", "와일드카드 게임"],
+  "Wild Card Series": ["Série de wild card", "ワイルドカードシリーズ", "Serie de comodín", "Wild-Card-Serie", "外卡系列赛", "外卡系列賽", "와일드카드 시리즈"],
+  "Division Series": ["Série de division", "ディビジョンシリーズ", "Serie divisional", "Division Series", "分区系列赛", "分區系列賽", "디비전 시리즈"],
+  "League Championship Series": ["Série de championnat", "リーグチャンピオンシップシリーズ", "Serie de Campeonato de Liga", "League Championship Series", "联盟冠军系列赛", "聯盟冠軍系列賽", "리그 챔피언십 시리즈"],
+  "World Series": ["Série mondiale", "ワールドシリーズ", "Serie Mundial", "World Series", "世界大赛", "世界大賽", "월드 시리즈"],
+  "Wild Card Round": ["Tour de wild card", "ワイルドカードラウンド", "Ronda de comodín", "Wild-Card-Runde", "外卡赛", "外卡賽", "와일드카드 라운드"],
+  "Knockout Round": ["Tour à élimination directe", "ノックアウトラウンド", "Ronda eliminatoria", "K.-o.-Runde", "淘汰赛", "淘汰賽", "녹아웃 라운드"],
+  "Round One": ["Premier tour", "1回戦", "Primera ronda", "Erste Runde", "第一轮", "第一輪", "1라운드"],
+  "MLS Cup": ["Coupe MLS", "MLSカップ", "Copa MLS", "MLS Cup", "MLS杯", "MLS盃", "MLS컵"],
+  "Wild Card": ["Wild card", "ワイルドカード・プレーオフ", "Comodín", "Wild-Card-Runde", "外卡赛", "外卡賽", "와일드카드 라운드"],
+  "Divisional": ["Ronde divisionnaire", "ディビジョナル・プレーオフ", "Ronda divisional", "Divisional Round", "分区赛", "分區賽", "디비저널 라운드"],
+  "Divisional Playoffs": ["Ronde divisionnaire", "ディビジョナル・プレーオフ", "Ronda divisional", "Divisional Round", "分区赛", "分區賽", "디비저널 라운드"],
+  "NFL Playoff Game": ["Match éliminatoire de la NFL", "NFLプレーオフゲーム", "Partido de desempate de la NFL", "NFL-Entscheidungsspiel", "NFL加赛", "NFL加賽", "NFL 플레이오프 경기"],
+  "Conference Playoffs": ["Barrages de conférence", "カンファレンス・プレーオフ", "Desempates de conferencia", "Conference-Entscheidungsspiele", "联合会加赛", "聯會加賽", "컨퍼런스 타이브레이크 경기"],
+  "Conference Championship": ["Finale de conférence", "カンファレンス・チャンピオンシップ", "Campeonato de conferencia", "Conference Championship", "联合会冠军赛", "聯會冠軍賽", "컨퍼런스 챔피언십"],
+  "Conference Championships": ["Finales de conférence", "カンファレンス・チャンピオンシップ", "Campeonatos de conferencia", "Conference Championships", "联合会冠军赛", "聯會冠軍賽", "컨퍼런스 챔피언십"],
+  "NFL Championship": ["Championnat de la NFL", "NFLチャンピオンシップ", "Campeonato de la NFL", "NFL-Meisterschaft", "NFL冠军赛", "NFL冠軍賽", "NFL 챔피언십"],
+  "Super Bowl": ["Super Bowl", "スーパーボウル", "Super Bowl", "Super Bowl", "超级碗", "超級盃", "슈퍼볼"],
+  "Division Semi-Final": ["Demi-finale de division", "ディビジョン準決勝", "Semifinal de división", "Division-Halbfinale", "赛区半决赛", "分區四強賽", "디비전 준결승"],
+  "Division Final": ["Finale de division", "ディビジョン決勝", "Final de división", "Division-Finale", "赛区决赛", "分區決賽", "디비전 결승"],
+  "Grey Cup": ["Coupe Grey", "グレイ・カップ", "Grey Cup", "Grey Cup", "格雷杯", "格雷盃", "그레이컵"],
 };
 
-const rounds = (index: 0 | 1 | 2 | 3 | 4 | 5): Record<string, string> => Object.fromEntries(Object.entries(ROUNDS).map(([en, names]) => [en, names[index]]));
+const rounds = (index: 0 | 1 | 2 | 3 | 4 | 5 | 6): Record<string, string> => Object.fromEntries(Object.entries(ROUNDS).map(([en, names]) => [en, names[index]]));
 
 /**
  * The built-in languages, by code.
@@ -292,14 +324,15 @@ const rounds = (index: 0 | 1 | 2 | 3 | 4 | 5): Record<string, string> => Object.
  * console.log(Object.keys(LOCALES), LOCALES.ja.tag);
  * ```
  */
-export const LOCALES: Readonly<Record<"en" | "fr" | "ja" | "es" | "de" | "zh-Hans" | "ko", Locale>> = Object.freeze({
+export const LOCALES: Readonly<Record<"en" | "fr" | "ja" | "es" | "de" | "zh-Hans" | "zh-Hant" | "ko", Locale>> = Object.freeze({
   en: { code: "en", tag: "en", words: EN, rounds: {} },
   fr: { code: "fr", tag: "fr", words: FR, rounds: rounds(0) },
   ja: { code: "ja", tag: "ja", words: JA, rounds: rounds(1) },
   es: { code: "es", tag: "es", words: ES, rounds: rounds(2) },
   de: { code: "de", tag: "de", words: DE, rounds: rounds(3) },
   "zh-Hans": { code: "zh-Hans", tag: "zh-Hans", words: ZH, rounds: rounds(4) },
-  ko: { code: "ko", tag: "ko", words: KO, rounds: rounds(5) },
+  "zh-Hant": { code: "zh-Hant", tag: "zh-Hant", words: ZHT, rounds: rounds(5) },
+  ko: { code: "ko", tag: "ko", words: KO, rounds: rounds(6) },
 });
 
 /**
@@ -312,7 +345,7 @@ export const LOCALES: Readonly<Record<"en" | "fr" | "ja" | "es" | "de" | "zh-Han
  * console.log(LOCALE_CODES);
  * ```
  */
-export const LOCALE_CODES: readonly string[] = Object.freeze(["en", "fr", "ja", "es", "de", "zh-Hans", "ko"]);
+export const LOCALE_CODES: readonly string[] = Object.freeze(["en", "fr", "ja", "es", "de", "zh-Hans", "zh-Hant", "ko"]);
 
 /**
  * The English words, as they were before there were languages.
@@ -352,7 +385,7 @@ export function defineLocale(code: string, parts: { tag?: string; words?: Partia
  * The language an option names: a code of a built-in one, or a `Locale`.
  *
  * @param option - A code such as `ja`, a `Locale`, or `undefined`.
- * @returns The language; English when the option is empty. A tag such as `zh-CN` or `zh-SG` gives Simplified Chinese; a code that is not built in throws.
+ * @returns The language; English when the option is empty. A tag such as `zh-CN` or `zh-SG` gives Simplified Chinese, and `zh-TW`, `zh-HK`, `zh-MO` or any tag with `Hant` gives Traditional Chinese; a code that is not built in throws.
  * @example
  * ```ts
  * import { localeOf } from "@johnmorrisdotca/taisen-brackets";
@@ -363,7 +396,7 @@ export function defineLocale(code: string, parts: { tag?: string; words?: Partia
 export function localeOf(option: string | Locale | undefined): Locale {
   if (option === undefined) return LOCALES.en;
   if (typeof option !== "string") return option;
-  const hit = (LOCALES as Record<string, Locale | undefined>)[option] ?? (LOCALES as Record<string, Locale | undefined>)[option.split("-")[0]] ?? (/^zh($|-hans|-cn|-sg)/i.test(option) ? LOCALES["zh-Hans"] : undefined);
+  const hit = (LOCALES as Record<string, Locale | undefined>)[option] ?? (LOCALES as Record<string, Locale | undefined>)[option.split("-")[0]] ?? (/^zh($|-)/i.test(option) ? (/^zh-(tw|hk|mo)($|-)|-hant($|-)/i.test(option) ? LOCALES["zh-Hant"] : LOCALES["zh-Hans"]) : undefined);
   if (!hit) throw new Error(`taisen-brackets: no language ${JSON.stringify(option)}; the built-in ones are ${LOCALE_CODES.join(", ")} (defineLocale makes another)`);
   return hit;
 }
@@ -420,7 +453,7 @@ export function voiceOf(options: Pick<DrawOptions, "locale" | "words" | "teamNam
       const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
       return m ? dates.format(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])))) : null;
     },
-    upper: (text) => (["ja", "zh-Hans", "ko"].includes(locale.code) ? text : text.toLocaleUpperCase(locale.tag)),
+    upper: (text) => (["ja", "zh-Hans", "zh-Hant", "ko"].includes(locale.code) ? text : text.toLocaleUpperCase(locale.tag)),
     round: (name) => {
       const hit = locale.rounds[name];
       if (hit !== undefined) return hit;
@@ -437,10 +470,10 @@ export function fill(phrase: string, values: Record<string, string | number>): s
 }
 
 const SUBDIVISIONS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  "GB-ENG": { en: "England", fr: "Angleterre", ja: "イングランド", es: "Inglaterra", de: "England", "zh-Hans": "英格兰", ko: "잉글랜드" },
-  "GB-SCT": { en: "Scotland", fr: "Écosse", ja: "スコットランド", es: "Escocia", de: "Schottland", "zh-Hans": "苏格兰", ko: "스코틀랜드" },
-  "GB-WLS": { en: "Wales", fr: "Pays de Galles", ja: "ウェールズ", es: "Gales", de: "Wales", "zh-Hans": "威尔士", ko: "웨일스" },
-  "GB-NIR": { en: "Northern Ireland", fr: "Irlande du Nord", ja: "北アイルランド", es: "Irlanda del Norte", de: "Nordirland", "zh-Hans": "北爱尔兰", ko: "북아일랜드" },
+  "GB-ENG": { en: "England", fr: "Angleterre", ja: "イングランド", es: "Inglaterra", de: "England", "zh-Hans": "英格兰", "zh-Hant": "英格蘭", ko: "잉글랜드" },
+  "GB-SCT": { en: "Scotland", fr: "Écosse", ja: "スコットランド", es: "Escocia", de: "Schottland", "zh-Hans": "苏格兰", "zh-Hant": "蘇格蘭", ko: "스코틀랜드" },
+  "GB-WLS": { en: "Wales", fr: "Pays de Galles", ja: "ウェールズ", es: "Gales", de: "Wales", "zh-Hans": "威尔士", "zh-Hant": "威爾斯", ko: "웨일스" },
+  "GB-NIR": { en: "Northern Ireland", fr: "Irlande du Nord", ja: "北アイルランド", es: "Irlanda del Norte", de: "Nordirland", "zh-Hans": "北爱尔兰", "zh-Hant": "北愛爾蘭", ko: "북아일랜드" },
 };
 
 /**

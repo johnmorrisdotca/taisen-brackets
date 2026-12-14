@@ -1001,7 +1001,7 @@ export interface DrawOptions extends LayoutOptions {
   thirdPlace?: "below" | "hide";
   /** Highlight the side that went through. Default true. */
   winnerHighlight?: boolean;
-  /** The language: `en` (the default), `fr`, `ja`, `es`, `de`, or a `Locale` you made with `defineLocale`. Sets the words, the round names, the number and date formats and the `lang` of the drawing. */
+  /** The language: `en` (the default), `fr`, `ja`, `es`, `de`, `zh-Hans`, `zh-Hant`, `ko`, or a `Locale` you made with `defineLocale`. Sets the words, the round names, the number and date formats and the `lang` of the drawing. */
   locale?: string | Locale;
   /** Replace any of the language's words. */
   words?: Partial<Words>;

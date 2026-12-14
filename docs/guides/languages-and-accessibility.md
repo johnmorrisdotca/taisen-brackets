@@ -9,7 +9,7 @@ A World Cup is read in many languages, and a bracket is read by people who canno
 
 ## Choose a language
 
-`locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"`, `"zh-Hans"`, `"ko"` or a `Locale` you made. It sets the words, the names of the rounds, the `lang` of the `<svg>` and the `<table>`, the digits and the dates (through `Intl`), and capitals by the language's rules (not for Japanese, Chinese or Korean).
+`locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"`, `"zh-Hans"`, `"zh-Hant"`, `"ko"` or a `Locale` you made. It sets the words, the names of the rounds, the `lang` of the `<svg>` and the `<table>`, the digits and the dates (through `Intl`), and capitals by the language's rules (not for Japanese, Chinese or Korean).
 
 ```js
 import { countryName, describeBracket } from "@johnmorrisdotca/taisen-brackets";
@@ -58,7 +58,7 @@ const svg = drawBracket([{ sides: ["A", "B"], score: [2, 1] }], { locale: dutch 
 console.log(svg.includes("KAMPIOEN"), svg.includes('lang="nl"')); // true true
 ```
 
-The Spanish, German, Simplified Chinese and Korean words were checked against Wikipedia only and need a native reader; the French and Japanese were read by native reviewers. See [languages](../languages.md) for the table of every word.
+The Spanish, German, Simplified Chinese, Traditional Chinese and Korean words were checked against Wikipedia only and need a native reader; the French and Japanese were read by native reviewers. See [languages](../languages.md) for the table of every word.
 
 ## What a screen reader gets
 

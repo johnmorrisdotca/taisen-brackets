@@ -138,7 +138,7 @@ try {
     await shoot("poster-desk-ja", "ex=poster&lang=ja", { width: 1280, height: 900 });
     await shoot("hero-desk-fr", "ex=wc2022&lang=fr", { width: 1280, height: 900 });
     await shoot("phone-ja", "ex=wc2022&lang=ja", { width: 390, height: 844, phone: true });
-    // The same bracket in all seven languages, side by side: the World Cup of 2022 on a phone's layout, drawn by the package itself in the demo's page.
+    // The same bracket in all eight languages, side by side: the World Cup of 2022 on a phone's layout, drawn by the package itself in the demo's page.
     {
       const { page, context } = await open("ex=wc2022", { width: 2000, height: 1200, scale: 1.5 });
       await page.evaluate(async () => {
@@ -146,7 +146,7 @@ try {
         const { examples } = await import("/examples.js");
         const example = examples(T).find((e) => e.key === "wc2022")!;
         const teamName: NonNullable<DrawOptions["teamName"]> = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
-        const names: Record<string, string> = { en: "English", fr: "Français", ja: "日本語", es: "Español", de: "Deutsch", "zh-Hans": "简体中文", ko: "한국어" };
+        const names: Record<string, string> = { en: "English", fr: "Français", ja: "日本語", es: "Español", de: "Deutsch", "zh-Hans": "简体中文", "zh-Hant": "繁體中文", ko: "한국어" };
         const box = document.createElement("div");
         box.id = "languages";
         box.style.cssText = "display:flex;gap:14px;align-items:flex-start;padding:14px;background:#f4efe4;width:max-content;font:700 15px system-ui,sans-serif;color:#1f2320";
