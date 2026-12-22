@@ -169,7 +169,7 @@ for (const code of ["fr", "ja", "es", "de", "zh-Hans", "zh-Hant", "ko"]) {
   });
 }
 
-// The owner, 2026-11-02 (MODULES-113): the bracket's table and call were two folds at the foot of a very long page, and every road card had a fold of its own.
+// MODULES-113 (2026-11-02): Keep the bracket's table and call beside its picture and use one switch for the road cards so readers can reach them without scrolling to the foot of the page or opening each card.
 test("the bracket's picture, table and call are three tabs in one place, and no road card holds a fold", async ({ page }) => {
   await page.goto("/?ex=wc2022");
   await expect(page.locator("#stage > svg")).toBeVisible();
