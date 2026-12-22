@@ -20,7 +20,7 @@ ties ──► matchup.ts ──► seeding.ts ──► layout.ts ──► ren
 - **`matchup.ts`** reads one tie: its kind (a game, a series, aggregate legs, a replay), its score, its winner and its notes. Everything after it asks this module; nothing else decides who won.
 - **`layout.ts`** is the sport-agnostic part. From the ties, and the teams if you give them, it works out the rounds (from who plays whom, or given), which tie feeds which, the two halves and their names, the byes, the third-place match and the champion. It has no drawing in it and is exported on its own as the `/layout` entry.
 - **`render.ts`** plans the boxes and the connector lines for a size and a shape, and asks `layouts.ts` to fill one box for the layouts that draw a tie their own way. Every mark, text and slot lies inside the rectangle it is given, and a test measures this for every layout, size and look.
-- **`road.ts`** draws the road to the final from the same layout. It is the `/road` entry; **`presets.ts`** holds the formats by era (`/presets`); **`family-backgrounds.ts`** the twenty-five backgrounds (`/backgrounds`).
+- **`road.ts`** draws the road to the final from the same layout. It is the `/road` entry; **`presets.ts`** holds the formats by era (`/presets`); **`family-backgrounds.ts`** the backgrounds (`/backgrounds`).
 
 ## Four rules
 
@@ -45,7 +45,7 @@ console.log(drawBracket(ties, { id: "x" }).includes('id="x'));
 | `/layout` | the layout and its helpers, no drawing |
 | `/presets` | the formats by era |
 | `/road` | the road to the final |
-| `/backgrounds` | the twenty-five backgrounds on their own |
+| `/backgrounds` | the backgrounds on their own |
 
 Import from the narrowest entry that has what you need.
 

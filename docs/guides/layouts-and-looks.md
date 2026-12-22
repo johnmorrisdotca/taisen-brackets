@@ -60,7 +60,7 @@ const svg = drawBracket(bracket, { look: "road", size: "card", highlightPath: "A
 console.log(svg.includes("tb-look-road"), (svg.match(/class="tb-line tb-path"/g) ?? []).length); // true 1
 ```
 
-## Nine layouts
+## The layouts
 
 `layout` is `tree` (the default), `rows`, `shields`, `update`, `columns`, `playin`, `series`, `groups` or `picture`. Each takes the same `background`, `look`, `size`, `locale`, `href` and `flags`.
 
@@ -88,7 +88,7 @@ console.log(drawBracket(bracket, { layout: "rows" }).startsWith("<svg"));
 
 ## Backgrounds
 
-`background` draws a poster background under the bracket. There are twenty-five, all drawn in code, each in a dark and a light variant: gradients, glows, patterns and the markings of a playing surface (`pitch`, `ice`, `hardwood`, `infield`, `turf`). The text, lines and boxes take the colours that read over it, at 4.5 to 1, held by a test.
+`background` draws a poster background under the bracket. They are all drawn in code, each in a dark and a light variant: gradients, glows, patterns and the markings of a playing surface (`pitch`, `ice`, `hardwood`, `infield`, `turf`). The text, lines and boxes take the colours that read over it, at 4.5 to 1, held by a test.
 
 ```js
 import { BACKGROUND_PRESETS, contrastRatio, drawBracket } from "@johnmorrisdotca/taisen-brackets";

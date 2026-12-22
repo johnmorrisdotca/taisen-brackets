@@ -6,6 +6,17 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-22
+
+### Added
+
+- Kind tags for the built-in playoff formats, layouts and backgrounds: every format has `tags`, and the new `/tags` entry has the `TAGS` vocabulary in the eight languages, `LAYOUT_TAGS`, `BACKGROUND_TAGS` and `findPresets`.
+
+### Changed
+
+- The README is in English and Japanese, and its longer reference material is in guides under `docs/guides/`.
+- The guides no longer type how many layouts and backgrounds there are. The heading of the layouts section in `docs/guides/layouts-and-looks.md` is now "The layouts" (`#the-layouts`).
+
 ## [1.3.1] - 2026-12-22
 
 ### Fixed

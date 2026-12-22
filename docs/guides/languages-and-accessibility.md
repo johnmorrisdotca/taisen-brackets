@@ -5,7 +5,7 @@ order: 17
 description: A World Cup is read in many languages, and a bracket is read by people who cannot see it.
 ---
 
-A World Cup is read in many languages, and a bracket is read by people who cannot see it. Both come down to words: every text the package writes, the round names, the notes, the champion's label, the table's headers and the description, is in a table of words, and there is one table for each of seven languages. This guide shows how to choose one, how to name a team in it, how to add a language of your own and what a screen reader gets.
+A World Cup is read in many languages, and a bracket is read by people who cannot see it. Both come down to words: every text the package writes, the round names, the notes, the champion's label, the table's headers and the description, is in a table of words, and there is one table for each built-in language. This guide shows how to choose one, how to name a team in it, how to add a language of your own and what a screen reader gets.
 
 ## Choose a language
 
