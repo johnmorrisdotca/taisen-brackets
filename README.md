@@ -245,7 +245,18 @@ npm install @johnmorrisdotca/taisen-brackets
 # or: yarn add @johnmorrisdotca/taisen-brackets
 ```
 
-It is ESM, and `require` works on Node 22.12 and later. It needs no DOM: the functions return strings. Five entry points: `@johnmorrisdotca/taisen-brackets` (everything), `/layout` (the layout and the helpers, no drawing), `/presets` (the formats), `/road` (the road to the final) and `/backgrounds` (the twenty-five backgrounds on their own).
+It is ESM, and `require` works on Node 22.12 and later. It needs no DOM: the functions return strings. Six entry points: `@johnmorrisdotca/taisen-brackets` (everything), `/layout` (the layout and the helpers, no drawing), `/presets` (the formats), `/road` (the road to the final), `/backgrounds` (the twenty-five backgrounds on their own) and `/tags` (search by kind).
+
+### Search by kind
+
+```ts
+import { findPresets } from "@johnmorrisdotca/taisen-brackets/tags";
+
+console.log(findPresets("two-legged ties soccer").length); // 5
+console.log(findPresets("競技面の背景").map((hit) => hit.kind === "background" && hit.background)); // [ 'pitch', 'ice', 'hardwood', 'infield', 'turf' ]
+```
+
+`findPresets` searches the built-in formats, layouts and backgrounds by name or kind. A kind can be named in English, French, Japanese, Spanish, German, Simplified or Traditional Chinese or Korean, and `TAGS` lists them.
 
 ## Examples
 
@@ -509,7 +520,7 @@ console.log(collectTeams(ties).size, drawBracket({ matchups: ties, teams: [{ id:
 
 ## API
 
-Everything is exported from `@johnmorrisdotca/taisen-brackets`; the layout part from `/layout`, the formats from `/presets`, the road to the final from `/road` and the backgrounds from `/backgrounds`. The [API reference](https://johnmorrisdotca.github.io/taisen-brackets/docs/api/main/) on the documentation site lists every export of every entry point with its signature, doc comment and an example, made from the source; [docs/functions.md](./docs/functions.md) says what each family of functions is for and lists the options of `drawBracket` and `roadToFinal`.
+Everything is exported from `@johnmorrisdotca/taisen-brackets`; the layout part from `/layout`, the formats from `/presets`, the road to the final from `/road` the backgrounds from `/backgrounds` and the search by kind from `/tags`. The [API reference](https://johnmorrisdotca.github.io/taisen-brackets/docs/api/main/) on the documentation site lists every export of every entry point with its signature, doc comment and an example, made from the source; [docs/functions.md](./docs/functions.md) says what each family of functions is for and lists the options of `drawBracket` and `roadToFinal`.
 
 - **Draw**: `drawBracket(input, options?)` (the SVG string; `input` is a list of matchups, `{ matchups, teams }` or a layout), `roadToFinal(input, options?)`, `bracketStyle(options)`, `LAYOUTS`, `CONFERENCE_COLORS`, `groupStandings`, `groupsTable`.
 - **Work out**: `layoutBracket(input, options?)`, `bracketTable`, `describeBracket`, `singleElimination`, `advanceWinners`, `standardSeeds`, `matchupsFromGames`, `resolveMatchup`, `collectTeams`, `describeTie`, `noteParts`, `noteLong`.

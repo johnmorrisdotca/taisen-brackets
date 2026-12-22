@@ -32,7 +32,16 @@
     "node",
     "itsutsu",
     "play-in",
-    "group-stage"
+    "group-stage",
+    "two-legged-ties",
+    "bracket-backgrounds",
+    "search-tags",
+    "トーナメント表",
+    "トーナメント",
+    "プレーオフ",
+    "勝ち抜き戦",
+    "対戦表",
+    "背景"
   ],
   "homepage": "https://johnmorrisdotca.github.io/taisen-brackets/",
   "repository": {
@@ -69,6 +78,11 @@
       "types": "./dist/road-entry.d.ts",
       "import": "./dist/road-entry.js",
       "default": "./dist/road-entry.js"
+    },
+    "./tags": {
+      "types": "./dist/tags.d.ts",
+      "import": "./dist/tags.js",
+      "default": "./dist/tags.js"
     },
     "./backgrounds": {
       "types": "./dist/backgrounds-entry.d.ts",
