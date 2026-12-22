@@ -5,6 +5,9 @@
  * its own entry. The year is the year the playoffs are played in (the NHL's and the NBA's 2024 are the 2024 playoffs, of the 2023-24 season), except for the NFL, whose year is its season's: 2024 is the season played in 2024, with playoffs in January and February 2025.
  */
 
+import { formatTags } from "./format-tags.ts";
+import type { TagId } from "./tags.ts";
+
 /**
  * A league with a playoff format by era: `nhl`, `nba`, `mlb`, `nfl`, `cfl`, `mls` or `worldcup`.
  *
@@ -67,6 +70,8 @@ export interface PlayoffFormat {
   note?: string;
   /** The league's default emblem id (`LEAGUE_EMBLEMS`), for `trophy` with an `emblems` renderer. */
   emblem: string;
+  /** The kinds of thing this format is (`TAGS` in `/tags` names them), sorted. */
+  tags: readonly TagId[];
   /** The league records and English Wikipedia articles this entry was checked against. */
   sources: readonly string[];
 }
@@ -92,7 +97,7 @@ export const LEAGUE_EMBLEMS: Readonly<Record<League, string>> = Object.freeze({
   worldcup: "trophy:soccer-globe",
 });
 
-interface Era extends Omit<PlayoffFormat, "year" | "to" | "emblem"> { to: number | null; years?: readonly number[]; except?: readonly number[] }
+interface Era extends Omit<PlayoffFormat, "year" | "to" | "emblem" | "tags"> { to: number | null; years?: readonly number[]; except?: readonly number[] }
 
 /** The address of English Wikipedia articles, by title. */
 const wiki = (...titles: string[]) => titles.map((t) => `https://en.wikipedia.org/wiki/${t.replace(/ /g, "_")}`);
@@ -225,7 +230,7 @@ export function playoffFormat(league: League, year: number): PlayoffFormat | nul
   if (!hit) return null;
   const { years: _years, except: _except, ...rest } = hit;
   void _years; void _except;
-  return { ...rest, year, emblem: LEAGUE_EMBLEMS[league] };
+  return { ...rest, year, emblem: LEAGUE_EMBLEMS[league], tags: formatTags(league, rest.from, rest.rounds, rest.byes) };
 }
 
 /**
@@ -241,5 +246,5 @@ export function playoffFormat(league: League, year: number): PlayoffFormat | nul
  * ```
  */
 export function playoffEras(league: League): PlayoffFormat[] {
-  return ERAS[league].map(({ years: _y, except: _e, ...rest }) => { void _y; void _e; return { ...rest, year: rest.from, emblem: LEAGUE_EMBLEMS[league] }; });
+  return ERAS[league].map(({ years: _y, except: _e, ...rest }) => { void _y; void _e; return { ...rest, year: rest.from, emblem: LEAGUE_EMBLEMS[league], tags: formatTags(league, rest.from, rest.rounds, rest.byes) }; });
 }
