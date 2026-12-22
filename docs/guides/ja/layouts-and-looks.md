@@ -60,7 +60,7 @@ const svg = drawBracket(bracket, { look: "road", size: "card", highlightPath: "A
 console.log(svg.includes("tb-look-road"), (svg.match(/class="tb-line tb-path"/g) ?? []).length); // true 1
 ```
 
-## 九つのレイアウト
+## レイアウトの一覧
 
 `layout` は `tree`（既定）、`rows`、`shields`、`update`、`columns`、`playin`、`series`、`groups`、`picture` のどれかです。どれも同じ `background`、`look`、`size`、`locale`、`href`、`flags` を受け取ります。
 
@@ -88,7 +88,7 @@ console.log(drawBracket(bracket, { layout: "rows" }).startsWith("<svg"));
 
 ## 背景
 
-`background` は、トーナメント表の下にポスター用の背景を描きます。25 種類あり、すべてコードで描かれ、それぞれダークとライトの二種類があります。グラデーション、光、模様、競技場のマーキング（`pitch`、`ice`、`hardwood`、`infield`、`turf`）です。文字、線、ボックスは、その上で読める色になり、コントラストは 4.5 対 1 で、テストが保証しています。
+`background` は、トーナメント表の下にポスター用の背景を描きます。背景はすべてコードで描かれ、それぞれダークとライトの二種類があります。グラデーション、光、模様、競技場のマーキング（`pitch`、`ice`、`hardwood`、`infield`、`turf`）です。文字、線、ボックスは、その上で読める色になり、コントラストは 4.5 対 1 で、テストが保証しています。
 
 ```js
 import { BACKGROUND_PRESETS, contrastRatio, drawBracket } from "@johnmorrisdotca/taisen-brackets";

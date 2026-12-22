@@ -95,4 +95,4 @@ console.log(describeTie(final, voiceOf({ locale: "en" }))); // Argentina 3, Fran
 
 ## Round-robin games
 
-A game with `round: 0` is a group-stage game. The `groups` layout draws the tables, `groupStandings` returns them as data and `groupsTable` as HTML; see [layouts and looks](layouts-and-looks.md#nine-layouts).
+A game with `round: 0` is a group-stage game. The `groups` layout draws the tables, `groupStandings` returns them as data and `groupsTable` as HTML; see [layouts and looks](layouts-and-looks.md#the-layouts).

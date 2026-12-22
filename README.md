@@ -389,9 +389,9 @@ Taisen は、シリーズ、2試合制、再試合、PK 戦を含む結果から
 
 ## Where it comes from / 生まれた場所
 
-The layout began as the playoff bracket of [spxn.com](https://spxn.com), the historical record of five leagues, where one layout draws a hockey playoff and a World Cup. [docs/migrating-from-spxn.md](./docs/migrating-from-spxn.md) is how that site would use the package.
+The layout began as the playoff bracket of [spxn.com](https://spxn.com), the historical record of several leagues, where one layout draws a hockey playoff and a World Cup. [docs/migrating-from-spxn.md](./docs/migrating-from-spxn.md) is how that site would use the package.
 
-このレイアウトは、5つのリーグの歴史を記録する [spxn.com](https://spxn.com) のプレーオフ表から始まりました。1つのレイアウトで、ホッケーのプレーオフもワールドカップも描きます。そのサイトでのパッケージの使い方は [docs/migrating-from-spxn.md](./docs/migrating-from-spxn.md)（英語）にあります。
+このレイアウトは、複数のリーグの歴史を記録する [spxn.com](https://spxn.com) のプレーオフ表から始まりました。1つのレイアウトで、ホッケーのプレーオフもワールドカップも描きます。そのサイトでのパッケージの使い方は [docs/migrating-from-spxn.md](./docs/migrating-from-spxn.md)（英語）にあります。
 
 ### The family / ファミリー
 

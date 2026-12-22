@@ -95,4 +95,4 @@ console.log(describeTie(final, voiceOf({ locale: "en" }))); // Argentina 3, Fran
 
 ## 総当たりの試合
 
-`round: 0` の試合はグループステージの試合です。`groups` レイアウトが表を描き、`groupStandings` は表をデータとして、`groupsTable` は HTML として返します。[レイアウトと見た目](layouts-and-looks.md#九つのレイアウト)を参照してください。
+`round: 0` の試合はグループステージの試合です。`groups` レイアウトが表を描き、`groupStandings` は表をデータとして、`groupsTable` は HTML として返します。[レイアウトと見た目](layouts-and-looks.md#レイアウトの一覧)を参照してください。
