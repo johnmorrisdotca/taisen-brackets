@@ -6,14 +6,16 @@ const SPORTS: Record<League, TagId> = { nhl: "ice-hockey", nba: "basketball", ml
 // What an era's rounds and byes do not say, by "league from": each follows that entry's own note, or the tournament's record of it.
 const EXTRA: Record<string, readonly TagId[]> = {
   "nba 2003": ["play-in"],
+  "nfl 1970": ["wild-card"],
+  "mlb 1995": ["wild-card"],
   "nhl 2020": ["group-stage"],
   "worldcup 1930": ["group-stage"],
   "worldcup 1934": ["replay", "third-place-game"],
-  "worldcup 1954": ["third-place-game"],
+  "worldcup 1954": ["group-stage", "third-place-game"],
   "worldcup 1974": ["group-stage", "third-place-game"],
   "worldcup 1982": ["group-stage", "third-place-game"],
-  "worldcup 1986": ["third-place-game"],
-  "worldcup 2026": ["third-place-game"],
+  "worldcup 1986": ["group-stage", "third-place-game"],
+  "worldcup 2026": ["group-stage", "third-place-game"],
 };
 
 /** The tags of one era of a league's format, sorted. */
