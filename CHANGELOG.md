@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-22
+
+### Fixed
+
+- The optional `@johnmorrisdotca/dougu-sports` peer accepts version 1 (`>=0.1.0 <2`), so installing the two current releases together no longer warns about the range.
+
 ## [1.3.0] - 2026-12-15
 
 ### Added
