@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Kind tags for the built-in playoff formats, layouts and backgrounds: every format has `tags`, and the new `/tags` entry has the `TAGS` vocabulary in the eight languages, `LAYOUT_TAGS`, `BACKGROUND_TAGS` and `findPresets`.
+
 ## [1.3.1] - 2026-12-22
 
 ### Fixed

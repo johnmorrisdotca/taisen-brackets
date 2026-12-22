@@ -25,6 +25,11 @@
       "ja": "各対戦の位置を計算",
       "platform": "node"
     },
+    "./tags": {
+      "en": "Search formats, layouts and backgrounds by kind",
+      "ja": "形式・レイアウト・背景を種類で検索",
+      "platform": "node"
+    },
     "./presets": {
       "en": "Ready-made formats for each league",
       "ja": "リーグごとの形式",
