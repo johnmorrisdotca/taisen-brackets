@@ -25,7 +25,7 @@ const svg = drawBracket([
 console.log(svg.includes("tb-sh-y"), svg.includes("GS · 7:02")); // true true
 ```
 
-`judoScoreboard` は、ある時点の一試合を、ボードまたは卓上のフリップカードで、三つのサイズで描きます。リアルタイムの更新は自分で行います。`judoContestCard` と `judoMatQueue` は会場向けの画面です。階級とラウンド、そして試合場ごとの大きな番号と色、順番に並んだこれからの試合を表示します。
+`judoScoreboard` は、ある時点の一試合を、ボードまたは卓上のめくり式の得点板で、三つのサイズで描きます。リアルタイムの更新は自分で行います。`judoContestCard` と `judoMatQueue` は会場向けの画面です。階級とラウンド、そして試合場ごとの大きな番号と色、順番に並んだこれからの試合を表示します。
 
 ## ランキング表
 
