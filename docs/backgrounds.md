@@ -76,7 +76,7 @@ Each has a dark and a light variant, is drawn the same way every time, and is at
 | `mesh` | Overlapping soft colour blobs. |
 | `spotlight` | A single spotlight cone onto a lit floor, with a vignette. |
 
-All of them are original: drawn in this package from gradients, patterns and paths, none traced from a picture, a poster, a logo, a trophy or a photograph. The [gallery](../README.md#backgrounds) shows them on the sports they suit.
+All of them are original: drawn in this package from gradients, patterns and paths, none traced from a picture, a poster, a logo, a trophy or a photograph. The [gallery](../README.md#backgrounds--背景) shows them on the sports they suit.
 
 ## Readable over every one
 

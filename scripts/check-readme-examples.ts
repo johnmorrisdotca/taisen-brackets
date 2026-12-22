@@ -67,9 +67,9 @@ for (const [file, text] of pages) {
 }
 console.log(`${ran} examples run, ${failed} failed`);
 
-// Every export of the package is in the README.
-const readme = pages[0][1];
-const bytes = Buffer.byteLength(readme);
+// Every export of the package is in the README or its API guide.
+const readme = `${pages[0][1]}\n${readFileSync(join(root, "docs", "guides", "api.md"), "utf8")}`;
+const bytes = Buffer.byteLength(pages[0][1]);
 if (bytes > 64 * 1024) {
   failed++;
   console.error(`FAIL the README is ${bytes} bytes; npm's package metadata includes the first 64 KiB`);

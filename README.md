@@ -5,6 +5,8 @@
 <p align="center"><strong>Knockout brackets as SVG, from a list of ties.</strong><br>
 Give it the games, series, two-legged ties or replays of a tournament and it works out the rounds, the halves, the byes and who feeds whom, then draws the bracket: two halves that meet at the final, or one tree left to right, wide, square or tall for a phone, in light, dark or a gold-on-navy poster look, with each team's logo or round flag, the champion in the centre, and a table for readers the drawing does not serve. NHL, NBA, MLB, NFL, CFL, MLS and World Cup formats by era, in every built-in language. One function, no dependencies.</p>
 
+<p align="center" lang="ja">大会の試合、シリーズ、2試合制の対戦、再試合を渡すと、ラウンド、左右の半分、不戦勝、どの対戦がどこへ進むかを計算して、トーナメント表を描きます。決勝で出会う2つの半分、または左から右への1本のツリーで、横長、正方形、スマートフォン向けの縦長があります。ライト、ダーク、紺地に金のポスター風の見た目を選べ、各チームのロゴや丸い旗、中央の優勝者、図を使わない人のための表も付きます。NHL、NBA、MLB、NFL、CFL、MLS、ワールドカップの時代ごとの方式を、多くの言語で表示できます。1つの関数で使え、依存パッケージはありません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/taisen-brackets/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/taisen-brackets/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/taisen-brackets"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/taisen-brackets?color=2f5d4a"></a>
@@ -22,11 +24,13 @@ Give it the games, series, two-legged ties or replays of a tournament and it wor
 </picture>
 </p>
 
-## The best of it
+## The best of it / 見どころ
 
 The animations use the demo data and are made with `pnpm animations` and `pnpm images`. In the demo, hover or tap to play, or use Play and Pause. Brackets of every sport and layout are in [Every sport](./docs/every-sport.md) and [Layouts](./docs/layouts.md).
 
-### A bracket filling in, game by game
+動く画像はデモのデータを使い、`pnpm animations` と `pnpm images` で作っています。デモでは、ポインターを重ねるかタップすると再生します。再生と一時停止のボタンもあります。すべての競技とレイアウトのトーナメント表は、[すべての競技（英語）](./docs/every-sport.md)と[レイアウト（英語）](./docs/layouts.md)にあります。
+
+### A bracket filling in, game by game / 1試合ごとに埋まっていくトーナメント表
 
 <p align="center">
 <picture>
@@ -37,100 +41,42 @@ The animations use the demo data and are made with `pnpm animations` and `pnpm i
 
 The same `drawBracket` call, drawn again after each game with the ties not yet played empty and the feeding tie named; the demo opens on the finished bracket and plays it from the first game when the pointer is over it.
 
-### Judo: the scoreboard, flip cards and the mat queue
+同じ `drawBracket` の呼び出しを、試合のたびに描き直しています。まだ行われていない対戦は空欄にして、どの対戦から勝ち上がるかを示します。デモは完成したトーナメント表で始まり、ポインターを重ねると最初の試合から再生します。
 
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-flip-dark.webp">
-<img alt="A judo contest on the flip-card scoreboard, from four minutes on the clock to ippon: a shido for blue, a yuko for each side, the osaekomi timer counting up to ten seconds for a waza-ari and on to twenty for the ippon, and the winner named at the foot." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-flip-light.webp" width="720">
-</picture>
-</p>
-A judo contest is a tie with a `judo` result (ippon, waza-ari, yuko, shido, golden score, the contest time) scored as the IJF's current rules score it. `judoBracket` makes a weight category's bracket with the repechage and two bronze medal contests, `judoScoreboard` draws one contest as a board or as flip cards, and `judoContestCard` and `judoMatQueue` are the screens for the hall. [docs/judo.md](./docs/judo.md) · [the guide](./docs/guides/judo-rankings-and-boards.md).
+### More pictures / そのほかの画像
 
-<p align="center"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-desk-dark.webp">
-<img alt="A made-up men's minus 66 kilogram judo tournament of 16 athletes with round flags, score marks, shido cards, how each contest was won and its time, and the repechage and bronze medal contests under the tree." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-desk-light.webp" width="720">
-</picture><br><em>Men's -66 kg, with the quarter-final repechage (invented names).</em></p>
+The judo scoreboard, rankings, broadcast boards, the medal table and the road look each have pictures in [More pictures](docs/guides/showcase.md).
 
-<p align="center"><img alt="The mat queue board on a tablet: for each mat a big number and colour and the contests to come in order, each with the white and the blue athlete's flag and code." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-queue-tablet-light.webp" width="560"></p>
-<p align="center"><em>The mat queue (invented athletes).</em></p>
+柔道のスコアボード、ランキング、放送用ボード、メダル表、「road」の見た目は、[そのほかの画像](docs/guides/ja/showcase.md)に画像があります。
 
-### Rankings, in the style of a provincial federation
-
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/ranking-live-dark.webp">
-<img alt="A provincial ranking list taking in new results: the top three as big gold, silver and bronze rows and the ranks 4 to 12 beside them, re-ordering after each tournament with green and red arrows for the places gained and lost." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/ranking-live-light.webp" width="720">
-</picture>
-</p>
-`rankingList` draws a ranking for any ranked sport from your own data, text first, with no photo slot to leave empty: the rank, a flag, the name, the club and the points, with the movement since the last list. `rankingNumberOnes`, `rankingEntryList` and `rankingMatchup` draw the number ones, an entry list and a head-to-head card. [docs/rankings.md](./docs/rankings.md) · [the guide](./docs/guides/judo-rankings-and-boards.md#a-ranking-list).
-
-<p align="center"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/ranking-podium-tv-dark.webp">
-<img alt="A ranking list on a TV: three big rows tinted gold, silver and bronze for the first three, and the ranks 4 to 15 as compact rows beside them, each with its rank, movement arrow, round flag, name, club and points." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/ranking-podium-tv-light.webp" width="720">
-</picture><br><em>A made-up provincial ranking (invented names and clubs).</em></p>
-
-### Broadcast boards
-
-`resultsBoard`, `boutBoard` and `broadcastMedalTable` draw a results graphic, a bout presentation and a medal table, each as one standalone SVG to place over a picture, in three looks and with no mark of any games. [docs/broadcast.md](./docs/broadcast.md) · [the guide](./docs/guides/judo-rankings-and-boards.md#broadcast-boards).
-
-<p align="center"><picture>
-<img alt="A results board in the blue look: a gymnastics apparatus final with a title band, a sub bar with three score columns, and eight rows with a red rank box, country code, flag, name and scores." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/results-apparatus-blue.webp" width="640">
-</picture><br><em>A made-up apparatus final (invented athletes and scores).</em></p>
-
-### Medal table
-
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/medals-live-dark.webp">
-<img alt="A medal table changing from one Games to the next: the ranks, flags, gold, silver and bronze counts and totals of the top eight countries, re-ordered each time, with equal rows sharing a rank." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/medals-live-light.webp" width="640">
-</picture>
-</p>
-`medalTable` ranks countries or teams gold first or by the total, equal rows sharing a rank, with a flag or a badge for each; `tallyMedals` adds up a list of medals and `medalRanks` gives the ranks as data. [docs/medals.md](./docs/medals.md) · [try it in the demo](https://johnmorrisdotca.github.io/taisen-brackets/#medals)
-
-<p align="center"><picture>
-<img alt="A medal table on a 4:5 card: ten countries with rank, flag or badge, name, gold, silver and bronze counts in tinted cells and the total." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/medal-table-portrait-light.webp" width="480">
-</picture><br><em>A made-up medal table (invented results).</em></p>
-
-### The road look, and the road to the final
-
-`look: "road"` draws the bracket with large round flags, big bold scores and a team's path as a dotted line, and `roadToFinal` draws the way each finalist came from the same tournament.
-
-<table>
-<tr>
-<td align="center" valign="top"><img alt="The 2022 World Cup in the road look, wide: large round flags, big bold scores, the loser quiet, the rounds on pills, and Argentina's path to the final as a dotted line." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/path-desk-light.webp" width="460"><br><em>The road look, wide, with Argentina's path.</em></td>
-<td align="center" valign="top"><img alt="The 2022 World Cup in the road look on a card, 1080 by 1350: the champion at the top, then the rounds as rows." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/card-light.webp" width="260"><br><em>A card, 1080 by 1350.</em></td>
-<td align="center" valign="top"><img alt="The road to the final of the 2022 World Cup on a phone in the dark: Argentina and France as large flags, and each one's matches with the score between the two flags." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/road-phone-dark.webp" width="190"><br><em>The road to the final, on a phone.</em></td>
-</tr>
-<tr>
-<td align="center" valign="top"><img alt="The same bracket in the classic look, which stays the default." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/classic-desk-light.webp" width="460"><br><em>The classic look, still the default.</em></td>
-<td align="center" valign="top"><img alt="The road to the final of the 2024 Stanley Cup playoffs: Florida and Edmonton, each one's three series with the games won between the two logos." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/road-wide-nhl-light.webp" width="460"><br><em>The road to the final, a play-off (NHL 2024).</em></td>
-<td align="center" valign="top"><img alt="The road to the final of the 2022 World Cup on a card." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/road-card-light.webp" width="260"><br><em>The road to the final, a card.</em></td>
-</tr>
-</table>
-
-### Every size and look
+### Every size and look / すべての大きさと見た目
 
 Wide, square, a card for a post and a tall one for a phone, in light, dark or a gold-on-navy poster look; [Every sport](./docs/every-sport.md) has the same bracket drawn for the NHL, NBA, MLB, NFL, CFL, MLS and the World Cup.
+
+横長、正方形、投稿用のカード、スマートフォン向けの縦長があり、ライト、ダーク、紺地に金のポスター風の見た目を選べます。[すべての競技（英語）](./docs/every-sport.md)では、同じトーナメント表を NHL、NBA、MLB、NFL、CFL、MLS、ワールドカップ向けに描いています。
 
 <table align="center">
 <tr>
 <td align="center" valign="top">
-<img alt="The poster look: the 2026 World Cup knockout of 32 nations as round flags on dark navy joined by gold lines, Spain's flag in the centre above the word Champion." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/poster-desk.webp" width="470"><br><em>The poster look: flags only, gold on navy (the 2026 World Cup).</em>
+<img alt="The poster look: the 2026 World Cup knockout of 32 nations as round flags on dark navy joined by gold lines, Spain's flag in the centre above the word Champion." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/poster-desk.webp" width="470"><br><em>The poster look: flags only, gold on navy (the 2026 World Cup).<br>ポスター風の見た目：旗だけを、紺地に金で描きます（2026年ワールドカップ）。</em>
 </td>
 <td align="center" valign="top">
-<img alt="The 2022 World Cup on a phone: the champion at the top, then the rounds as rows, the first round at the top and at the bottom, the final in the middle, and the third-place match at the foot." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/phone-light.webp" width="190"><br><em>On a phone the rounds are rows.</em>
+<img alt="The 2022 World Cup on a phone: the champion at the top, then the rounds as rows, the first round at the top and at the bottom, the final in the middle, and the third-place match at the foot." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/phone-light.webp" width="190"><br><em>On a phone the rounds are rows.<br>スマートフォンでは、ラウンドが行になります。</em>
 </td>
 </tr>
 </table>
 
-## Layouts
+## Layouts / レイアウト
 
 `layout` draws the same ties another way: the default, `"tree"`, is the bracket above; the others are `"rows"`, `"shields"`, `"update"`, `"columns"`, `"playin"`, `"series"`, `"groups"` and `"picture"` (the postseason picture: logo tiles with their seeds, the result beside each pair, the length of each series under its column). Each takes the `background`, both looks, the four sizes, every built-in language, `href` links, seeds, codes, flags and logos, and a team with no picture is its tile. [docs/layouts.md](./docs/layouts.md) has the options and what each needs.
 
-## Backgrounds
+`layout` は同じ対戦を別の形で描きます。既定の `"tree"` は上のトーナメント表です。ほかに `"rows"`、`"shields"`、`"update"`、`"columns"`、`"playin"`、`"series"`、`"groups"`、`"picture"`（ポストシーズンの全体図：シード順位を添えたロゴのタイル、各組の横に結果、各列の下にシリーズの試合数）があります。どれも `background`、両方の見た目、4つの大きさ、組み込みの言語、`href` のリンク、シード順位、コード、旗、ロゴに対応し、画像のないチームはタイルになります。オプションと、それぞれに必要なものは [docs/layouts.md](./docs/layouts.md)（英語）にあります。
+
+## Backgrounds / 背景
 
 `background` draws a poster background under the bracket: a gradient, a glow, a pattern or the markings of a playing surface, all drawn in code, each in a dark and a light variant. The text, the lines, the boxes and the marks take the colours that read over it. The plain colour stays the default.
+
+`background` は、トーナメント表の下にポスター風の背景を描きます。グラデーション、光、模様、競技場の線などで、すべてコードで描き、それぞれに暗い版と明るい版があります。文字、線、ボックス、マークは、その上で読める色になります。既定は無地の色のままです。
 
 <p align="center">
 <picture>
@@ -140,6 +86,8 @@ Wide, square, a card for a post and a tall one for a phone, in light, dark or a 
 </p>
 
 The twenty-five are listed, with what each is for, in [layouts, looks and backgrounds](./docs/guides/layouts-and-looks.md#backgrounds) and [docs/backgrounds.md](./docs/backgrounds.md).
+
+25種類の背景と、それぞれの使いどころは、[レイアウト、見た目、背景](./docs/guides/ja/layouts-and-looks.md#背景)と [docs/backgrounds.md](./docs/backgrounds.md)（英語）にあります。
 
 ```js
 import { drawBracket } from "@johnmorrisdotca/taisen-brackets";
@@ -164,7 +112,9 @@ console.log(ice.includes("tb-bgd"), mine.includes("#ff7ac8"), photo.includes('<i
 
 In the road look, `seeds: true` writes a small tag (`P1`, `WC2`) beside each team's mark, `codes: true` its three letters under the mark in a box of marks, `vs: true` a "v" between the two marks, and a team with no flag or logo is a tile with its letters. [docs/backgrounds.md](./docs/backgrounds.md) has the options, the contrast rules and the module the other packages of the family share.
 
-## In 30 seconds
+「road」の見た目では、`seeds: true` で各チームのマークの横に小さな札（`P1`、`WC2`）を付け、`codes: true` でマークのボックスの中にマークの下の3文字を書き、`vs: true` で2つのマークの間に「v」を入れます。旗もロゴもないチームは、文字の入ったタイルになります。オプション、色の差の決まり、ファミリーのほかのパッケージと共有するモジュールは、[docs/backgrounds.md](./docs/backgrounds.md)（英語）にあります。
+
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/taisen-brackets
@@ -184,60 +134,53 @@ console.log(svg.startsWith("<svg")); // true
 
 Put the string in a page (`element.innerHTML = svg`), write it to a file, or send it from a server: it is plain SVG, with no script and no network. A tie names its two sides and, when it has been played, its score; which tie feeds which, the rounds, the halves and the champion are worked out from who plays whom.
 
-## Features
+この文字列をページに入れる（`element.innerHTML = svg`）か、ファイルに書き出すか、サーバーから送ります。ふつうの SVG で、スクリプトもネットワーク通信もありません。対戦には2つのチームを書き、試合が終わっていればスコアも書きます。どの対戦がどこへ進むか、ラウンド、左右の半分、優勝者は、誰と誰が対戦したかから計算します。
 
-- **Ties of every kind**: a single game (with extra time and a shoot-out), a best-of-N series (by games, or by games won), two or more legs added up, and a drawn game replayed. The winner is worked out from the games, or named.
-- **The layout is worked out**: rounds (from who plays whom, or given), which tie feeds which, two halves meeting at the final (named for the conferences when the groups split them cleanly) or one tree left to right, byes, seeds, a third-place match placed apart, and ties that lead nowhere drawn below.
-- **A bracket that is not played yet**: name the tree with `feeds`, or let `singleElimination` build it for any number of teams, seeded in the standard way, with byes; `advanceWinners` carries results forward.
-- **Wide, square, card, phone**: 1200 by 675, 1080 by 1080, 1080 by 1350 (a tall post), or 390 wide and as tall as it needs; the rounds are columns, or rows on a phone and a card. Boxes show names and scores, abbreviations, or only the marks, whichever fits.
-- **The road look**: `look: "road"` draws large round flags or crests, big bold scores with the loser's quiet, the rounds named on pills, and, for one team, its path through the bracket as a dotted line. It is the look of the road-to-the-final chart below, and every other option works with it.
-- **The road to the final**: `roadToFinal` draws the two finalists of the tournament you already have, with the ties each played on the way and the score between their flags, on a card, a square, wide or a phone.
-- **Poster backgrounds**: twenty-five, drawn in code, each in a dark and a light variant, among them the playing surfaces of hockey, basketball, baseball, football and soccer; your own colours, or your own picture; and the text, lines and boxes take the colours that read over them (4.5 to 1, held by a test).
-- **Seed tags, codes and a "vs"** in the road look, and a team with no picture drawn as a tile with its letters, so that nothing looks missing.
-- **Nine layouts**: `layout` draws the same ties as the tree, as `rows` (a name, a mark and a result slot a team), `shields`, a score-`update` card, tall `columns` in two conference colours, the NBA's `playin` with winners' and losers' arrows, a `series` card, the `groups` tables, or the postseason `picture` (two halves mirrored toward the final, each club a logo tile with its seed, "CLE wins 3–2" beside each pair, "Best of 5" under each round, the champion big in the middle); with big conference `headers` over each half in any of them, a lone final centred, and one stylesheet for several drawings (`styleScope`, `style: false`).
-- **Nothing sticks out**: marks, text and round names stay inside their boxes and off the connector lines, in every size and both looks, held by a geometry test.
-- **A link on every box**: `href: (tie, side?) => address` makes each tie's box (or each team's row) a real `<a>` in the SVG with an accessible name.
-- **Flags from a plug-in**: a team's `flag` code is drawn by the `flags` function you pass (Hata's round flags are one line), with no dependency added.
-- **Light, dark, poster**: every colour is a CSS custom property with a fallback, so the drawing follows the page's `prefers-color-scheme` or `data-theme` and can be restyled from outside.
-- **Team marks you supply**: a logo address or inline SVG, drawn round or square; a team with none is its initials on a colour. Round flags from [Hata](https://github.com/johnmorrisdotca/hata) go in as they are.
-- **The champion in the centre**, with a slot for your trophy: your own SVG or image, or an emblem from [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (a hockey cup, a basketball trophy, a globe) through an optional plug-in, with no dependency added.
-- **Accessible**: `role="img"` with a title and a description, a tooltip sentence on every tie, and `bracketTable`.
-- **Judo**: `Matchup.judo` takes ippon, waza-ari, yuko, shido, golden score and the contest time, checked against the IJF rules; `judoBracket` adds the repechage and two bronze medal contests, `judoScoreboard` draws one contest as a board or as flip cards, `judoContestCard` and `judoMatQueue` are the screens for the hall, and `judoWins` and `judoRoadPanel` an athlete's road ([docs/judo.md](./docs/judo.md)).
-- **Rankings and medals**: `rankingList` draws a ranking from your data, text first, with flags, clubs, points and movement; `rankingNumberOnes`, `rankingEntryList` and `rankingMatchup` draw cards; `medalTable` ranks countries gold first or by the total, with shared ranks and `tallyMedals` to add medals up ([rankings](./docs/rankings.md), [medals](./docs/medals.md)).
-- **Broadcast boards**: `resultsBoard`, `boutBoard` and `broadcastMedalTable`, each a standalone SVG to place over a picture, in three looks and with no mark of any games ([docs/broadcast.md](./docs/broadcast.md)).
-- **Formats by era**: NHL, NBA, MLB, NFL, CFL, MLS and FIFA World Cup round names, series lengths and byes.
-- **Eight languages**: English, French, Japanese, Spanish, German, Simplified Chinese, Traditional Chinese and Korean, for every word the drawing, the tooltips, the description and the table write, with the football terms of each language; countries named by `Intl` from their ISO code; numbers and dates by `Intl`. Add a language of your own.
-- **Deterministic**: no clock, no random number, no counter; the same input gives the same string, and ids come from a hash of the input.
-- **No dependencies**, ESM with types, about 260 KiB packed.
+## Features / 機能
 
-## Every way to use it
+A list of ties is enough: rounds, halves, byes and the champion are worked out, then drawn in the size, look and language you choose, with no dependencies. [Features](docs/guides/features.md) describes each one.
+
+対戦の一覧があれば十分です。ラウンド、左右の半分、不戦勝、優勝者を計算し、選んだ大きさ、見た目、言語で描きます。依存パッケージはありません。それぞれの説明は[機能](docs/guides/ja/features.md)にあります。
+
+## Every way to use it / 使い方のいろいろ
 
 The [demo](https://johnmorrisdotca.github.io/taisen-brackets/), the [docs](https://johnmorrisdotca.github.io/taisen-brackets/docs/) (English and Japanese) and the [embed page](https://johnmorrisdotca.github.io/taisen-brackets/embed.html). Each way below is a tested file in [`examples/`](./examples) (`pnpm test:usage`).
 
+[デモ](https://johnmorrisdotca.github.io/taisen-brackets/)、[ドキュメント](https://johnmorrisdotca.github.io/taisen-brackets/docs/)（英語と日本語）、[埋め込みのページ](https://johnmorrisdotca.github.io/taisen-brackets/embed.html)があります。下の使い方はどれも、[`examples/`](./examples) にあるテスト済みのファイルです（`pnpm test:usage`）。
+
 Guides: [script tag](./docs/guides/html-and-cdn.md), [Vite and webpack](./docs/guides/bundlers.md), [React, Vue, Svelte, Angular](./docs/guides/frameworks.md), [iframe](./docs/guides/embed-in-an-iframe.md), [TypeScript and Node](./docs/guides/typescript-and-node.md).
 
-## Guides
+ガイド：[script タグ](./docs/guides/ja/html-and-cdn.md)、[Vite と webpack](./docs/guides/ja/bundlers.md)、[React、Vue、Svelte、Angular](./docs/guides/ja/frameworks.md)、[iframe](./docs/guides/ja/embed-in-an-iframe.md)、[TypeScript と Node](./docs/guides/ja/typescript-and-node.md)。
 
-The [documentation site](https://johnmorrisdotca.github.io/taisen-brackets/docs/) publishes 18 guides in [English and Japanese](./docs/guides/ja/) and a reference for every export. `pnpm docs:check` checks the guides, API reference and runnable examples.
+## Guides / ガイド
 
-| Guide | What it is for |
+The [documentation site](https://johnmorrisdotca.github.io/taisen-brackets/docs/) publishes guides in [English and Japanese](./docs/guides/ja/) and a reference for every export. `pnpm docs:check` checks the guides, API reference and runnable examples.
+
+[ドキュメントサイト](https://johnmorrisdotca.github.io/taisen-brackets/docs/)では、[英語と日本語](./docs/guides/ja/)のガイドと、公開しているものすべてのリファレンスを読めます。`pnpm docs:check` は、ガイド、API リファレンス、実行できる例を確かめます。
+
+| Guide / ガイド | What it is for / 内容 |
 | --- | --- |
-| [Getting started](./docs/guides/getting-started.md) | A bracket from a list of games, a size and a look, and a table for the reader the picture does not serve. |
-| [Ties and results](./docs/guides/ties-and-results.md) | A game, a series, two legs, a replay, a shoot-out; a flat list of games; reading a result yourself. |
-| [A bracket for any number of teams](./docs/guides/any-number-of-teams.md) | `singleElimination`, seeds and byes, carrying results forward, naming the tree yourself. |
-| [Layouts, looks and backgrounds](./docs/guides/layouts-and-looks.md) | Size and shape, theme, the road look, nine layouts and twenty-five backgrounds. |
-| [Formats by era](./docs/guides/formats-by-era.md) | The NHL, NBA, MLB, NFL, CFL, MLS and World Cup rounds in the seasons covered. |
-| [Marks, flags, the champion and its trophy](./docs/guides/marks-flags-and-trophies.md) | Your marks, safe by construction; flags and emblems as plug-ins; links on boxes. |
-| [The road to the final](./docs/guides/road-to-the-final.md) | The two finalists and the way each came, from a tournament or from two paths. |
-| [Languages and accessibility](./docs/guides/languages-and-accessibility.md) | Eight languages and your own; what a screen reader gets. |
-| [Judo, rankings, medals and boards](./docs/guides/judo-rankings-and-boards.md) | The other graphics around a tournament. |
-| [Architecture](./docs/guides/architecture.md) | The pipeline and the four rules, and the checks that keep them true. |
-| [Troubleshooting](./docs/guides/troubleshooting.md) | The tree is wrong, a score is the wrong way round, a flag does not appear. |
-| [Upgrading](./docs/guides/upgrading.md) | How to check an upgrade, stored drawings, and what each release changed. |
+| [Getting started](./docs/guides/getting-started.md)<br>[はじめに](./docs/guides/ja/getting-started.md) | A bracket from a list of games, a size and a look, and a table for the reader the picture does not serve.<br>試合の一覧から作るトーナメント表、大きさと見た目、図を使わない人のための表。 |
+| [Ties and results](./docs/guides/ties-and-results.md)<br>[対戦と結果](./docs/guides/ja/ties-and-results.md) | A game, a series, two legs, a replay, a shoot-out; a flat list of games; reading a result yourself.<br>1試合、シリーズ、2試合制、再試合、PK 戦。試合の一覧。結果を自分で読み取る方法。 |
+| [A bracket for any number of teams](./docs/guides/any-number-of-teams.md)<br>[何チームでも作れるトーナメント表](./docs/guides/ja/any-number-of-teams.md) | `singleElimination`, seeds and byes, carrying results forward, naming the tree yourself.<br>`singleElimination`、シードと不戦勝、勝ち上がりの反映、ツリーを自分で指定する方法。 |
+| [Layouts, looks and backgrounds](./docs/guides/layouts-and-looks.md)<br>[レイアウト、見た目、背景](./docs/guides/ja/layouts-and-looks.md) | Size and shape, theme, the road look, nine layouts and twenty-five backgrounds.<br>大きさと形、テーマ、「road」の見た目、9つのレイアウト、25の背景。 |
+| [Formats by era](./docs/guides/formats-by-era.md)<br>[時代ごとの方式](./docs/guides/ja/formats-by-era.md) | The NHL, NBA, MLB, NFL, CFL, MLS and World Cup rounds in the seasons covered.<br>対応しているシーズンの NHL、NBA、MLB、NFL、CFL、MLS、ワールドカップのラウンド。 |
+| [Marks, flags, the champion and its trophy](./docs/guides/marks-flags-and-trophies.md)<br>[マーク、旗、優勝者とトロフィー](./docs/guides/ja/marks-flags-and-trophies.md) | Your marks, safe by construction; flags and emblems as plug-ins; links on boxes.<br>作りの上で安全な自分のマーク、プラグインとして使う旗とエンブレム、ボックスのリンク。 |
+| [The road to the final](./docs/guides/road-to-the-final.md)<br>[決勝までの道](./docs/guides/ja/road-to-the-final.md) | The two finalists and the way each came, from a tournament or from two paths.<br>決勝に進んだ2チームと、それぞれの勝ち上がり。トーナメント全体からでも、2つの道からでも作れます。 |
+| [Languages and accessibility](./docs/guides/languages-and-accessibility.md)<br>[言語とアクセシビリティ](./docs/guides/ja/languages-and-accessibility.md) | Eight languages and your own; what a screen reader gets.<br>8つの言語と自分の言語。画面読み上げに伝わるもの。 |
+| [Judo, rankings, medals and boards](./docs/guides/judo-rankings-and-boards.md)<br>[柔道、ランキング、メダル、画面](./docs/guides/ja/judo-rankings-and-boards.md) | The other graphics around a tournament.<br>トーナメントまわりのそのほかの図。 |
+| [Architecture](./docs/guides/architecture.md)<br>[設計](./docs/guides/ja/architecture.md) | The pipeline and the four rules, and the checks that keep them true.<br>処理の流れと4つの決まり、それを守る確認。 |
+| [Troubleshooting](./docs/guides/troubleshooting.md)<br>[困ったとき](./docs/guides/ja/troubleshooting.md) | The tree is wrong, a score is the wrong way round, a flag does not appear.<br>ツリーが違う、スコアが逆になる、旗が出ない。 |
+| [Upgrading](./docs/guides/upgrading.md)<br>[アップグレード](./docs/guides/ja/upgrading.md) | How to check an upgrade, stored drawings, and what each release changed.<br>アップグレードの確かめ方、保存した図、各リリースの変更。 |
+| [Features](./docs/guides/features.md)<br>[機能](./docs/guides/ja/features.md) | Each feature, one at a time.<br>機能を1つずつ説明。 |
+| [More pictures](./docs/guides/showcase.md)<br>[そのほかの画像](./docs/guides/ja/showcase.md) | Judo, rankings, broadcast boards, the medal table and the road look.<br>柔道、ランキング、放送用ボード、メダル表、「road」の見た目。 |
+| [More examples](./docs/guides/examples.md)<br>[そのほかの例](./docs/guides/ja/examples.md) | Two legs, byes, flat lists of games, looks, links, flags and more, each with code.<br>2試合制、不戦勝、試合の一覧、見た目、リンク、旗などを、コード付きで。 |
+| [API by task](./docs/guides/api.md)<br>[目的別の API](./docs/guides/ja/api.md) | The functions and constants, grouped by what they are for.<br>関数と定数を、目的ごとにまとめています。 |
+| [Sports, versions and limits](./docs/guides/reference.md)<br>[競技、バージョン、制限](./docs/guides/ja/reference.md) | The leagues covered, what each version number changes and what is not drawn.<br>対応しているリーグ、バージョン番号ごとに変わること、描けないもの。 |
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/taisen-brackets
@@ -247,7 +190,9 @@ npm install @johnmorrisdotca/taisen-brackets
 
 It is ESM, and `require` works on Node 22.12 and later. It needs no DOM: the functions return strings. The entry points: `@johnmorrisdotca/taisen-brackets` (everything), `/layout` (the layout and the helpers, no drawing), `/presets` (the formats), `/road` (the road to the final), `/backgrounds` (the twenty-five backgrounds on their own) and `/tags` (search by kind).
 
-### Search by kind
+ES モジュールで、Node 22.12 以降では `require` も使えます。DOM は不要で、関数は文字列を返します。エントリーポイントは、`@johnmorrisdotca/taisen-brackets`（すべて）、`/layout`（レイアウトと補助の関数。描画はなし）、`/presets`（方式）、`/road`（決勝までの道）、`/backgrounds`（25の背景だけ）、`/tags`（種類で検索）です。
+
+### Search by kind / 種類で検索する
 
 ```ts
 import { findPresets } from "@johnmorrisdotca/taisen-brackets/tags";
@@ -258,11 +203,15 @@ console.log(findPresets("競技面の背景").map((hit) => hit.kind === "backgro
 
 `findPresets` searches the built-in formats, layouts and backgrounds by name or kind. A kind can be named in English, French, Japanese, Spanish, German, Simplified or Traditional Chinese or Korean, and `TAGS` lists them.
 
-## Examples
+`findPresets` は、組み込みの方式、レイアウト、背景を名前や種類で探します。種類は英語、フランス語、日本語、スペイン語、ドイツ語、中国語の簡体字と繁体字、韓国語で指定でき、`TAGS` に一覧があります。
 
-### A bracket from its ties
+## Examples / 使用例
+
+### A bracket from its ties / 対戦からトーナメント表を作る
 
 A matchup is two `sides` (a team's id, or a whole team) and, once played, the result. Teams can be listed once, with names, marks and groups; a side named by an id that is not listed is a team of that name.
+
+対戦（matchup）は2つの `sides`（チームの id、またはチームそのもの）と、試合後の結果です。チームは名前、マーク、グループと一緒に一度だけ一覧にできます。一覧にない id で指定した側は、その名前のチームになります。
 
 ```js
 import { drawBracket, layoutBracket } from "@johnmorrisdotca/taisen-brackets";
@@ -287,9 +236,13 @@ const svg = drawBracket(layout, { title: "Semi-finals and final" });
 
 `layoutBracket` is the sport-agnostic part: it gives the rounds, the halves, the rows, and for each tie its result. `drawBracket` takes the same input, or a layout you already have.
 
-### A playoff series, and a format by era
+`layoutBracket` は競技を問わない部分で、ラウンド、左右の半分、行、そして各対戦の結果を返します。`drawBracket` は、同じ入力か、すでにあるレイアウトを受け取ります。
+
+### A playoff series, and a format by era / プレーオフのシリーズと、時代ごとの方式
 
 A series is `bestOf` and the games won; or give the games and it counts them. `playoffFormat(league, season)` has the league's round names for the era, and the halves take the conferences' names when the teams' `group` splits them.
+
+シリーズは `bestOf` と勝ち数で書きます。試合を渡せば数えます。`playoffFormat(league, season)` はその時代のリーグのラウンド名を持ち、チームの `group` で左右に分かれる場合は、各半分にカンファレンスの名前が付きます。
 
 ```js
 import { drawBracket, playoffFormat } from "@johnmorrisdotca/taisen-brackets";
@@ -314,228 +267,25 @@ const svg = drawBracket(
 console.log(svg.includes("Eastern")); // true
 ```
 
-### Two legs, replays, a shoot-out
+[More examples](docs/guides/examples.md) covers two legs and replays, byes and seeds, a flat list of games, sizes and looks, the road look, links, team marks, flags, trophies, tables, your own words, a CDN, TypeScript, a server, a frame and your own data.
 
-```js
-import { layoutBracket } from "@johnmorrisdotca/taisen-brackets";
-
-const layout = layoutBracket([
-  { id: "a", sides: ["Aurora", "Harbour"], kind: "aggregate", legs: [{ score: [2, 0] }, { score: [0, 1] }] },
-  { id: "b", sides: ["Cascade", "Delta"], games: [{ score: [1, 1] }, { score: [2, 0], replay: true }] },
-  { id: "c", sides: ["Aurora", "Cascade"], score: [1, 1], extraTime: true, pens: [3, 5] },
-]);
-
-for (const tie of layout.ties) console.log(tie.result.kind, tie.result.score.join("-"), tie.sides[tie.winner].name);
-// aggregate 2-1 Aurora
-// replay 2-0 Cascade
-// game 1-1 Cascade
-```
-
-A drawn game that was replayed is one tie, decided by the replay (the 1934 and 1938 World Cups). Level on aggregate, a shoot-out settles it, or name the `winner` yourself (away goals, a coin toss) and add a `note`.
-
-### Byes, seeds, and a bracket for any number of teams
-
-```js
-import { advanceWinners, drawBracket, singleElimination } from "@johnmorrisdotca/taisen-brackets";
-
-const teams = Array.from({ length: 6 }, (_, i) => ({ id: `T${i + 1}`, name: `Team ${i + 1}` }));
-const { matchups } = singleElimination(teams, { thirdPlace: true });
-// Two first-round ties (R1-2 and R1-4: the top two seeds have byes), two semi-finals, the final and the third-place match.
-console.log(matchups.length); // 6
-
-// Results as they come in, by the tie's id; the sides of later ties fill in from the winners.
-const played = matchups.map((m) => (m.id === "R1-2" ? { ...m, score: [2, 1] } : m));
-const next = advanceWinners(played);
-console.log(next.find((m) => m.id === "R2-1").sides); // [ 'T1', 'T4' ]
-
-const svg = drawBracket({ teams, matchups: next }, { seeds: true });
-```
-
-The top seeds skip the first round; the layout knows which side of a tie had the bye (`box.bye`), and a drawing with no result yet shows "TBD" where a side is not known.
-
-### From a flat list of games
-
-Most data sources give a flat list of games. `matchupsFromGames` groups them into ties by stage and pair: several games of one pair in a stage are a replay, unless the stage is two-legged (`aggregate`) or a series (`series`).
-
-```js
-import { drawBracket, matchupsFromGames } from "@johnmorrisdotca/taisen-brackets";
-
-const matchups = matchupsFromGames(
-  [
-    { stage: "semi", home: "ARG", away: "CRO", homeScore: 3, awayScore: 0, date: "2022-12-13" },
-    { stage: "semi", home: "FRA", away: "MAR", homeScore: 2, awayScore: 0, date: "2022-12-14" },
-    { stage: "third", home: "CRO", away: "MAR", homeScore: 2, awayScore: 1, date: "2022-12-17" },
-    { stage: "final", home: "ARG", away: "FRA", homeScore: 3, awayScore: 3, extraTime: true, homePens: 4, awayPens: 2, date: "2022-12-18" },
-  ],
-  { stages: ["semi", "final"], third: "third" },
-);
-console.log(matchups.length); // 4
-const svg = drawBracket(matchups);
-```
-
-### Sizes, shapes and looks
-
-```js
-import { drawBracket } from "@johnmorrisdotca/taisen-brackets";
-
-const bracket = [
-  { sides: ["A", "B"], score: [1, 0], date: "1" }, { sides: ["C", "D"], score: [0, 2], date: "1" }, { sides: ["A", "D"], score: [2, 1], date: "2" },
-];
-
-drawBracket(bracket);                                   // wide: 1200 by 675
-drawBracket(bracket, { size: "square" });               // 1080 by 1080
-drawBracket(bracket, { size: "card" });                 // 1080 by 1350, a tall post, the rounds as rows
-drawBracket(bracket, { size: "phone" });                // 390 wide, the rounds as rows
-drawBracket(bracket, { size: { width: 800, height: 500 } });
-drawBracket(bracket, { shape: "ltr" });                 // one tree, left to right, the champion at the end
-drawBracket(bracket, { theme: "dark" });                // "auto" (the default) follows the page, "light", "dark", "poster"
-drawBracket(bracket, { theme: "poster", detail: "mark", roundLabels: false, title: "Knockout stage" });
-drawBracket(bracket, { background: false });            // transparent
-drawBracket(bracket, { theme: "none" });                // no <style>: your CSS draws it, currentColor is the fallback
-```
-
-`detail` is `full` (names and scores), `compact` (abbreviations), `mark` (only the marks) or `auto`, which takes the fullest one that fits the box and the longest name.
-
-### The road look, and the path of a team
-
-`look: "road"` draws the bracket the way the road-to-the-final chart is drawn: large round marks with a wide ring, big bold scores in which the loser's is quiet, the rounds named on pills, and boxes as high as their width lets the marks be. A box that cannot hold names is its abbreviations, and one that cannot hold even those is two marks with each score under its mark. The classic look stays the default, and every option works in both looks. `highlightPath` takes a team's id and draws that team's way to the final as a dotted line, with the other ties quieter.
-
-```js
-import { drawBracket } from "@johnmorrisdotca/taisen-brackets";
-
-const bracket = [
-  { sides: ["A", "B"], score: [1, 0], date: "1" }, { sides: ["C", "D"], score: [0, 2], date: "1" }, { sides: ["A", "D"], score: [2, 1], date: "2" },
-];
-
-const svg = drawBracket(bracket, { look: "road", size: "card", highlightPath: "A" });
-console.log(svg.includes("tb-look-road"));                     // true
-console.log(svg.includes('viewBox="0 0 1080 1350"'));          // true
-console.log((svg.match(/class="tb-line tb-path"/g) ?? []).length); // 1
-```
-
-A team that lost on the way has a path that ends where it lost, and the third-place match is never on a path. Colours are custom properties: `--tb-mark-ring`, `--tb-mark-edge`, `--tb-panel` and `--tb-spine` are the road look's own, over the ones in Theming.
-
-### A link on every box
-
-`href: (tie, side?) => address` makes each tie's box (or each team's row) a real `<a>` in the SVG with an accessible name, a hover and a focus ring; an address must be http(s), relative or a `#` fragment. [A link on every box](./docs/guides/marks-flags-and-trophies.md#a-link-on-every-box).
-
-### Team marks, and round flags
-
-A team's `mark` is an image address or inline SVG, drawn in a circle, a square or not at all; a team with none is its initials on its colour, and a `flag` code is drawn by a `flags` function you pass (Hata's round flags are one line). Inline SVG is cleaned as it goes in. [Marks, flags and trophies](./docs/guides/marks-flags-and-trophies.md) has the code.
-
-### The champion, and a trophy
-
-Once the final is played the champion is in the centre; pass your own `trophy` (inline SVG or an address) or an emblem id such as `"trophy:hockey-cup"` with an `emblems` renderer. [Marks, flags and trophies](./docs/guides/marks-flags-and-trophies.md#the-champion-and-a-trophy).
-
-### Emblems for the trophy
-
-`emblems` is any function from an id and a request to an SVG string; `renderEmblem` from [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) is one, and `LEAGUE_EMBLEMS` names each league's default. Without a renderer an emblem id draws nothing and takes no room. [The rest](./docs/guides/marks-flags-and-trophies.md#an-emblem-from-dougu-sports).
-
-### Flags from a plug-in
-
-A team's `flag` code is drawn by the `flags` function you pass: any synchronous function from a code and a request (`{ shape, size, theme }`) to an SVG string. Each flag is written once, as a `<symbol>`, and without a renderer the mark or the initials are drawn. [Flags from a plug-in](./docs/guides/marks-flags-and-trophies.md#flags-from-a-plug-in).
-
-### The road to the final
-
-`roadToFinal` draws the two finalists of a tournament and the way each came: two large round marks, the rounds down the middle, each finalist's matches on its side with the score between the teams' marks. It takes what `drawBracket` takes, or two paths you write, and gives back `{ options, title, summary, totals, draw(extra?), table(options?) }`. [The road to the final](./docs/guides/road-to-the-final.md) has both ways in code; [docs/road.md](./docs/road.md) the fields and options.
-
-### A table for readers the picture does not serve
-
-```js
-import { bracketTable, describeBracket } from "@johnmorrisdotca/taisen-brackets";
-
-const bracket = [{ sides: ["Aurora", "Harbour"], score: [2, 1] }];
-console.log(describeBracket(bracket)); // 2 teams, 1 round. Final: Aurora 2, Harbour 1. Winner: Aurora. Champion: Aurora.
-console.log(bracketTable(bracket).startsWith("<table")); // true
-```
-
-`bracketTable` writes a plain `<table>` with a caption and header cells, a row for each tie, the winner in bold, and the note ("a.e.t.", "pens 4–2", "agg.", "in 7").
-
-### Your own words
-
-Every word the package writes is in `WORDS` (English; see Languages for the others); pass `words` to replace any: `{ champion: "Vainqueur", thirdPlace: "Match pour la 3e place", tbd: "À déterminer" }`. Round names come from `roundNames`: a list, or a format from `playoffFormat`.
-
-### From a CDN, as a module
-
-```html
-<div id="bracket"></div>
-<script type="module">
-  import { drawBracket } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/taisen-brackets@1/+esm";
-  document.querySelector("#bracket").innerHTML = drawBracket([{ sides: ["Aurora", "Harbour"], score: [2, 1] }]);
-</script>
-```
-
-### In TypeScript
-
-```ts
-import { drawBracket, type DrawOptions, type Matchup } from "@johnmorrisdotca/taisen-brackets";
-
-const ties: Matchup[] = [{ sides: ["Aurora", "Harbour"], score: [2, 1] }];
-const options: DrawOptions = { size: "square", theme: "dark" };
-console.log(drawBracket(ties, options).startsWith("<svg"));
-```
-
-### In React, Vue, Svelte and Angular
-
-See the [tested framework examples](./docs/guides/frameworks.md) for rendering the SVG string in each framework or on the server.
-
-### On a server, and as a file
-
-```js no-run
-import { createServer } from "node:http";
-import { writeFileSync } from "node:fs";
-import { drawBracket } from "@johnmorrisdotca/taisen-brackets";
-
-const ties = [{ sides: ["Aurora", "Harbour"], score: [2, 1] }];
-// A file that stands alone: open it in a browser, or put it in an image tag.
-writeFileSync("bracket.svg", drawBracket(ties, { theme: "light" }));
-// Or an image address: the same input gives the same bytes, so a CDN can keep it.
-createServer((request, response) => {
-  response.writeHead(200, { "content-type": "image/svg+xml", "cache-control": "public, max-age=3600" });
-  response.end(drawBracket(ties));
-}).listen(7100);
-```
-
-### In a frame
-
-```html
-<iframe src="https://johnmorrisdotca.github.io/taisen-brackets/embed.html" title="A bracket drawn by Taisen Brackets" loading="lazy" style="width:100%;aspect-ratio:16/9;border:0"></iframe>
-```
-
-A page that cannot run script can show the demo in a frame; a page that can should draw the string itself, which needs no network.
-
-### Shaping the data
-
-```js
-import { collectTeams, drawBracket } from "@johnmorrisdotca/taisen-brackets";
-
-// Ties from your own feed: keep the sides as ids, list the teams once, and the bracket shows their names.
-const feed = [
-  { home: "NED", away: "ARG", homeGoals: 2, awayGoals: 2 },
-  { home: "CRO", away: "BRA", homeGoals: 1, awayGoals: 1 },
-];
-const ties = feed.map((game) => ({ sides: [game.home, game.away], score: [game.homeGoals, game.awayGoals], extraTime: true, pens: [4, 3] }));
-console.log(collectTeams(ties).size, drawBracket({ matchups: ties, teams: [{ id: "NED", name: "Netherlands" }] }).includes("Netherlands")); // 4 true
-```
+[そのほかの例](docs/guides/ja/examples.md)では、2試合制と再試合、不戦勝とシード、試合の一覧、大きさと見た目、「road」の見た目、リンク、チームのマーク、旗、トロフィー、表、自分の言葉、CDN、TypeScript、サーバー、フレーム、自分のデータを扱います。
 
 ## API
 
 Everything is exported from `@johnmorrisdotca/taisen-brackets`; the layout part from `/layout`, the formats from `/presets`, the road to the final from `/road`, the backgrounds from `/backgrounds` and the search by kind from `/tags`. The [API reference](https://johnmorrisdotca.github.io/taisen-brackets/docs/api/main/) on the documentation site lists every export of every entry point with its signature, doc comment and an example, made from the source; [docs/functions.md](./docs/functions.md) says what each family of functions is for and lists the options of `drawBracket` and `roadToFinal`.
 
-- **Draw**: `drawBracket(input, options?)` (the SVG string; `input` is a list of matchups, `{ matchups, teams }` or a layout), `roadToFinal(input, options?)`, `bracketStyle(options)`, `LAYOUTS`, `CONFERENCE_COLORS`, `groupStandings`, `groupsTable`.
-- **Work out**: `layoutBracket(input, options?)`, `bracketTable`, `describeBracket`, `singleElimination`, `advanceWinners`, `standardSeeds`, `matchupsFromGames`, `resolveMatchup`, `collectTeams`, `describeTie`, `noteParts`, `noteLong`.
-- **Judo**: `judoOutcome`, `judoBracket`, `judoPodium`, `judoCategoryLabel`, `JUDO_WEIGHT_CLASSES`, `judoSeconds`, `judoClock`, `judoScoreboard`, `describeJudoContest`, `JUDO_BOARD_SIZES`, `judoContestCard`, `judoMatQueue`, `describeJudoCard`, `describeJudoQueue`, `JUDO_MAT_COLORS`, `judoWins`, `judoRoadPanel`, `describeJudoRoad` ([docs/judo.md](./docs/judo.md)).
-- **Rankings and medals**: `rankingList`, `rankingRanks`, `rankingCategoryLabel`, `describeRanking`, `BOARD_SIZES`, `rankingNumberOnes`, `describeNumberOnes`, `NUMBER_ONE_COLORS`, `rankingEntryList`, `describeEntryList`, `rankingMatchup`, `describeMatchup`, `matchupRecord`, `medalTable`, `medalRanks`, `tallyMedals`, `describeMedalTable` ([rankings](./docs/rankings.md), [medals](./docs/medals.md)).
-- **Broadcast boards**: `resultsBoard`, `resultsBoardSize`, `describeResultsBoard`, `BROADCAST_LOOKS`, `boutBoard`, `boutBoardSize`, `describeBoutBoard`, `broadcastMedalTable`, `broadcastMedalSize` ([docs/broadcast.md](./docs/broadcast.md)).
-- **Formats and rounds**: `playoffFormat`, `playoffEras`, `LEAGUES`, `LEAGUE_EMBLEMS`, `roundName`, `roundNamesFor`, `roundLabel`.
-- **Languages**: `LOCALES`, `LOCALE_CODES`, `defineLocale`, `localeOf`, `voiceOf`, `countryName`, `localizedLayout`, `WORDS`.
-- **Looks and backgrounds**: `SIZES`, `THEMES`, `ROAD_THEMES`, `VERSION`, `BACKGROUND_PRESETS`, `backgroundSvg`, `contrastRatio`, `resolveBackground`, `FAMILY_BACKGROUNDS_VERSION`.
-- **Marks and plug-ins**: `cleanSvg`, `safeUrl`, `safeHref`, `abbreviate`, `isEmblemId`, and the types `EmblemRenderer`, `EmblemRequest`, `EmblemStyle`, `FlagRenderer`, `FlagRequest`, `FlagShape` ([marks, flags and trophies](./docs/guides/marks-flags-and-trophies.md)).
+すべて `@johnmorrisdotca/taisen-brackets` から公開しています。レイアウトの部分は `/layout`、方式は `/presets`、決勝までの道は `/road`、背景は `/backgrounds`、種類での検索は `/tags` にもあります。ドキュメントサイトの [API リファレンス](https://johnmorrisdotca.github.io/taisen-brackets/docs/api/main/)には、すべてのエントリーポイントが公開しているものが、型、説明コメント、例と一緒に、ソースから作られて並んでいます。[docs/functions.md](./docs/functions.md)（英語）には、関数のまとまりごとの役割と、`drawBracket` と `roadToFinal` のオプションがあります。
 
+[API by task](docs/guides/api.md) lists the functions and constants by what they are for.
 
-## Languages
+[目的別の API](docs/guides/ja/api.md)には、関数と定数を目的ごとに並べています。
+
+## Languages / 言語
 
 A World Cup is read in many languages, so every text the package writes (the round names, the notes, the champion's label, the table's headers, the accessible description, the numbers and the dates) has a table of words in English, French, Japanese, Spanish, German, Simplified Chinese, Traditional Chinese and Korean. Pass `locale`:
+
+ワールドカップは多くの言語で読まれます。そのため、パッケージが書くすべての文章（ラウンド名、注記、優勝者のラベル、表の見出し、画面読み上げ用の説明、数字、日付）には、英語、フランス語、日本語、スペイン語、ドイツ語、中国語の簡体字と繁体字、韓国語の言葉の表があります。`locale` を渡します。
 
 ```js
 import { countryName, describeBracket } from "@johnmorrisdotca/taisen-brackets";
@@ -559,7 +309,9 @@ for (const locale of ["en", "fr", "ja", "es", "de", "zh-Hans", "zh-Hant", "ko"])
 <p align="center"><img alt="The same bracket, the World Cup of 2022 on a phone's layout, in English, French, Japanese, Spanish, German, Simplified Chinese, Traditional Chinese and Korean side by side: the rounds, the notes, the label under the champion and the names of the countries are each in their language." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/languages-wc2022.webp" width="900"></p>
 
 - `locale` is `"en"` (the default), `"fr"`, `"ja"`, `"es"`, `"de"`, `"zh-Hans"` (also `zh`, `zh-CN`, `zh-SG`), `"zh-Hant"` (also `zh-TW`, `zh-HK`, `zh-MO` and any tag with `Hant`), `"ko"`, or a `Locale` you made with `defineLocale`. It sets the words, the names of the rounds, the `lang` of the `<svg>` and of the `<table>`, the digits and the dates (`Intl`), and capitals by the language's rules (not for Japanese, Chinese or Korean).
+  `locale` は `"en"`（既定）、`"fr"`、`"ja"`、`"es"`、`"de"`、`"zh-Hans"`（`zh`、`zh-CN`、`zh-SG` も同じ）、`"zh-Hant"`（`zh-TW`、`zh-HK`、`zh-MO` と `Hant` を含むタグも同じ）、`"ko"`、または `defineLocale` で作った `Locale` です。言葉、ラウンド名、`<svg>` と `<table>` の `lang`、数字と日付（`Intl`）、言語の決まりに沿った大文字化（日本語、中国語、韓国語を除く）が決まります。
 - Team names come from a team's `names`, the option `teamName(team, locale)` or `countryName("DE", locale)`; `words` replaces any string of any language; `defineLocale("nl", { words: { champion: "Kampioen" } })` fills what you leave out from English. [Languages and accessibility](./docs/guides/languages-and-accessibility.md) has each.
+  チーム名は、チームの `names`、オプションの `teamName(team, locale)`、または `countryName("DE", locale)` から取ります。`words` はどの言語のどの文字列も置き換えられます。`defineLocale("nl", { words: { champion: "Kampioen" } })` は、書かなかったものを英語で埋めます。それぞれは[言語とアクセシビリティ](./docs/guides/ja/languages-and-accessibility.md)にあります。
 
 ```js
 import { defineLocale, drawBracket } from "@johnmorrisdotca/taisen-brackets";
@@ -570,27 +322,17 @@ console.log(svg.includes("KAMPIOEN")); // true
 console.log(svg.includes('lang="nl"')); // true
 ```
 
-## Sports covered
+## Sports covered / 対応している競技
 
-`playoffFormat(league, year)` gives the round names, the length of each series, the number of teams and the byes; [docs/formats.md](./docs/formats.md) lists the eras.
+`playoffFormat(league, year)` gives the round names, series lengths and byes. [Sports, versions and limits](docs/guides/reference.md) has the table of leagues and the years covered.
 
-| League | Covered | Rounds in the latest era |
-| --- | --- | --- |
-| NHL | 1943 on (no playoffs in 2005) | First Round, Second Round, Conference Finals, Stanley Cup Final |
-| NBA | 1949 and 1951 on | First Round, Conference Semifinals, Conference Finals, NBA Finals |
-| MLB | 1903 on (no World Series in 1904 or postseason in 1994) | Wild Card Series, Division Series, League Championship Series, World Series |
-| NFL | 1932 on, except 1941, 1943, 1947, 1952, 1957, 1958 and 1965 (a tiebreaker in one half), with 1982 as its own | Wild Card, Divisional, Conference Championship, Super Bowl |
-| CFL | 1973–92 (no 1986), 1994–2026 (no season in 2020) | Division Semi-Final, Division Final, Grey Cup |
-| MLS | 1996–99, 2003–19, 2021–26 and 2028 on (none for 2000–02, 2020 or the 2027 Sprint Season) | First Round (two legs), Quarterfinals (two legs), Semifinals, MLS Cup |
-| FIFA World Cup | every edition with a knockout, 1930 to 2026 (1950 had none) | Round of 32 (2026), Round of 16, Quarter-finals, Semi-finals, Final |
-| Judo (IJF rules of 21 January 2026) | any weight category: `judoBracket` with the quarter-final repechage or a direct knockout | Round of N … Final, repechage, two bronze medal contests |
-| Any other | single elimination for any number of teams | Round of N … Final |
+`playoffFormat(league, year)` は、ラウンド名、シリーズの試合数、不戦勝を返します。リーグと対応している年の表は、[競技、バージョン、制限](docs/guides/ja/reference.md)にあります。
 
-League records and other sources are cited by era in [docs/formats.md](./docs/formats.md). Use the playoff year, except for the NFL. Its 2024 season ended with the playoffs in January and February 2025. A season that did something of its own (a strike, a pandemic) has its own entry, and a later one is not covered until it is checked.
-
-## Theming
+## Theming / 見た目の設定
 
 Every colour is `var(--tb-<name>, <the look's value>)`, so a page restyles a drawing without touching it:
+
+すべての色は `var(--tb-<name>, <見た目の値>)` です。そのため、図に手を加えずにページから見た目を変えられます。
 
 ```css
 .my-bracket { --tb-ink: #123; --tb-win: #c60; --tb-box: #fff; --tb-line: #99a; }
@@ -598,58 +340,60 @@ Every colour is `var(--tb-<name>, <the look's value>)`, so a page restyles a dra
 
 The names are `bg`, `ink`, `muted`, `line`, `box`, `edge`, `win`, `gold`, `plain` and `font`. `theme: "auto"` is the light look and, under `prefers-color-scheme: dark` or `<html data-theme="dark">`, the dark one (`data-theme="light"` keeps it light). See [docs/drawing.md](./docs/drawing.md).
 
-## Versions
+名前は `bg`、`ink`、`muted`、`line`、`box`、`edge`、`win`、`gold`、`plain`、`font` です。`theme: "auto"` はライトの見た目で、`prefers-color-scheme: dark` や `<html data-theme="dark">` のときはダークになります（`data-theme="light"` ならライトのままです）。[docs/drawing.md](./docs/drawing.md)（英語）を見てください。
 
-From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+## Limits / 制限
 
-| Version | What changes in it |
-| --- | --- |
-| Patch (1.0.**1**) | Fixes. A fix that changes how a drawing comes out is named in the [changelog](./CHANGELOG.md). |
-| Minor (1.**1**.0) | New leagues, eras, layouts, looks, languages, exports and options. A format or a word corrected from its source is named in the changelog. |
-| Major (**2**.0.0) | Removing an id or an export, or a breaking change to the API, to an option's values or to the custom properties (`--tb-*`). |
+A bracket is a tree: every tie feeds one tie, so double elimination is not drawn. [Sports, versions and limits](docs/guides/reference.md) lists the other limits and the versioning rules.
 
-League ids (`LEAGUES`), layouts, looks, themes, sizes, backgrounds, language codes, emblem ids and exports stay valid until the next major version. `playoffFormat(league, year)` keeps covering every league and year it already supports.
+トーナメント表は木の形で、各対戦は次の1つの対戦につながります。そのため、ダブルエリミネーション（2敗で敗退する方式）は描きません。そのほかの制限とバージョンの決まりは、[競技、バージョン、制限](docs/guides/ja/reference.md)にあります。
 
-The drawings are tested byte for byte, and the changelog records drawing changes. To keep a drawing the same, pin an exact npm or CDN version such as `taisen-brackets@1.0.0`.
-
-## Limits
-
-- A bracket is a tree: every tie feeds one tie. Double elimination is not drawn. A loser can go on to another tie (`feeds: [{ tie, result: "loser" }]`), but only the play-in layout draws that edge; round-robin games (`round: 0`) are drawn as group tables by the `groups` layout, and below the tree by the others.
-- Text is measured by an estimate from character classes, not a font file, so that the string is the same on every machine; a long name is cut with an ellipsis a few percent early or late.
-- A series with no `bestOf` and no winner is not decided, whatever the games won say.
-- On a phone the champion is at the top and the third-place match at the foot; in a wide bracket of two halves they are in the centre.
-- The built-in languages are English, French, Japanese, Spanish, German, Simplified Chinese, Traditional Chinese and Korean; the Spanish, German, Chinese and Korean words were checked against Wikipedia only and need a native reader (docs/languages.md). A club or a person is not translated, and a team's short name is the same in every language.
-
-## Accessibility
+## Accessibility / アクセシビリティ
 
 The `<svg>` is `role="img"`, labelled by a `<title>` and a `<desc>` that says how many teams and rounds, the final and the champion; each tie has a tooltip sentence ("Argentina 3, France 3 (a.e.t., pens 4-2). Winner: Argentina"); the winner is marked by weight and a ring, not by colour alone; text is at least 8 units. For the full bracket in a reader's own order, put `bracketTable` beside the picture. The contrast of the light and dark looks' text on their boxes is held to WCAG AA by a test.
 
-## Browser and runtime support
+`<svg>` は `role="img"` で、チーム数とラウンド数、決勝、優勝者を伝える `<title>` と `<desc>` が付きます。各対戦にはツールチップの文があります（"Argentina 3, France 3 (a.e.t., pens 4-2). Winner: Argentina"）。勝者は色だけでなく、文字の太さと輪で示します。文字は8単位以上です。全体を自分の順番で読めるように、図の横に `bracketTable` を置いてください。ライトとダークの見た目の、ボックスの上の文字の色の差は、テストで WCAG AA を守っています。
+
+## Browser and runtime support / ブラウザーと実行環境
 
 Any current browser, and Node 22 or later. The package makes no network request and keeps nothing.
 
-## Roadmap
+今の主なブラウザーと、Node 22 以降で動きます。ネットワーク通信はせず、何も保存しません。
+
+## Roadmap / 今後の予定
 
 - Judo: double and full repechage ([docs/judo.md](./docs/judo.md)).
+  柔道：ダブルレペチャージとフルレペチャージ（敗者復活の方式。[docs/judo.md](./docs/judo.md)）。
 - Double elimination, and the group tables on one page with the knockout they lead to.
+  ダブルエリミネーションと、グループ表とその先の勝ち抜き戦を1ページにまとめる表示。
 - More languages (Portuguese, Italian), and native review of the Spanish, German, Chinese and Korean words.
+  言語の追加（ポルトガル語、イタリア語）と、スペイン語、ドイツ語、中国語、韓国語の言葉の母語話者による確認。
 - A custom element and a React helper, as in the other packages of the family.
+  ファミリーのほかのパッケージのような、カスタム要素と React の補助部品。
 - A PNG renderer (through an optional peer).
+  PNG への書き出し（任意で追加するパッケージを使います）。
 - See [docs/roadmap.md](./docs/roadmap.md) for what is planned; the pictures that prompted the layouts of 0.6.0 are listed in [docs/references.md](./docs/references.md).
+  予定は [docs/roadmap.md](./docs/roadmap.md)（英語）にあります。0.6.0 のレイアウトのきっかけになった画像は [docs/references.md](./docs/references.md)（英語）にあります。
 
-## The name
+## The name / 名前
 
 *Taisen* (対戦, たいせん) is Japanese for a matchup, a contest between two sides: 対 is "against" or "facing" and 戦 is "fight" or "match". On a fixture list the word is 対戦カード. A bracket is a tree of taisen.
 
-## How it compares
+*対戦*（たいせん）は、2つの側の勝負を意味する日本語です。「対」は「向かい合う」、「戦」は「戦い」や「試合」です。試合の予定表では「対戦カード」という言葉を使います。トーナメント表は、対戦でできた木です。
+
+## How it compares / ほかとの比較
 
 Taisen builds the tree from results, including series, legs, replays and shoot-outs, and returns a deterministic SVG string. The [comparison table](./docs/compare.md) lists the features and licences of five bracket libraries.
 
-## Where it comes from
+Taisen は、シリーズ、2試合制、再試合、PK 戦を含む結果からツリーを作り、同じ入力には同じ SVG の文字列を返します。[比較の表（英語）](./docs/compare.md)は、5つのトーナメント表のライブラリーの機能とライセンスを並べています。
+
+## Where it comes from / 生まれた場所
 
 The layout began as the playoff bracket of [spxn.com](https://spxn.com), the historical record of five leagues, where one layout draws a hockey playoff and a World Cup. [docs/migrating-from-spxn.md](./docs/migrating-from-spxn.md) is how that site would use the package.
 
-### The family
+このレイアウトは、5つのリーグの歴史を記録する [spxn.com](https://spxn.com) のプレーオフ表から始まりました。1つのレイアウトで、ホッケーのプレーオフもワールドカップも描きます。そのサイトでのパッケージの使い方は [docs/migrating-from-spxn.md](./docs/migrating-from-spxn.md)（英語）にあります。
+
+### The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Taisen Brackets is one of forty-four packages, each made for the same site, each at
@@ -733,7 +477,7 @@ Taisen Brackets is one of forty-four packages, each made for the same site, each
 **This package is Taisen Brackets.** The demos of all forty-four share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install
@@ -745,18 +489,28 @@ pnpm test:demo    # Playwright on phone and desktop, including screenshots and a
 
 `pnpm test:coverage` runs Vitest against the TypeScript source and enforces the coverage floors in `vitest.config.ts`. Development requires Node 22.18 or later.
 
-## Contributing
+`pnpm test:coverage` は、TypeScript のソースに対して Vitest を実行し、`vitest.config.ts` のカバレッジの下限を守ります。開発には Node 22.18 以降が必要です。
+
+## Contributing / 貢献
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) and the [code of conduct](./CODE_OF_CONDUCT.md). Report a security problem as [SECURITY.md](./SECURITY.md) says.
 
-## Changes
+[CONTRIBUTING.md](./CONTRIBUTING.md) と[行動規範](./CODE_OF_CONDUCT.md)を見てください。セキュリティの問題は [SECURITY.md](./SECURITY.md) のとおりに知らせてください。
+
+## Changes / 変更の記録
 
 [CHANGELOG.md](./CHANGELOG.md).
 
-## Credits
+[CHANGELOG.md](./CHANGELOG.md) にあります。
+
+## Credits / クレジット
 
 The demo's results are real and are credited in [NOTICE.md](./NOTICE.md), which is also where their terms are. The World Cups of 1938 and 2022 are from [The Fjelstul World Cup Database](https://github.com/jfjelstul/worldcup) (© 2023 Joshua C. Fjelstul, Ph.D., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode); the demo's extract and the pictures of those two brackets carry the same licence). The World Cup of 2026 is from [openfootball](https://github.com/openfootball/worldcup) (CC0). The NHL playoffs are from the NHL. The information used for the MLB postseason was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at [www.retrosheet.org](https://www.retrosheet.org). All were read through [spxn.com](https://spxn.com). The round flags are drawn by [Hata](https://github.com/johnmorrisdotca/hata). The [format tables](./docs/formats.md) credit the leagues and English Wikipedia (CC BY-SA 4.0; facts only).
 
-## Licence
+デモの結果は実際のもので、出どころと条件は [NOTICE.md](./NOTICE.md) に記しています。1938年と2022年のワールドカップは [The Fjelstul World Cup Database](https://github.com/jfjelstul/worldcup) のものです（© 2023 Joshua C. Fjelstul, Ph.D.、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。デモの抜き出しと、この2つのトーナメント表の画像にも同じライセンスが適用されます）。2026年のワールドカップは [openfootball](https://github.com/openfootball/worldcup)（CC0）のものです。NHL のプレーオフは NHL のものです。MLB のポストシーズンの情報は、Retrosheet から無料で入手したもので、著作権は Retrosheet にあります。関心のある方は [www.retrosheet.org](https://www.retrosheet.org) で Retrosheet に連絡できます。すべて [spxn.com](https://spxn.com) を通して読み取りました。丸い旗は [Hata](https://github.com/johnmorrisdotca/hata) が描いています。[方式の表](./docs/formats.md)には、各リーグと英語版 Wikipedia（CC BY-SA 4.0、事実のみ）を出典として記しています。
+
+## Licence / ライセンス
 
 MIT, © John Morris. See [LICENSE](./LICENSE) and [NOTICE.md](./NOTICE.md).
+
+MIT、© John Morris。[LICENSE](./LICENSE) と [NOTICE.md](./NOTICE.md) を見てください。

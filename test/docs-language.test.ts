@@ -12,6 +12,11 @@ type Allowed = { file: string; reason: string; both?: boolean; quoted?: string[]
 const ALLOWED: Allowed[] = [
   {
     file: "README.md",
+    both: true,
+    reason: "The README gives every heading and paragraph in English and then in Japanese.",
+  },
+  {
+    file: "README.md",
     between: ["<!-- family:start", "<!-- family:end -->"],
     reason: "The shared README generator lists each package with its Japanese name.",
   },
