@@ -61,4 +61,4 @@ Knockout brackets as SVG for the NHL, NBA, MLB, NFL, CFL, MLS and the World Cup,
 - `pnpm test:demo` uses Playwright for the demo and docs, with screenshot baselines on the CI Linux image and axe checks on the demo pages. `pnpm test:usage` checks the packaged examples.
 - Every export has a TSDoc summary, `@param`, `@returns` and an `@example` that runs: `pnpm docs:check` runs them, and `pnpm test` checks they are there.
 - The shared template, stylesheet, README generator and docs site come from kazoku-ui. The shared copies `e2e/docs-site.demo.mjs` and `scripts/check-standard.mjs` are held to recorded hashes.
-- First npm publication and trusted publisher setup are John's.
+- First npm publication and trusted publisher setup are the owner's.
