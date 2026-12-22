@@ -5,7 +5,7 @@
 <p align="center"><strong>Knockout brackets as SVG, from a list of ties.</strong><br>
 Give it the games, series, two-legged ties or replays of a tournament and it works out the rounds, the halves, the byes and who feeds whom, then draws the bracket: two halves that meet at the final, or one tree left to right, wide, square or tall for a phone, in light, dark or a gold-on-navy poster look, with each team's logo or round flag, the champion in the centre, and a table for readers the drawing does not serve. NHL, NBA, MLB, NFL, CFL, MLS and World Cup formats by era, in every built-in language. One function, no dependencies.</p>
 
-<p align="center" lang="ja">大会の試合、シリーズ、2試合制の対戦、再試合を渡すと、ラウンド、左右の半分、不戦勝、どの対戦がどこへ進むかを計算して、トーナメント表を描きます。決勝で出会う2つの半分、または左から右への1本のツリーで、横長、正方形、スマートフォン向けの縦長があります。ライト、ダーク、紺地に金のポスター風の見た目を選べ、各チームのロゴや丸い旗、中央の優勝者、図を使わない人のための表も付きます。NHL、NBA、MLB、NFL、CFL、MLS、ワールドカップの時代ごとの方式を、多くの言語で表示できます。1つの関数で使え、依存パッケージはありません。</p>
+<p align="center" lang="ja">大会の試合、シリーズ、2試合制の対戦、再試合を渡すと、ラウンド、左右の半分、不戦勝、どの対戦がどこへ進むかを計算して、トーナメント表を描きます。決勝で出会う2つの半分、または左から右への1本のツリーで、横長、正方形、スマートフォン向けの縦長があります。ライト、ダーク、紺地に金のポスター風の見た目を選べ、各チームのロゴや丸い旗、中央の優勝者、図を使わない人のための表も付きます。NHL、NBA、MLB、NFL、CFL、MLS、ワールドカップの時代ごとの方式を、組み込みのどの言語でも表示できます。1つの関数で使え、依存パッケージはありません。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/taisen-brackets/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/taisen-brackets/actions/workflows/ci.yml/badge.svg"></a>
@@ -68,9 +68,9 @@ Wide, square, a card for a post and a tall one for a phone, in light, dark or a 
 
 ## Layouts / レイアウト
 
-`layout` draws the same ties another way: the default, `"tree"`, is the bracket above; the others are `"rows"`, `"shields"`, `"update"`, `"columns"`, `"playin"`, `"series"`, `"groups"` and `"picture"` (the postseason picture: logo tiles with their seeds, the result beside each pair, the length of each series under its column). Each takes the `background`, both looks, the four sizes, every built-in language, `href` links, seeds, codes, flags and logos, and a team with no picture is its tile. [docs/layouts.md](./docs/layouts.md) has the options and what each needs.
+`layout` draws the same ties another way: the default, `"tree"`, is the bracket above; the others are `"rows"`, `"shields"`, `"update"`, `"columns"`, `"playin"`, `"series"`, `"groups"` and `"picture"` (the postseason picture: logo tiles with their seeds, the result beside each pair, the length of each series under its column). Each takes the `background`, both looks, every size, every built-in language, `href` links, seeds, codes, flags and logos, and a team with no picture is its tile. [docs/layouts.md](./docs/layouts.md) has the options and what each needs.
 
-`layout` は同じ対戦を別の形で描きます。既定の `"tree"` は上のトーナメント表です。ほかに `"rows"`、`"shields"`、`"update"`、`"columns"`、`"playin"`、`"series"`、`"groups"`、`"picture"`（ポストシーズンの全体図：シード順位を添えたロゴのタイル、各組の横に結果、各列の下にシリーズの試合数）があります。どれも `background`、両方の見た目、4つの大きさ、組み込みの言語、`href` のリンク、シード順位、コード、旗、ロゴに対応し、画像のないチームはタイルになります。オプションと、それぞれに必要なものは [docs/layouts.md](./docs/layouts.md)（英語）にあります。
+`layout` は同じ対戦を別の形で描きます。既定の `"tree"` は上のトーナメント表です。ほかに `"rows"`、`"shields"`、`"update"`、`"columns"`、`"playin"`、`"series"`、`"groups"`、`"picture"`（ポストシーズンの全体図：シード順位を添えたロゴのタイル、各組の横に結果、各列の下にシリーズの試合数）があります。どれも `background`、両方の見た目、すべての大きさ、組み込みの言語、`href` のリンク、シード順位、コード、旗、ロゴに対応し、画像のないチームはタイルになります。オプションと、それぞれに必要なものは [docs/layouts.md](./docs/layouts.md)（英語）にあります。
 
 ## Backgrounds / 背景
 
@@ -81,13 +81,13 @@ Wide, square, a card for a post and a tall one for a phone, in light, dark or a 
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/backgrounds-dark.webp">
-<img alt="The twenty-five backgrounds in a grid of five by five, each behind a different bracket: midnight, crimson, royal, emerald, pitch, ice, hardwood, infield, turf, ball-panels, swirl, waves, glow, floodlights, confetti, carbon, aurora, sunburst, chevrons, halftone, argyle, contour, stardust, mesh and spotlight." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/backgrounds-light.webp" width="900">
+<img alt="The built-in backgrounds in a grid, each behind a different bracket: midnight, crimson, royal, emerald, pitch, ice, hardwood, infield, turf, ball-panels, swirl, waves, glow, floodlights, confetti, carbon, aurora, sunburst, chevrons, halftone, argyle, contour, stardust, mesh and spotlight." src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/backgrounds-light.webp" width="900">
 </picture>
 </p>
 
-The twenty-five are listed, with what each is for, in [layouts, looks and backgrounds](./docs/guides/layouts-and-looks.md#backgrounds) and [docs/backgrounds.md](./docs/backgrounds.md).
+Each background is listed, with what it is for, in [layouts, looks and backgrounds](./docs/guides/layouts-and-looks.md#backgrounds) and [docs/backgrounds.md](./docs/backgrounds.md).
 
-25種類の背景と、それぞれの使いどころは、[レイアウト、見た目、背景](./docs/guides/ja/layouts-and-looks.md#背景)と [docs/backgrounds.md](./docs/backgrounds.md)（英語）にあります。
+すべての背景と、それぞれの使いどころは、[レイアウト、見た目、背景](./docs/guides/ja/layouts-and-looks.md#背景)と [docs/backgrounds.md](./docs/backgrounds.md)（英語）にあります。
 
 ```js
 import { drawBracket } from "@johnmorrisdotca/taisen-brackets";
@@ -163,13 +163,13 @@ The [documentation site](https://johnmorrisdotca.github.io/taisen-brackets/docs/
 | [Getting started](./docs/guides/getting-started.md)<br>[はじめに](./docs/guides/ja/getting-started.md) | A bracket from a list of games, a size and a look, and a table for the reader the picture does not serve.<br>試合の一覧から作るトーナメント表、大きさと見た目、図を使わない人のための表。 |
 | [Ties and results](./docs/guides/ties-and-results.md)<br>[対戦と結果](./docs/guides/ja/ties-and-results.md) | A game, a series, two legs, a replay, a shoot-out; a flat list of games; reading a result yourself.<br>1試合、シリーズ、2試合制、再試合、PK 戦。試合の一覧。結果を自分で読み取る方法。 |
 | [A bracket for any number of teams](./docs/guides/any-number-of-teams.md)<br>[何チームでも作れるトーナメント表](./docs/guides/ja/any-number-of-teams.md) | `singleElimination`, seeds and byes, carrying results forward, naming the tree yourself.<br>`singleElimination`、シードと不戦勝、勝ち上がりの反映、ツリーを自分で指定する方法。 |
-| [Layouts, looks and backgrounds](./docs/guides/layouts-and-looks.md)<br>[レイアウト、見た目、背景](./docs/guides/ja/layouts-and-looks.md) | Size and shape, theme, the road look, nine layouts and twenty-five backgrounds.<br>大きさと形、テーマ、「road」の見た目、9つのレイアウト、25の背景。 |
+| [Layouts, looks and backgrounds](./docs/guides/layouts-and-looks.md)<br>[レイアウト、見た目、背景](./docs/guides/ja/layouts-and-looks.md) | Size and shape, theme, the road look, the layouts and the backgrounds.<br>大きさと形、テーマ、「road」の見た目、レイアウト、背景。 |
 | [Formats by era](./docs/guides/formats-by-era.md)<br>[時代ごとの方式](./docs/guides/ja/formats-by-era.md) | The NHL, NBA, MLB, NFL, CFL, MLS and World Cup rounds in the seasons covered.<br>対応しているシーズンの NHL、NBA、MLB、NFL、CFL、MLS、ワールドカップのラウンド。 |
 | [Marks, flags, the champion and its trophy](./docs/guides/marks-flags-and-trophies.md)<br>[マーク、旗、優勝者とトロフィー](./docs/guides/ja/marks-flags-and-trophies.md) | Your marks, safe by construction; flags and emblems as plug-ins; links on boxes.<br>作りの上で安全な自分のマーク、プラグインとして使う旗とエンブレム、ボックスのリンク。 |
 | [The road to the final](./docs/guides/road-to-the-final.md)<br>[決勝までの道](./docs/guides/ja/road-to-the-final.md) | The two finalists and the way each came, from a tournament or from two paths.<br>決勝に進んだ2チームと、それぞれの勝ち上がり。トーナメント全体からでも、2つの道からでも作れます。 |
-| [Languages and accessibility](./docs/guides/languages-and-accessibility.md)<br>[言語とアクセシビリティ](./docs/guides/ja/languages-and-accessibility.md) | Eight languages and your own; what a screen reader gets.<br>8つの言語と自分の言語。画面読み上げに伝わるもの。 |
+| [Languages and accessibility](./docs/guides/languages-and-accessibility.md)<br>[言語とアクセシビリティ](./docs/guides/ja/languages-and-accessibility.md) | The built-in languages and your own; what a screen reader gets.<br>組み込みの言語と自分の言語。画面読み上げに伝わるもの。 |
 | [Judo, rankings, medals and boards](./docs/guides/judo-rankings-and-boards.md)<br>[柔道、ランキング、メダル、画面](./docs/guides/ja/judo-rankings-and-boards.md) | The other graphics around a tournament.<br>トーナメントまわりのそのほかの図。 |
-| [Architecture](./docs/guides/architecture.md)<br>[設計](./docs/guides/ja/architecture.md) | The pipeline and the four rules, and the checks that keep them true.<br>処理の流れと4つの決まり、それを守る確認。 |
+| [Architecture](./docs/guides/architecture.md)<br>[設計](./docs/guides/ja/architecture.md) | The pipeline and its rules, and the checks that keep them true.<br>処理の流れと決まり、それを守る確認。 |
 | [Troubleshooting](./docs/guides/troubleshooting.md)<br>[困ったとき](./docs/guides/ja/troubleshooting.md) | The tree is wrong, a score is the wrong way round, a flag does not appear.<br>ツリーが違う、スコアが逆になる、旗が出ない。 |
 | [Upgrading](./docs/guides/upgrading.md)<br>[アップグレード](./docs/guides/ja/upgrading.md) | How to check an upgrade, stored drawings, and what each release changed.<br>アップグレードの確かめ方、保存した図、各リリースの変更。 |
 | [Features](./docs/guides/features.md)<br>[機能](./docs/guides/ja/features.md) | Each feature, one at a time.<br>機能を1つずつ説明。 |
@@ -188,9 +188,9 @@ npm install @johnmorrisdotca/taisen-brackets
 # or: yarn add @johnmorrisdotca/taisen-brackets
 ```
 
-It is ESM, and `require` works on Node 22.12 and later. It needs no DOM: the functions return strings. The entry points: `@johnmorrisdotca/taisen-brackets` (everything), `/layout` (the layout and the helpers, no drawing), `/presets` (the formats), `/road` (the road to the final), `/backgrounds` (the twenty-five backgrounds on their own) and `/tags` (search by kind).
+It is ESM, and `require` works on Node 22.12 and later. It needs no DOM: the functions return strings. The entry points: `@johnmorrisdotca/taisen-brackets` (everything), `/layout` (the layout and the helpers, no drawing), `/presets` (the formats), `/road` (the road to the final), `/backgrounds` (the backgrounds on their own) and `/tags` (search by kind).
 
-ES モジュールで、Node 22.12 以降では `require` も使えます。DOM は不要で、関数は文字列を返します。エントリーポイントは、`@johnmorrisdotca/taisen-brackets`（すべて）、`/layout`（レイアウトと補助の関数。描画はなし）、`/presets`（方式）、`/road`（決勝までの道）、`/backgrounds`（25の背景だけ）、`/tags`（種類で検索）です。
+ES モジュールで、Node 22.12 以降では `require` も使えます。DOM は不要で、関数は文字列を返します。エントリーポイントは、`@johnmorrisdotca/taisen-brackets`（すべて）、`/layout`（レイアウトと補助の関数。描画はなし）、`/presets`（方式）、`/road`（決勝までの道）、`/backgrounds`（背景だけ）、`/tags`（種類で検索）です。
 
 ### Search by kind / 種類で検索する
 
@@ -363,7 +363,7 @@ Any current browser, and Node 22 or later. The package makes no network request 
 ## Roadmap / 今後の予定
 
 - Judo: double and full repechage ([docs/judo.md](./docs/judo.md)).
-  柔道：ダブルレペチャージとフルレペチャージ（敗者復活の方式。[docs/judo.md](./docs/judo.md)）。
+  柔道：敗者復活戦の別の方式、ダブルレパチャージとフルレパチャージ（[docs/judo.md](./docs/judo.md)、英語）。
 - Double elimination, and the group tables on one page with the knockout they lead to.
   ダブルエリミネーションと、グループ表とその先の勝ち抜き戦を1ページにまとめる表示。
 - More languages (Portuguese, Italian), and native review of the Spanish, German, Chinese and Korean words.
@@ -383,9 +383,9 @@ Any current browser, and Node 22 or later. The package makes no network request 
 
 ## How it compares / ほかとの比較
 
-Taisen builds the tree from results, including series, legs, replays and shoot-outs, and returns a deterministic SVG string. The [comparison table](./docs/compare.md) lists the features and licences of five bracket libraries.
+Taisen builds the tree from results, including series, legs, replays and shoot-outs, and returns a deterministic SVG string. The [comparison table](./docs/compare.md) lists the features and licences of other bracket libraries.
 
-Taisen は、シリーズ、2試合制、再試合、PK 戦を含む結果からツリーを作り、同じ入力には同じ SVG の文字列を返します。[比較の表（英語）](./docs/compare.md)は、5つのトーナメント表のライブラリーの機能とライセンスを並べています。
+Taisen は、シリーズ、2試合制、再試合、PK 戦を含む結果からツリーを作り、同じ入力には同じ SVG の文字列を返します。[比較の表（英語）](./docs/compare.md)は、ほかのトーナメント表のライブラリーの機能とライセンスを並べています。
 
 ## Where it comes from / 生まれた場所
 

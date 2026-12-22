@@ -7,24 +7,24 @@ description: 柔道、ランキング、放送用の画面、メダル表、「r
 
 ## そのほかの画像
 
-### 柔道：スコアボード、めくり札、試合の順番
+### 柔道：スコアボード、めくり式の得点板、試合順
 
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-flip-dark.webp">
-<img alt="めくり札のスコアボードに表示した柔道の試合。残り4分から一本まで。青に指導、両者に有効が1つずつ、抑え込みの時間が10秒で技あり、20秒で一本になり、下に勝者の名前が出ます。" src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-flip-light.webp" width="720">
+<img alt="めくり式の得点板に表示した柔道の試合。残り4分から一本まで。青に指導、両者に有効が1つずつ、抑え込みの時間が10秒で技あり、20秒で一本になり、下に勝者の名前が出ます。" src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-flip-light.webp" width="720">
 </picture>
 </p>
 
-柔道の試合は、`judo` の結果（一本、技あり、有効、指導、ゴールデンスコア、試合時間）を持つ対戦で、IJF の今の規則どおりに得点を判定します。`judoBracket` は敗者復活戦と2つの3位決定戦がある階級のトーナメント表を作り、`judoScoreboard` は1試合をボードかめくり札で描き、`judoContestCard` と `judoMatQueue` は会場用の画面です。[docs/judo.md](../../judo.md)（英語） · [ガイド](./judo-rankings-and-boards.md)。
+柔道の試合は、`judo` の結果（一本、技あり、有効、指導、ゴールデンスコア、試合時間）を持つ対戦で、IJF の今の規則どおりに得点を判定します。`judoBracket` は敗者復活戦と2つの銅メダル決定戦がある階級のトーナメント表を作り、`judoScoreboard` は1試合をボードかめくり式の得点板で描き、`judoContestCard` と `judoMatQueue` は会場用の画面です。[docs/judo.md](../../judo.md)（英語） · [ガイド](./judo-rankings-and-boards.md)。
 
 <p align="center"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-desk-dark.webp">
-<img alt="架空の男子66キロ級の柔道トーナメント。16人の選手の丸い旗、得点の印、指導のカード、決まり方と時間があり、ツリーの下に敗者復活戦と3位決定戦があります。" src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-desk-light.webp" width="720">
+<img alt="架空の男子66キロ級の柔道トーナメント。16人の選手の丸い旗、得点の印、指導のカード、決まり方と時間があり、ツリーの下に敗者復活戦と銅メダル決定戦があります。" src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-desk-light.webp" width="720">
 </picture><br><em>男子66キロ級。準々決勝の敗者復活戦があります（名前は架空です）。</em></p>
 
-<p align="center"><img alt="タブレットに表示した試合場の順番の画面。試合場ごとの大きな番号と色、これからの試合が順に並び、それぞれに白と青の選手の旗とコードがあります。" src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-queue-tablet-light.webp" width="560"></p>
-<p align="center"><em>試合場の順番（選手は架空です）。</em></p>
+<p align="center"><img alt="タブレットに表示した、試合場ごとの試合順の画面。試合場ごとの大きな番号と色、これからの試合が順に並び、それぞれに白と青の選手の旗とコードがあります。" src="https://raw.githubusercontent.com/johnmorrisdotca/taisen-brackets/main/docs/images/judo-queue-tablet-light.webp" width="560"></p>
+<p align="center"><em>試合場ごとの試合順（選手は架空です）。</em></p>
 
 ### 州の競技連盟風のランキング
 
