@@ -11,6 +11,8 @@ description: 名前だけのトーナメント表は、ただの表です。
 
 チームの `mark` は、画像の URL（`https://`、`data:image/`、相対パス）かインライン SVG です。円形（`markShape: "round"`、既定）、四角形、または描かない（`"none"`）のどれかで描かれます。マークのないチームは、その `color` の上にイニシャルが出るので、欠けているようには見えません。`road` の見た目では、マークのないチームは頭文字入りの角丸のタイルになります。
 
+マークは円や四角いっぱいに描かれるので、横長のロゴは左右が切れます。ロゴや文字ロゴには `markFit: "contain"` を指定してください。円も枠線もない四角の中に、画像全体を描きます。`flags` と `flagHref` の旗は今までどおりです。
+
 ```js
 import { drawBracket } from "@johnmorrisdotca/taisen-brackets";
 

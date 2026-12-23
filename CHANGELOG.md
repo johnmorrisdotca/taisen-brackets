@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **`markFit: "contain"`** for `drawBracket`: a team's `mark` is drawn whole in a plain square, with no circle and no ring, so that a wide logo or a wordmark is small but never cut. The default, `cover`, draws exactly as before, and flags are not affected.
+
 ## [1.4.0] - 2026-12-22
 
 ### Added

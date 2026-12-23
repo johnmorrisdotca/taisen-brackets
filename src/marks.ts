@@ -109,7 +109,7 @@ export interface MarkContext {
   /** Collects the radii that need a round clip; the drawing writes `<clipPath>` for each. */
   radii: Set<number>;
   /** Inline SVG marks, each written once as a `<symbol>` and used wherever the team appears. Keyed by the markup. */
-  symbols: Map<string, { id: string; viewBox: string; inner: string }>;
+  symbols: Map<string, { id: string; viewBox: string; inner: string; meet?: boolean }>;
   prefix: string;
   /** `rect` draws a flag 4:3: `size` is its height and its width a third more (`FlagRequest.shape` is then `rect`, which Hata calls `"4:3"`). */
   shape: "round" | "square" | "rect" | "none";
@@ -127,6 +127,8 @@ export interface MarkContext {
   tiles?: boolean;
   /** `false` leaves out the ring drawn round a logo or flag (the `picture` layout's tiles have their own edge). Default true. */
   ring?: boolean;
+  /** `markFit: "contain"`: a team's `mark` is drawn whole in its square, with no clip and no ring. Flags are not affected. */
+  contain?: boolean;
   /** Other `<defs>` the drawing's shapes need (the shields' clip), each written once under its id. */
   defs?: Map<string, string>;
 }
@@ -173,7 +175,7 @@ function flagOf(code: string | undefined, size: number, ctx: MarkContext): { vie
 export function markDefs(ctx: MarkContext): string {
   return [
     ...[...ctx.radii].sort((a, b) => a - b).map((r) => `<clipPath id="${clipId(ctx.prefix, r)}"><circle r="${num(r)}"/></clipPath>`),
-    ...[...ctx.symbols.values()].map((s) => `<symbol id="${s.id}" viewBox="${esc(s.viewBox)}" preserveAspectRatio="xMidYMid slice">${s.inner}</symbol>`),
+    ...[...ctx.symbols.values()].map((s) => `<symbol id="${s.id}" viewBox="${esc(s.viewBox)}" preserveAspectRatio="xMidYMid ${s.meet ? "meet" : "slice"}">${s.inner}</symbol>`),
     ...(ctx.defs ? [...ctx.defs.values()] : []),
   ].join("");
 }
@@ -237,23 +239,28 @@ export function drawMark(team: Team | null, cx: number, cy: number, size: number
     }
   }
   const mark = (fromCode ?? team.mark)?.trim();
+  // A logo of any shape drawn whole: the square it has, not the circle, which would cut a wide one.
+  const meet = ctx.contain === true && !fromCode;
+  const used = (id: string): string => meet
+    ? `<g class="tb-mark"><use href="#${id}" x="${num(x)}" y="${num(y)}" width="${num(size)}" height="${num(size)}"/></g>`
+    : `${wrapOpen}<use href="#${id}" x="${num(ox)}" y="${num(oy)}" width="${num(size)}" height="${num(size)}"/></g>${ring}`;
   if (mark) {
     if (mark.startsWith("<")) {
       const svg = cleanSvg(mark);
       if (svg) {
         let symbol = ctx.symbols.get(mark);
-        if (!symbol) { symbol = { id: `${ctx.prefix}-m${ctx.symbols.size + 1}`, ...svg }; ctx.symbols.set(mark, symbol); }
-        return `${wrapOpen}<use href="#${symbol.id}" x="${num(ox)}" y="${num(oy)}" width="${num(size)}" height="${num(size)}"/></g>${ring}`;
+        if (!symbol) { symbol = { id: `${ctx.prefix}-m${ctx.symbols.size + 1}`, ...svg, meet }; ctx.symbols.set(mark, symbol); }
+        return used(symbol.id);
       }
     } else if (safeUrl(mark)) {
       // Each distinct address is written once, as a symbol that holds the image, and used wherever the team appears: a long data address or a URL repeated per use would be written again and again.
       const key = `url:${mark}`;
       let symbol = ctx.symbols.get(key);
       if (!symbol) {
-        symbol = { id: `${ctx.prefix}-m${ctx.symbols.size + 1}`, viewBox: "0 0 100 100", inner: `<image href="${esc(mark)}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>` };
+        symbol = { id: `${ctx.prefix}-m${ctx.symbols.size + 1}`, viewBox: "0 0 100 100", inner: `<image href="${esc(mark)}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid ${meet ? "meet" : "slice"}"/>`, meet };
         ctx.symbols.set(key, symbol);
       }
-      return `${wrapOpen}<use href="#${symbol.id}" x="${num(ox)}" y="${num(oy)}" width="${num(size)}" height="${num(size)}"/></g>${ring}`;
+      return used(symbol.id);
     }
   }
   const text = (abbrText ?? team.abbr ?? abbreviate(team.name)).slice(0, 3);

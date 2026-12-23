@@ -11,6 +11,8 @@ A bracket of names is a table. What makes it a picture is each team's mark, a fl
 
 A team's `mark` is an image address (`https://`, `data:image/` or a relative path) or inline SVG. It is drawn in a circle (`markShape: "round"`, the default), a square, or left out (`"none"`). A team with no mark is its initials on its `color`, so nothing looks missing. In the road look a team with no mark is a rounded tile with its letters.
 
+A mark fills its circle or square, so the sides of a wide logo are cut off. For logos and wordmarks pass `markFit: "contain"`: the whole picture is drawn in a plain square, with no circle and no ring. Flags from `flags` and `flagHref` are drawn as before.
+
 ```js
 import { drawBracket } from "@johnmorrisdotca/taisen-brackets";
 

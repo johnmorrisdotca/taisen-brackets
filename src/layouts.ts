@@ -214,7 +214,7 @@ function shields(e: PaintEnv): string[] {
     }
     yy += L.tagH;
     const sx = cx - m / 2;
-    if (team && ctx.shape !== "none") parts.push(`<g clip-path="url(#${clip})">${drawMark(team, cx, yy + m / 2, m, square)}</g>`);
+    if (team && ctx.shape !== "none") parts.push(`<g clip-path="url(#${clip})">${drawMark(team, cx, yy + m / 2, ctx.contain && !team.flag ? m * 0.68 : m, square)}</g>`);
     parts.push(`<path class="tb-shield${team ? "" : " tb-empty"}" d="${shieldPath(sx, yy, m)}"/>`);
     yy += m;
     if (L.code) {

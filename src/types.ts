@@ -952,6 +952,12 @@ export interface DrawOptions extends LayoutOptions {
   seeds?: boolean;
   /** `round` (the default), `square`, or `none` (names only). */
   markShape?: "round" | "square" | "none";
+  /**
+   * How a team's `mark` sits in its place. `cover` (the default) fills the circle or square and cuts what does not fit, which suits round flags.
+   * `contain` draws the whole picture, whatever its shape, in a plain square with no circle and no ring: for logos and wordmarks. Flags from `flags`
+   * and `flagHref` are drawn as before.
+   */
+  markFit?: "cover" | "contain";
   /** Show the champion in the centre once the final is played. Default true. */
   champion?: boolean;
   /**
