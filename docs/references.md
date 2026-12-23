@@ -1,6 +1,6 @@
 # References
 
-Pictures the owner sent as inspiration for the road look, the backgrounds and the layouts to come. They are **mood only**: nothing is traced from them, and no layout, artwork, logo, trophy or brand mark of theirs is copied into this package. No image of them is committed; each is listed here with a line on what it shows and the date it was received, so that the reason for a design can be found later. The numbers are the order they were sent in.
+These pictures inspired the road look, the backgrounds and the layouts to come. They are **mood only**: nothing is traced from them, and no layout, artwork, logo, trophy or brand mark of theirs is copied into this package. No image of them is committed; each is listed here with a line on what it shows and the date it was received, so that the reason for a design can be found later. The numbers are the order they were sent in.
 
 ## The road look (0.4.0)
 
@@ -46,6 +46,6 @@ Pictures the owner sent as inspiration for the road look, the backgrounds and th
 | 2026-10-14 | 78 | A black NBA bracket with the West on the left and the East on the right, each series a box of two team rows with scores, a trophy in the middle. |
 | 2026-10-14 | 79 | A tall top-to-bottom NBA bracket: East on top, West below, the finals in the middle, each box two teams with their seeds and a series score ("BOS 4-0 MIA"), the winner bold. |
 
-## Asked for
+## Group-stage tables
 
-- A group-stage table drawing, from the group cards above (62, 63, 65): groups with flags and wins and losses or points. The owner asked for it on 2026-10-14. Built in 0.6.0 as the `groups` layout; the other layouts above (rows, shields, update, columns, play-in, the series card, headers) are 0.6.0 too. See the [roadmap](./roadmap.md) and [layouts](./layouts.md).
+- The `groups` layout draws tables with flags and wins and losses or points, following the group cards above (62, 63, 65), decided 2026-10-14. It shipped in 0.6.0 along with rows, shields, update, columns, play-in, the series card and headers. See the [roadmap](./roadmap.md) and [layouts](./layouts.md).
