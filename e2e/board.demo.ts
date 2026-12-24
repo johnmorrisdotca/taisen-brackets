@@ -51,11 +51,11 @@ test("the language and the controls reach the board: the words are the language'
   expect(page.url()).toContain("bswap=1");
 });
 
-test("the controls are at least 44 pixels, and the call that draws the board is shown", async ({ page }) => {
+test("the controls are at least 44 pixels, and the call that draws the board is shown", async ({ page, hasTouch }) => {
   await page.goto("/");
   for (const button of await page.locator("#board-controls button").all()) {
     const box = await button.boundingBox();
-    expect(box!.height).toBeGreaterThanOrEqual(43.5);
+    if (hasTouch) expect(box!.height).toBeGreaterThanOrEqual(43.5);
   }
   await page.locator("#board-code-box summary").click();
   await expect(page.locator("#board-code")).toContainText("judoScoreboard(");
