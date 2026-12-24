@@ -26,12 +26,16 @@ const SAMPLE_CREDITS = { en: "Sample teams and results are fictional.", ja: "サ
 /** The words the shared header and footer say for this page, in both languages. The playground below them is English. */
 const WORDS = {
   en: {
+    pageDocs: "Docs",
+    pageApi: "API",
     pitch: "Knockout brackets as SVG, from a list of ties.",
     name: "Taisen (対戦, たいせん) is Japanese for a matchup: two sides facing each other.",
     nameLink: "The name",
     foot: "Brackets as SVG, with no dependencies.",
   },
   ja: {
+    pageDocs: "ドキュメント",
+    pageApi: "API",
     pitch: "対戦の一覧から、トーナメント表をSVGで描きます。",
     name: "対戦（たいせん）は、二者が向かい合って勝負することです。",
     nameLink: "名前について",
@@ -49,11 +53,11 @@ export function renderPage(file: keyof typeof PAGES) {
   if (file !== "index.html") return html.replace("<!--frame:head-->", pageHeadHtml(texts));
   return html
     .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en, "en"), description: texts.en.description, ogTitle: undefined, ogDescription: undefined }))
-    .replace("<!--family:header-->", familyHeader({ id }))
+    .replace("<!--family:header-->", familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
     .replace("<!--family:footer-->", familyFooter({ id }))
     .replace(
       /<!--family:scripts ([\w.-]+)-->/,
-      (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>\n<script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script type="module" src="${script}"></script>`,
+      (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>\n<script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script>(function(){var set=function(l){var a=document.querySelector('header [data-say="pageDocs"]');if(a)a.setAttribute("href",l==="ja"?"docs/ja/index.html":"docs/index.html")};set(document.documentElement.lang);document.addEventListener("kazoku-languagechange",function(e){set(e.detail.lang)})})();</script>\n<script type="module" src="${script}"></script>`,
     );
 }
