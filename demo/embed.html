@@ -51,13 +51,14 @@
         const title = query.get("title");
         if (title !== null && title.length <= 120) options.title = title;
         if (options.background === "none") delete options.background;
+        if (!options.locale && query.get("lang") === "ja") options.locale = "ja";
         const teams = query.get("teams");
         const fromBuilder = CHOICES.teams.values.includes(teams);
         if (fromBuilder && options.look === "road") options.seeds = true;
         document.documentElement.lang = options.locale ?? "en";
         document.body.classList.toggle("builder", fromBuilder);
         try {
-          const input = fromBuilder ? tournament({ advanceWinners, singleElimination }, Number(teams)) : MATCHUPS;
+          const input = fromBuilder ? tournament({ advanceWinners, singleElimination }, Number(teams), options.locale) : MATCHUPS;
           document.getElementById("bracket").innerHTML = drawBracket(input, options);
           tell({ taisen: "load" });
         } catch (error) {

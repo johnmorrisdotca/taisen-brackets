@@ -23,7 +23,7 @@ const PAGES = {
 };
 const SAMPLE_CREDITS = { en: "Sample teams and results are fictional.", ja: "サンプルのチームと試合結果は架空です。" };
 
-/** The words the shared header and footer say for this page, in both languages. The playground below them is English. */
+/** The words the shared header and footer say for these pages, in both languages. */
 const WORDS = {
   en: {
     pageDocs: "Docs",
@@ -50,7 +50,7 @@ export function renderPage(file: keyof typeof PAGES) {
   const html = readFileSync(new URL(`../demo/${file}`, import.meta.url), "utf8")
     .replace("<!--frame:header-->", pageHeaderHtml(texts, { home: "./", meta: true }))
     .replace("<!--frame:credits-->", pageCreditsHtml(file === "builder.html" ? SAMPLE_CREDITS : undefined, { href: NOTICE, embed }));
-  if (file !== "index.html") return html.replace("<!--frame:head-->", pageHeadHtml(texts));
+  if (file === "embed.html") return html.replace("<!--frame:head-->", pageHeadHtml(texts));
   return html
     .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en, "en"), description: texts.en.description, ogTitle: undefined, ogDescription: undefined }))
     .replace("<!--family:header-->", familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }))

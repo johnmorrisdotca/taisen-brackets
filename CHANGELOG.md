@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The demo's pages are in Japanese when Japanese is chosen: the playground, its sections and the drawings' sample words, the builder and the embed page.
+- The builder page has the family's header, footer and look.
+
 ## [1.5.0] - 2026-12-23
 
 ### Added
