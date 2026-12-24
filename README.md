@@ -375,6 +375,8 @@ Any current browser, and Node 22 or later. The package makes no network request 
 - See [docs/roadmap.md](./docs/roadmap.md) for what is planned; the pictures that prompted the layouts of 0.6.0 are listed in [docs/references.md](./docs/references.md).
   予定は [docs/roadmap.md](./docs/roadmap.md)（英語）にあります。0.6.0 のレイアウトのきっかけになった画像は [docs/references.md](./docs/references.md)（英語）にあります。
 
+<a name="the-name"></a>
+
 ## The name / 名前
 
 *Taisen* (対戦, たいせん) is Japanese for a matchup, a contest between two sides: 対 is "against" or "facing" and 戦 is "fight" or "match". On a fixture list the word is 対戦カード. A bracket is a tree of taisen.
