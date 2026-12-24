@@ -1,6 +1,7 @@
 // The medal table section of the demo: made-up medals (demo/data/medal-sample.js) added up by `tallyMedals` with the filter chosen, and drawn by `medalTable`. The state (sport, weight class,
 // Games, sort, how many rows, size and look) is in the address, under keys that start with `m`, and nowhere else.
 import { MEDAL_AWARDS, MEDAL_CATEGORIES, MEDAL_GAMES, MEDAL_SPORTS } from "./data/medal-sample.js";
+import { pageLang, sample, say } from "./words.js";
 
 const DEFAULTS = { sport: "all", cat: "all", games: "all", sort: "gold", top: "all", size: "tv", theme: "auto" };
 const KEYS = Object.keys(DEFAULTS);
@@ -15,7 +16,7 @@ export function initMedals({ T, flags, lang, params, $ }) {
   for (const key of KEYS) { const v = params.get(`m${key}`); if (v !== null && ok[key](v)) state[key] = v; }
   const address = () => KEYS.filter((k) => state[k] !== DEFAULTS[k]).map((k) => [`m${k}`, state[k]]);
   const filter = () => ({ ...(state.sport !== "all" ? { sport: state.sport } : {}), ...(state.cat !== "all" ? { category: state.cat } : {}), ...(state.games !== "all" ? { games: Number(state.games) } : {}) });
-  const subtitle = () => [state.sport === "all" ? "Judo and wrestling" : state.sport[0].toUpperCase() + state.sport.slice(1), state.cat === "all" ? null : state.cat, state.games === "all" ? "all Games" : `Games of ${state.games}`].filter(Boolean).join(" · ");
+  const subtitle = () => [say(state.sport === "all" ? "judoAndWrestling" : state.sport), state.cat === "all" ? null : state.cat, state.games === "all" ? say("allGames") : say("gamesOf", { year: state.games })].filter(Boolean).join(" · ");
   const options = () => ({ size: state.size, theme: state.theme, sort: state.sort, ...(state.top === "all" ? {} : { top: Number(state.top) }), locale: lang(), flags });
 
   let drawnIn = null;
@@ -23,8 +24,10 @@ export function initMedals({ T, flags, lang, params, $ }) {
     drawnIn = lang();
     // A weight class belongs to one sport: a choice that does not fit the sport goes back to all.
     if (state.cat !== "all" && state.sport !== "all" && !MEDAL_CATEGORIES[state.sport].includes(state.cat)) state.cat = "all";
-    const rows = T.tallyMedals(MEDAL_AWARDS, filter());
-    const source = { subtitle: subtitle(), source: "Sample data, invented for the demo", rows };
+    const tallied = T.tallyMedals(MEDAL_AWARDS, filter());
+    const rows = pageLang() === "ja" ? tallied.map((row) => ({ ...row, name: row.flag ? T.countryName(row.flag, "ja") : row.name })) : tallied;
+    const shown = sample(rows);
+    const source = { subtitle: subtitle(), source: sample("Sample data, invented for the demo"), rows: shown };
     $("medal-stage").innerHTML = T.medalTable(source, options());
     $("medal-stage").dataset.size = state.size;
     for (const b of $("medal-controls").querySelectorAll("[data-mkey]")) b.setAttribute("aria-pressed", String(state[b.dataset.mkey] === b.dataset.value));
@@ -38,16 +41,19 @@ export function initMedals({ T, flags, lang, params, $ }) {
   }
 
   const seg = (label, key, values, extra = "") => `<div class="fam-row"${extra}><span class="fam-label">${label}</span><div class="fam-seg" role="group" aria-label="${label}">${values.map(([v, t, o = ""]) => `<button type="button" data-mkey="${key}" data-value="${v}"${o} aria-pressed="${state[key] === v}">${t}</button>`).join("")}</div></div>`;
-  const cap = (t) => t[0].toUpperCase() + t.slice(1);
-  $("medal-controls").innerHTML = [
-    seg("Sport", "sport", [["all", "Both"], ...MEDAL_SPORTS.map((s) => [s, cap(s)])]),
-    seg("Weight class", "cat", [["all", "All"], ...MEDAL_SPORTS.flatMap((s) => MEDAL_CATEGORIES[s].map((c) => [c, `${cap(s)} ${c}`, ` data-cat-of="${s}"`]))]),
-    seg("Games", "games", [["all", "All time"], ...MEDAL_GAMES.map((g) => [String(g), String(g)])]),
-    seg("Rank by", "sort", [["gold", "Gold first"], ["total", "Total medals"]]),
-    seg("Rows", "top", [["all", "All that fit"], ["10", "Top 10"], ["5", "Top 5"]]),
-    seg("Size", "size", [["tv", "TV"], ["tablet", "Tablet"], ["tablet-tall", "Tablet, upright"], ["phone", "Phone"], ["square", "Square card"], ["portrait", "4:5 card"]]),
-    seg("Look", "theme", [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]]),
-  ].join("");
+  const controls = () => {
+    const sizes = [["tv", say("tv")], ["tablet", say("tablet")], ["tablet-tall", say("tabletTall")], ["phone", say("phoneSize")], ["square", say("squareCard")], ["portrait", say("tallCard")]];
+    $("medal-controls").innerHTML = [
+      seg(say("sport"), "sport", [["all", say("both")], ...MEDAL_SPORTS.map((s) => [s, say(s)])]),
+      seg(say("weightClass"), "cat", [["all", say("all")], ...MEDAL_SPORTS.flatMap((s) => MEDAL_CATEGORIES[s].map((c) => [c, `${say(s)} ${c}`, ` data-cat-of="${s}"`]))]),
+      seg(say("gamesRow"), "games", [["all", say("allTime")], ...MEDAL_GAMES.map((g) => [String(g), String(g)])]),
+      seg(say("rankBy"), "sort", [["gold", say("goldFirst")], ["total", say("totalMedals")]]),
+      seg(say("rows"), "top", [["all", say("allThatFit")], ["10", say("top10")], ["5", say("top5")]]),
+      seg(say("size"), "size", sizes),
+      seg(say("look"), "theme", [["auto", say("auto")], ["light", say("light")], ["dark", say("dark")]]),
+    ].join("");
+  };
+  controls();
   $("medal-controls").addEventListener("click", (event) => {
     const b = event.target.closest("button");
     if (!b?.dataset.mkey) return;
@@ -56,5 +62,6 @@ export function initMedals({ T, flags, lang, params, $ }) {
   });
   /** Draws again only if the language changed since the last drawing: the other controls of the page do not touch this section. */
   const refresh = () => { if (drawnIn !== lang()) draw(); };
-  return { draw, refresh, address };
+  const rebuild = () => { controls(); draw(); };
+  return { draw, refresh, rebuild, address };
 }

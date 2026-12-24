@@ -17,12 +17,13 @@ export function drawOptions(state) {
   const out = { size: state.size, look: state.look, theme: state.theme, layout: state.layout };
   if (state.background !== "none") out.background = state.background;
   if (state.look === "road") out.seeds = true;
+  if (state.locale) out.locale = state.locale;
   return out;
 }
 
 /** A tournament played out by a fixed rule: the result of a tie follows the last character of its id, so the page and the code agree. `T` is the package. */
-export function tournament(T, count) {
-  const teams = Array.from({ length: count }, (_, i) => ({ id: `T${i + 1}`, name: `Team ${i + 1}` }));
+export function tournament(T, count, locale) {
+  const teams = Array.from({ length: count }, (_, i) => ({ id: `T${i + 1}`, name: locale === "ja" ? `チーム ${i + 1}` : `Team ${i + 1}` }));
   const results = {};
   const withResults = (list) => list.map((m) => (results[m.id] ? { ...m, score: results[m.id] } : m));
   let matchups = T.singleElimination(teams).matchups;
@@ -124,6 +125,7 @@ export function frameQuery(state) {
   return new URLSearchParams({
     look: state.look, theme: state.theme, size: state.size,
     teams: state.teams, layout: state.layout, background: state.background,
+    ...(state.locale && { locale: state.locale }),
   }).toString();
 }
 

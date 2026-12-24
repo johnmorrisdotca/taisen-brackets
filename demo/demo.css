@@ -109,3 +109,10 @@ header .intro { flex: 1 1 0; }
 @media (max-width: 899px) { header .intro { flex-basis: 100%; min-height: 3.75rem; } }
 @media (max-width: 420px) { header .intro { min-height: 5.25rem; } }
 @media (max-width: 359px) { header nav { gap: 6px 2px; } header nav a { padding: 0; min-width: 0; font-size: .8rem; } }
+/* The page's name and its Home button stand clear of what is under them. */
+kazoku-page-header { display: block; margin-bottom: 12px; }
+/* The builder: the choices beside the bracket on a desk, above it on a phone. */
+.builder { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.builder kazoku-embed-panel { display: block; padding: 12px; --kazoku-preview-width: 380px; }
+.builder .note { padding: 12px; }
+@media (min-width: 900px) { .builder { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); } }

@@ -62,3 +62,14 @@ test("nothing the builder had before the shared panel is gone: the six rows, The
   await expect(page).toHaveURL(/embed=iframe/);
   await expect(panel.locator('[part="preview"] iframe')).toHaveAttribute("src", /^embed\.html\?look=road/);
 });
+
+test("with Japanese chosen, the builder and the playground say their controls in Japanese", async ({ page }) => {
+  await page.goto("/builder.html?lang=ja");
+  await page.waitForSelector('body[data-ready="true"]');
+  await expect(page.locator('[data-choice="size"] button')).toHaveText(["横長", "正方形", "カード", "スマホ"]);
+  await expect(page.locator('#embed-panel [role="tab"]').first()).toHaveText("コード");
+  await expect(page.locator('#embed-panel [part="code"]')).toContainText('"locale": "ja"');
+  await page.goto("/?lang=ja");
+  await expect(page.locator("#board-h")).toHaveText(/柔道/);
+  await expect(page.locator('#sport button[data-value="judo"]')).toHaveText("柔道");
+});
