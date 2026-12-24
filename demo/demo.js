@@ -8,6 +8,7 @@ import { ROAD_CARDS } from "./road-data.js";
 import { initRankings } from "./rankings.js";
 import { initMedals } from "./medals.js";
 import { initBoards } from "./boards.js";
+import { BACKGROUND_JA, EXAMPLE_JA, fillWords, LAYOUT_WORDS, pageLang, SPORT_JA, sample, say } from "./words.js";
 
 const ALL = examples(T);
 const $ = (id) => document.getElementById(id);
@@ -16,7 +17,11 @@ const TOGGLES = ["scores", "seeds", "champion", "third", "labels", "trophy", "pa
 const GROUPS = ["size", "theme", "shape", "look", "view", "estyle", "layout"];
 /** The layouts that show the seeds unless asked not to, and the names the buttons carry. */
 const SEEDED = ["rows", "update", "series", "columns", "picture"];
-const LAYOUT_NAMES = { tree: "Tree", rows: "Rows", shields: "Shields", update: "Update", columns: "Columns", playin: "Play-in", series: "Series", groups: "Groups", picture: "Picture" };
+const layoutName = (layout) => LAYOUT_WORDS[pageLang()][layout];
+const sportName = (sport) => (pageLang() === "ja" ? SPORT_JA[sport.key] : sport.label);
+/** An example's button or note in the page's language. */
+const exampleWord = (example, key) => (pageLang() === "ja" ? (EXAMPLE_JA[example.key]?.[key] ?? example[key]) : example[key]);
+const presetName = (name) => (pageLang() === "ja" ? BACKGROUND_JA[name] : name);
 /** The examples whose tournament has no road to the final to draw. */
 const NO_ROAD = new Set(["cupGroups", "softballGroups", "nba2024playin", "judo66"]);
 /** The background each example opens with: the playing surface of its sport where there is one, else a poster background that suits it. "plain" is the look's flat colour. */
@@ -35,7 +40,7 @@ const keep = (code) => { try { localStorage.setItem(LANG_KEY, code); } catch { /
 const params = new URLSearchParams(location.search);
 const first = ALL.find((e) => e.key === params.get("ex")) ?? ALL.find((e) => e.key === "wc2022") ?? ALL[0];
 const own = (example) => ({ theme: example.theme ?? "auto", labels: example.options.roundLabels !== false, seeds: example.key === "nhl2024" || SEEDED.includes(example.layouts[0]), layout: example.layouts[0] });
-const lang = [params.get("lang"), kept()].find((code) => T.LOCALE_CODES.includes(code)) ?? "en";
+const lang = [params.get("lang"), kept()].find((code) => T.LOCALE_CODES.includes(code)) ?? pageLang();
 const state = { ex: first.key, lang, ...DEFAULTS, ...own(first) };
 for (const key of GROUPS) if (params.has(key)) state[key] = params.get(key);
 for (const key of TOGGLES) if (params.has(key)) state[key] = params.get(key) === "1";
@@ -53,21 +58,22 @@ const current = () => ALL.find((e) => e.key === state.ex);
 const sizeNow = () => (state.size === "auto" ? (narrow.matches ? "phone" : state.layout === "series" ? "card" : "wide") : state.size);
 
 /** The names of countries in the chosen language, from Intl.DisplayNames by the ISO code a team carries: no list is written. Clubs have no code and keep their names. */
-const teamName = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
+const teamName = (team, locale) => (team.region ? T.countryName(team.region, locale) : locale === "ja" && /^Team \d+$/.test(team.name) ? `チーム${team.name.slice(5)}` : undefined);
 /** Round flags by country code: Hata's, made once by `pnpm flags` and loaded with the page. A drawing is a pure function of its options, so the renderer is a plain lookup. */
 const flags = (code) => FLAGS[code];
 /** Where a tie's box links to in the demo. */
 const hrefOf = (tie) => `#tie-${tie.id}`;
 
 /** The title a language gives an example: its own for the World Cups, and a name that needs none (NHL 2024) for the leagues. */
-const titleOf = (example) => example.titles?.[state.lang] ?? (state.lang === "en" || !example.neutral ? example.options.title : example.neutral);
+const titleOf = (example) => example.titles?.[state.lang] ?? (state.lang === "ja" ? EXAMPLE_JA[example.key]?.title : undefined) ?? (state.lang === "en" || !example.neutral ? example.options.title : example.neutral);
+const subtitleOf = (example) => example.subtitles?.[state.lang] ?? (state.lang === "ja" ? EXAMPLE_JA[example.key]?.subtitle : undefined) ?? example.options.subtitle;
 
 /** The options for the bracket: the example's own, then what the controls say. */
 function optionsFor(example, size) {
   const options = { ...example.options, size, locale: state.lang, teamName, flags, look: state.look };
   const title = titleOf(example);
   if (title !== undefined) options.title = title;
-  const subtitle = example.subtitles?.[state.lang];
+  const subtitle = subtitleOf(example);
   if (subtitle) options.subtitle = subtitle;
   if (state.theme !== "auto" || !example.theme) options.theme = state.theme;
   if (state.shape !== "auto") options.shape = state.shape;
@@ -141,12 +147,12 @@ function syncPlay() {
   const on = playable();
   $("playbar").hidden = !on;
   if (!on) return;
-  $("play").textContent = play.on ? "Pause" : "Play";
+  $("play").textContent = say(play.on ? "pause" : "play");
   $("stage").dataset.playing = String(play.on);
   $("play").setAttribute("aria-pressed", String(play.on));
   $("game").max = String(play.total);
   $("game").value = String(play.k);
-  $("game-out").textContent = `${play.k} of ${play.total}`;
+  $("game-out").textContent = say("gameOf", { k: play.k, n: play.total });
 }
 /** While it plays the address says nothing about it (a reload starts the games again); paused, it names the game. */
 function playParams() {
@@ -234,7 +240,8 @@ function draw() {
   stage.dataset.size = size;
   stage.dataset.lang = state.lang;
   stage.dataset.view = state.view;
-  $("note").textContent = road ? `The road to the final, drawn from the same tournament as the bracket: the two sides of the final, the ties each played on the way, and the score between their flags. ${example.note}` : `${example.note}${playable() ? " Hover over the bracket to watch the games come in (tap it on a phone)." : ""}`;
+  const between = pageLang() === "ja" ? "" : " ";
+  $("note").textContent = road ? `${say("roadNote")}${between}${exampleWord(example, "note")}` : `${exampleWord(example, "note")}${playable() ? `${between}${say("hover")}` : ""}`;
   $("table").innerHTML = road ? chart.table() : T.bracketTable(example.data, { roundNames: options.roundNames, locale: state.lang, teamName });
   const shown = { ...options };
   delete shown.teamName;
@@ -258,7 +265,7 @@ function draw() {
   for (const id of ["shape-row"]) $(id).hidden = road || state.layout !== "tree";
   $("show-row").hidden = road || planned;
   $("layout-row").hidden = road || example.layouts.length < 2;
-  $("layout").innerHTML = example.layouts.map((l) => `<button type="button" data-value="${l}" aria-pressed="${l === state.layout}">${LAYOUT_NAMES[l]}</button>`).join("");
+  $("layout").innerHTML = example.layouts.map((l) => `<button type="button" data-value="${l}" aria-pressed="${l === state.layout}">${layoutName(l)}</button>`).join("");
   $("headers-chip").hidden = !example.layouts.some((l) => l !== "groups" && l !== "playin") || planned;
   $("at-chip").hidden = state.layout !== "columns";
   $("view").parentElement.hidden = NO_ROAD.has(example.key);
@@ -266,7 +273,7 @@ function draw() {
   for (const b of document.querySelectorAll("[data-toggle]")) b.setAttribute("aria-pressed", String(state[b.dataset.toggle]));
   for (const b of $("sport").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.value === sport.key));
   const siblings = ALL.filter((e) => e.sport === example.sport);
-  $("example").innerHTML = siblings.map((e) => `<button type="button" data-value="${e.key}" aria-pressed="${e.key === example.key}">${e.label}</button>`).join("");
+  $("example").innerHTML = siblings.map((e) => `<button type="button" data-value="${e.key}" aria-pressed="${e.key === example.key}">${exampleWord(e, "label")}</button>`).join("");
   $("example-row").hidden = siblings.length < 2;
   for (const b of $("gallery").querySelectorAll("button")) b.setAttribute("aria-current", String(b.dataset.value === state.ex));
   syncBackground();
@@ -309,8 +316,8 @@ function choose(key) {
 function gallery() {
   $("gallery").innerHTML = ALL.map((e) => {
     const emblem = emblemOf(e);
-    const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), ...(e.layouts[0] !== "tree" && { layout: e.layouts[0] }), look: "road", flags, size: "wide", id: `g-${e.key}`, locale: state.lang, teamName, title: titleOf(e), subtitle: e.subtitles?.[state.lang] ?? e.options.subtitle, background: bgKey(e), seeds: e.key === "nhl2024" });
-    return `<li><button type="button" data-value="${e.key}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${SPORTS.find((s) => s.key === e.sport).label}: ${e.label}</b></button></li>`;
+    const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), ...(e.layouts[0] !== "tree" && { layout: e.layouts[0] }), look: "road", flags, size: "wide", id: `g-${e.key}`, locale: state.lang, teamName, title: titleOf(e), subtitle: subtitleOf(e), background: bgKey(e), seeds: e.key === "nhl2024" });
+    return `<li><button type="button" data-value="${e.key}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${sportName(SPORTS.find((s) => s.key === e.sport))}: ${exampleWord(e, "label")}</b></button></li>`;
   }).join("");
 }
 
@@ -320,8 +327,8 @@ function layoutGallery() {
   $("layout-gallery").innerHTML = LAYOUT_TILES.map(([key, layout, bg]) => {
     const e = ALL.find((x) => x.key === key);
     const emblem = emblemOf(e);
-    const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), layout, look: "road", flags, size: layout === "series" ? "card" : "wide", id: `l-${key}-${layout}`, locale: state.lang, teamName, title: titleOf(e), subtitle: e.subtitles?.[state.lang] ?? e.options.subtitle, background: bg, seeds: SEEDED.includes(layout) || key === "nhl2024" });
-    return `<li><button type="button" data-value="${key}" data-layout="${layout}" data-bg="${bg}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${LAYOUT_NAMES[layout]}: ${SPORTS.find((s) => s.key === e.sport).label} ${e.label}</b></button></li>`;
+    const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), layout, look: "road", flags, size: layout === "series" ? "card" : "wide", id: `l-${key}-${layout}`, locale: state.lang, teamName, title: titleOf(e), subtitle: subtitleOf(e), background: bg, seeds: SEEDED.includes(layout) || key === "nhl2024" });
+    return `<li><button type="button" data-value="${key}" data-layout="${layout}" data-bg="${bg}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${layoutName(layout)}: ${sportName(SPORTS.find((s) => s.key === e.sport))} ${exampleWord(e, "label")}</b></button></li>`;
   }).join("");
 }
 $("layout-gallery").addEventListener("click", (event) => {
@@ -340,7 +347,7 @@ function roadCards() {
   const common = { locale: state.lang, teamName, flags };
   $("road-cards").innerHTML = ROAD_CARDS.map((card) => {
     const example = ALL.find((e) => e.key === card.example);
-    const chart = T.roadToFinal(example.data, { ...common, size: card.size, background: card.background, endnote: card.endnote, ...(card.theme && { theme: card.theme }), title: titleOf(example), ...(example.options.roundNames && { roundNames: example.options.roundNames }), id: `road-${card.key}` });
+    const chart = T.roadToFinal(example.data, { ...common, size: card.size, background: card.background, endnote: sample(card.endnote), ...(card.theme && { theme: card.theme }), title: titleOf(example), ...(example.options.roundNames && { roundNames: example.options.roundNames }), id: `road-${card.key}` });
     return `<figure data-road="${card.key}">${chart.draw()}<div class="table-wrap" data-testid="road-table-${card.key}">${chart.table()}</div></figure>`;
   }).join("");
 }
@@ -370,7 +377,8 @@ $("viewtabs").addEventListener("keydown", (event) => {
   showTab(next.dataset.tab);
 });
 
-$("sport").innerHTML = SPORTS.map((s) => `<button type="button" data-value="${s.key}">${s.label}</button>`).join("");
+const sportButtons = () => { $("sport").innerHTML = SPORTS.map((s) => `<button type="button" data-value="${s.key}">${sportName(s)}</button>`).join(""); };
+sportButtons();
 $("sport").addEventListener("click", (event) => { const b = event.target.closest("button"); if (b) choose(ALL.find((e) => e.sport === b.dataset.value).key); });
 $("example").addEventListener("click", (event) => { const b = event.target.closest("button"); if (b) choose(b.dataset.value); });
 for (const group of GROUPS) {
@@ -413,7 +421,7 @@ function swatches() {
     return `<svg viewBox="0 0 96 56" aria-hidden="true" focusable="false"><defs>${made.defs}</defs><rect width="96" height="56" fill="${made.ink.base}"/>${made.body}</svg>`;
   };
   const plain = (value, label) => `<button type="button" class="swatch swatch-text" data-value="${value}"><span>${label}</span></button>`;
-  $("bg").innerHTML = [plain("auto", "Own"), plain("plain", "Plain"), ...T.BACKGROUND_PRESETS.map((name) => `<button type="button" class="swatch" data-value="${name}" aria-label="${name}">${thumb(name)}<span>${name}</span></button>`), plain("custom", "Custom"), plain("image", "Image")].join("");
+  $("bg").innerHTML = [plain("auto", say("own")), plain("plain", say("plain")), ...T.BACKGROUND_PRESETS.map((name) => `<button type="button" class="swatch" data-value="${name}" aria-label="${presetName(name)}">${thumb(name)}<span>${presetName(name)}</span></button>`), plain("custom", say("customBg")), plain("image", say("imageBg"))].join("");
 }
 
 /** The picker follows the state: which button is pressed, which extra controls show, and the pictures in the look's variant. */
@@ -424,8 +432,9 @@ function syncBackground() {
   $("bg-image").hidden = state.bg !== "image";
 }
 
+const presetOptions = () => { $("bg-preset").innerHTML = T.BACKGROUND_PRESETS.map((name) => `<option value="${name}">${presetName(name)}</option>`).join(""); };
 function customControls() {
-  $("bg-preset").innerHTML = T.BACKGROUND_PRESETS.map((name) => `<option value="${name}">${name}</option>`).join("");
+  presetOptions();
   const sync = () => {
     $("bg-preset").value = custom.preset;
     custom.colors.forEach((c, i) => { $(`bg-c${i}`).value = c; });
@@ -446,9 +455,9 @@ function customControls() {
     const file = $("bg-file").files?.[0];
     if (!file) return;
     $("bg-file-note").textContent = "";
-    if (!file.type.startsWith("image/") || file.size > 6_000_000) { $("bg-file-note").textContent = "Choose an image of 6 MB or less."; return; }
+    if (!file.type.startsWith("image/") || file.size > 6_000_000) { $("bg-file-note").textContent = say("bgPick"); return; }
     const reader = new FileReader();
-    reader.addEventListener("load", () => { picture.src = String(reader.result); $("bg-file-note").textContent = `${file.name}, read here and not uploaded.`; draw(); });
+    reader.addEventListener("load", () => { picture.src = String(reader.result); $("bg-file-note").textContent = say("bgRead", { name: file.name }); draw(); });
     reader.readAsDataURL(file);
   });
 }
@@ -465,8 +474,8 @@ function backgroundGallery() {
   $("bg-gallery").innerHTML = T.BACKGROUND_PRESETS.map((name) => {
     const e = ALL.find((x) => x.key === BG_SPORTS[name]);
     const emblem = emblemOf(e);
-    const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), look: "road", flags, size: "wide", id: `bg-${name}`, locale: state.lang, teamName, title: titleOf(e), subtitle: e.subtitles?.[state.lang] ?? e.options.subtitle, background: name, seeds: e.key === "nhl2024" });
-    return `<li><button type="button" data-value="${name}" data-example="${e.key}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${name}: ${SPORTS.find((s) => s.key === e.sport).label}</b></button></li>`;
+    const svg = T.drawBracket(e.data, { ...e.options, ...(emblem && { emblems: renderEmblem, trophy: emblem }), look: "road", flags, size: "wide", id: `bg-${name}`, locale: state.lang, teamName, title: titleOf(e), subtitle: subtitleOf(e), background: name, seeds: e.key === "nhl2024" });
+    return `<li><button type="button" data-value="${name}" data-example="${e.key}"><span class="shot" aria-hidden="true">${svg.replace(' role="img"', "")}</span><b>${presetName(name)}: ${sportName(SPORTS.find((s) => s.key === e.sport))}</b></button></li>`;
   }).join("");
 }
 let bgBuilt = false;
@@ -490,7 +499,7 @@ const BOARD_DEFAULTS = { style: "board", size: "tv", theme: "auto", swap: false,
 const board = { ...BOARD_DEFAULTS, w: [...BOARD_DEFAULTS.w], b: [...BOARD_DEFAULTS.b], osa: { ...BOARD_DEFAULTS.osa } };
 let boardReady = false;
 const BOARD_LIMITS = [1, 2, 20, 3];
-const BOARD_NAMES = ["Ippon", "Waza-ari", "Yuko", "Shido"];
+const BOARD_NAMES = ["ippon", "wazaAri", "yuko", "shido"];
 const ints = (text, n) => { const a = String(text ?? "").split(",").map(Number); return a.length === n && a.every((x, i) => Number.isInteger(x) && x >= 0 && x <= BOARD_LIMITS[i]) ? a : null; };
 for (const key of ["style", "size", "theme"]) if (params.has(`b${key}`)) board[key] = params.get(`b${key}`);
 if (!["board", "flip"].includes(board.style)) board.style = BOARD_DEFAULTS.style;
@@ -525,21 +534,21 @@ function boardContest() {
     sides: [sideOfList(board.w), sideOfList(board.b)],
     clock: board.clock, goldenScore: board.gs, finished: board.fin,
     ...(board.osa ? { osaekomi: board.osa } : {}),
-    weight: T.judoCategoryLabel({ sex: "men", weight: "-66" }, state.lang), round: T.roundName(2), mat: 1, contest: "G-24",
+    weight: T.judoCategoryLabel({ sex: "men", weight: "-66" }, state.lang), round: T.voiceOf({ locale: state.lang }).round(T.roundName(2)), mat: 1, contest: "G-24",
   };
 }
 const boardOptions = () => ({ size: board.size, style: board.style, theme: board.theme, swap: board.swap, flags, locale: state.lang });
 function boardControls() {
   const seg = (id, label, key, values) => `<div class="fam-row"><span class="fam-label">${label}</span><div class="fam-seg" role="group" aria-label="${label}" id="${id}">${values.map(([v, t]) => `<button type="button" data-value="${v}" data-key="${key}" aria-pressed="${board[key] === v}">${t}</button>`).join("")}</div></div>`;
-  const counters = (list, side, title) => `<div class="fam-row"><span class="fam-label">${title}</span><div class="counters" id="board-${side}">${BOARD_NAMES.map((n, i) => `<span class="counter" data-side="${side}" data-i="${i}"><span class="name">${n}</span>${i === 0 ? `<button type="button" data-step="1" aria-pressed="${list[0] === 1}" aria-label="${title}: ippon on or off">${list[0] ? "On" : "Off"}</button>` : `<button type="button" data-step="-1" aria-label="${title}: fewer ${n.toLowerCase()}">−</button><output aria-live="polite">${list[i]}</output><button type="button" data-step="1" aria-label="${title}: more ${n.toLowerCase()}">+</button>`}</span>`).join("")}</div></div>`;
+  const counters = (list, side, title) => `<div class="fam-row"><span class="fam-label">${title}</span><div class="counters" id="board-${side}">${BOARD_NAMES.map((n, i) => `<span class="counter" data-side="${side}" data-i="${i}"><span class="name">${say(n)}</span>${i === 0 ? `<button type="button" data-step="1" aria-pressed="${list[0] === 1}" aria-label="${say("ipponToggle", { side: title })}">${say(list[0] ? "on" : "off")}</button>` : `<button type="button" data-step="-1" aria-label="${say("fewer", { side: title, what: say(n).toLowerCase() })}">−</button><output aria-live="polite">${list[i]}</output><button type="button" data-step="1" aria-label="${say("more", { side: title, what: say(n).toLowerCase() })}">+</button>`}</span>`).join("")}</div></div>`;
   $("board-controls").innerHTML = [
-    seg("board-style", "Style", "style", [["board", "Board"], ["flip", "Flip cards"]]),
-    seg("board-size", "Size", "size", [["tv", "TV"], ["tablet", "Tablet"], ["tablet-tall", "Tablet, upright"]]),
-    seg("board-theme", "Look", "theme", [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]]),
-    counters(board.w, "w", "White"),
-    counters(board.b, "b", "Blue"),
-    `<div class="fam-row"><span class="fam-label">Clock</span><div class="counters"><label class="board-field">Time <input type="text" id="board-clock" inputmode="numeric" value="${board.clock}" aria-describedby="board-note" /></label><label class="board-field">Osaekomi <select id="board-osa-side"><option value="none">none</option><option value="0">white holds</option><option value="1">blue holds</option></select></label><label class="board-field">Seconds <input type="range" id="board-osa-sec" min="0" max="20" step="1" /></label></div></div>`,
-    `<div class="fam-row"><span class="fam-label">Show</span><div class="fam-actions"><button type="button" class="fam-chip" data-bflag="gs" aria-pressed="${board.gs}">Golden score</button><button type="button" class="fam-chip" data-bflag="fin" aria-pressed="${board.fin}">Contest finished</button><button type="button" class="fam-chip" data-bflag="swap" aria-pressed="${board.swap}">Blue first</button></div></div>`,
+    seg("board-style", say("style"), "style", [["board", say("boardStyleBoard")], ["flip", say("flipCards")]]),
+    seg("board-size", say("size"), "size", deviceSizes()),
+    seg("board-theme", say("look"), "theme", looks()),
+    counters(board.w, "w", say("white")),
+    counters(board.b, "b", say("blue")),
+    `<div class="fam-row"><span class="fam-label">${say("clock")}</span><div class="counters"><label class="board-field">${say("time")} <input type="text" id="board-clock" inputmode="numeric" value="${board.clock}" aria-describedby="board-note" /></label><label class="board-field">${say("osaekomi")} <select id="board-osa-side"><option value="none">${say("osaNone")}</option><option value="0">${say("osaWhite")}</option><option value="1">${say("osaBlue")}</option></select></label><label class="board-field">${say("seconds")} <input type="range" id="board-osa-sec" min="0" max="20" step="1" /></label></div></div>`,
+    `<div class="fam-row"><span class="fam-label">${say("show")}</span><div class="fam-actions"><button type="button" class="fam-chip" data-bflag="gs" aria-pressed="${board.gs}">${say("goldenScore")}</button><button type="button" class="fam-chip" data-bflag="fin" aria-pressed="${board.fin}">${say("finished")}</button><button type="button" class="fam-chip" data-bflag="swap" aria-pressed="${board.swap}">${say("blueFirst")}</button></div></div>`,
   ].join("");
 }
 function drawBoard() {
@@ -549,7 +558,7 @@ function drawBoard() {
     svg = T.judoScoreboard(boardContest(), boardOptions());
     $("board-note").textContent = "";
   } catch (error) {
-    $("board-note").textContent = `That state cannot happen in judo: ${error.message.replace(/^taisen-brackets: /, "")}`;
+    $("board-note").textContent = say("impossible", { reason: error.message.replace(/^taisen-brackets: /, "") });
     return;
   }
   stage.innerHTML = svg;
@@ -558,7 +567,7 @@ function drawBoard() {
   for (const b of $("board-controls").querySelectorAll("[data-bflag]")) b.setAttribute("aria-pressed", String(board[b.dataset.bflag]));
   for (const side of ["w", "b"]) for (const c of $(`board-${side}`).querySelectorAll(".counter")) {
     const i = Number(c.dataset.i), list = board[side];
-    if (i === 0) { const btn = c.querySelector("button"); btn.textContent = list[0] ? "On" : "Off"; btn.setAttribute("aria-pressed", String(list[0] === 1)); } else c.querySelector("output").textContent = String(list[i]);
+    if (i === 0) { const btn = c.querySelector("button"); btn.textContent = say(list[0] ? "on" : "off"); btn.setAttribute("aria-pressed", String(list[0] === 1)); } else c.querySelector("output").textContent = String(list[i]);
   }
   $("board-osa-side").value = board.osa ? String(board.osa.side) : "none";
   $("board-osa-sec").value = String(board.osa?.seconds ?? 0);
@@ -588,9 +597,16 @@ function boardEvents() {
     }
     drawBoard();
   });
-  $("board-clock").addEventListener("input", () => { const v = $("board-clock").value.trim(); if (/^\d{1,2}:[0-5]\d$/.test(v)) { board.clock = v; drawBoard(); } });
-  $("board-osa-side").addEventListener("change", () => { const v = $("board-osa-side").value; board.osa = v === "none" ? null : { side: Number(v), seconds: board.osa?.seconds ?? 8 }; drawBoard(); });
-  $("board-osa-sec").addEventListener("input", () => { if (board.osa) { board.osa = { ...board.osa, seconds: Number($("board-osa-sec").value) }; drawBoard(); } });
+  // The controls are written again when the language changes, so their events are heard on the box around them.
+  $("board-controls").addEventListener("input", ({ target }) => {
+    if (target.id === "board-clock" && /^\d{1,2}:[0-5]\d$/.test(target.value.trim())) { board.clock = target.value.trim(); drawBoard(); }
+    if (target.id === "board-osa-sec" && board.osa) { board.osa = { ...board.osa, seconds: Number(target.value) }; drawBoard(); }
+  });
+  $("board-controls").addEventListener("change", ({ target }) => {
+    if (target.id !== "board-osa-side") return;
+    board.osa = target.value === "none" ? null : { side: Number(target.value), seconds: board.osa?.seconds ?? 8 };
+    drawBoard();
+  });
 }
 
 // ---- The contest card and the mat queue board: the state (which screen, how many mats) is in the address.
@@ -617,7 +633,7 @@ const queueMat = (m, n) => ({ mat: m, contests: Array.from({ length: 8 }, (_, i)
 function drawQueue() {
   const mats = Array.from({ length: queue.mats }, (_, i) => queueMat(i + 1, queue.mats));
   const options = { size: queue.size, theme: queue.theme, swap: queue.swap, flags, locale: state.lang };
-  const card = { white: SAMPLE[0], blue: SAMPLE[1], weight: T.judoCategoryLabel({ sex: "men", weight: "-66" }, state.lang), round: T.roundName(2), mat: 1, contest: "G-1" };
+  const card = { white: SAMPLE[0], blue: SAMPLE[1], weight: T.judoCategoryLabel({ sex: "men", weight: "-66" }, state.lang), round: T.voiceOf({ locale: state.lang }).round(T.roundName(2)), mat: 1, contest: "G-1" };
   $("queue-stage").innerHTML = queue.view === "card" ? T.judoContestCard(card, options) : T.judoMatQueue(mats, options);
   $("queue-stage").dataset.size = queue.size;
   for (const b of $("queue-controls").querySelectorAll("[data-qkey]")) b.setAttribute("aria-pressed", String(String(queue[b.dataset.qkey]) === b.dataset.value));
@@ -634,12 +650,14 @@ function drawQueue() {
 function queueControls() {
   const seg = (label, key, values) => `<div class="fam-row"><span class="fam-label">${label}</span><div class="fam-seg" role="group" aria-label="${label}">${values.map(([v, t]) => `<button type="button" data-qkey="${key}" data-value="${v}" aria-pressed="${String(queue[key]) === String(v)}">${t}</button>`).join("")}</div></div>`;
   $("queue-controls").innerHTML = [
-    seg("Screen", "view", [["queue", "Mat queue"], ["card", "Contest card"]]),
-    `<div id="queue-mats-row">${seg("Mats", "mats", [1, 2, 3, 4, 5, 6].map((n) => [n, String(n)]))}</div>`,
-    seg("Size", "size", [["tv", "TV"], ["tablet", "Tablet"], ["tablet-tall", "Tablet, upright"]]),
-    seg("Look", "theme", [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]]),
-    `<div class="fam-row"><span class="fam-label">Show</span><div class="fam-actions"><button type="button" class="fam-chip" data-qflag="swap" aria-pressed="${queue.swap}">Blue first</button></div></div>`,
+    seg(say("screen"), "view", [["queue", say("matQueue")], ["card", say("contestCard")]]),
+    `<div id="queue-mats-row">${seg(say("mats"), "mats", [1, 2, 3, 4, 5, 6].map((n) => [n, String(n)]))}</div>`,
+    seg(say("size"), "size", deviceSizes()),
+    seg(say("look"), "theme", looks()),
+    `<div class="fam-row"><span class="fam-label">${say("show")}</span><div class="fam-actions"><button type="button" class="fam-chip" data-qflag="swap" aria-pressed="${queue.swap}">${say("blueFirst")}</button></div></div>`,
   ].join("");
+}
+function queueEvents() {
   $("queue-controls").addEventListener("click", (event) => {
     const b = event.target.closest("button");
     if (!b) return;
@@ -681,12 +699,14 @@ function drawRoad() {
 function roadControls() {
   const seg = (label, key, values) => `<div class="fam-row"><span class="fam-label">${label}</span><div class="fam-seg" role="group" aria-label="${label}">${values.map(([v, t]) => `<button type="button" data-rkey="${key}" data-value="${v}" aria-pressed="${roadState[key] === v}">${t}</button>`).join("")}</div></div>`;
   $("judoroad-controls").innerHTML = [
-    `<div class="fam-row"><span class="fam-label">Athlete</span><label class="board-field"><select id="road-athlete" aria-label="Athlete">${JUDO_DATA().teams.map((t) => `<option value="${t.id}">${t.seed}. ${t.name} (${t.code})</option>`).join("")}</select></label></div>`,
-    seg("Size", "size", [["tv", "TV"], ["tablet", "Tablet"], ["tablet-tall", "Tablet, upright"]]),
-    seg("Look", "theme", [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]]),
-    seg("Block", "side", [["blue", "Blue"], ["white", "White"]]),
-    seg("Order", "order", [["latest", "Latest first"], ["first", "Oldest first"]]),
+    `<div class="fam-row"><span class="fam-label">${say("athlete")}</span><label class="board-field"><select id="road-athlete" aria-label="${say("athlete")}">${JUDO_DATA().teams.map((t) => `<option value="${t.id}">${t.seed}. ${t.name} (${t.code})</option>`).join("")}</select></label></div>`,
+    seg(say("size"), "size", deviceSizes()),
+    seg(say("look"), "theme", looks()),
+    seg(say("block"), "side", [["blue", say("blue")], ["white", say("white")]]),
+    seg(say("order"), "order", [["latest", say("latestFirst")], ["first", say("oldestFirst")]]),
   ].join("");
+}
+function roadEvents() {
   $("judoroad-controls").addEventListener("click", (event) => {
     const b = event.target.closest("button");
     if (!b?.dataset.rkey) return;
@@ -698,6 +718,33 @@ function roadControls() {
   });
 }
 
+const deviceSizes = () => [["tv", say("tv")], ["tablet", say("tablet")], ["tablet-tall", say("tabletTall")]];
+const looks = () => [["auto", say("auto")], ["light", say("light")], ["dark", say("dark")]];
+
+// The header's language is the page's words; the drawings change with it, and can then be set to another of their own.
+document.addEventListener("kazoku-languagechange", ({ detail }) => {
+  state.lang = detail.lang;
+  keep(state.lang);
+  fillWords();
+  sportButtons();
+  swatchTheme = null;
+  presetOptions();
+  $("bg-preset").value = custom.preset;
+  $("bg-file-note").textContent = "";
+  gallery();
+  layoutGallery();
+  roadCards();
+  if (bgBuilt) backgroundGallery();
+  boardControls();
+  queueControls();
+  roadControls();
+  rankings.rebuild();
+  medals.rebuild();
+  boards.rebuild();
+  draw();
+});
+
+fillWords();
 swatches();
 customControls();
 gallery();
@@ -709,8 +756,10 @@ boardEvents();
 boardReady = true;
 drawBoard();
 queueControls();
+queueEvents();
 drawQueue();
 roadControls();
+roadEvents();
 drawRoad();
 rankings.draw();
 medals.draw();

@@ -1,6 +1,7 @@
 // The ranking lists section of the demo: a made-up provincial feed (demo/data/ranking-sample.js) drawn by `rankingList`. The state (which list, style, size, look, movement, columns, page) is in the address,
 // under keys that start with `k`, and nowhere else.
 import { RANKING_SAMPLE } from "./data/ranking-sample.js";
+import { pageLang, sample, say } from "./words.js";
 
 const DEFAULTS = { view: "list", list: "u18-men-60", style: "podium", size: "tv", theme: "auto", move: "arrow", cols: "auto", name: "surname-first", rank: "plain", rows: "all", page: "0", sort: "entry", meet: "all" };
 const KEYS = Object.keys(DEFAULTS);
@@ -22,7 +23,7 @@ export function initRankings({ T, flags, lang, params, $ }) {
   const date = () => new Intl.DateTimeFormat(lang(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 9, 1)));
   const source = () => {
     const l = RANKING_SAMPLE.lists[state.list];
-    return { category: T.rankingCategoryLabel(l.category, lang()), date: date(), source: RANKING_SAMPLE.source, entries: l.entries };
+    return { category: T.rankingCategoryLabel(l.category, lang()), date: date(), source: sample(RANKING_SAMPLE.source), entries: l.entries };
   };
   const options = () => {
     const per = PER_PAGE[state.rows];
@@ -34,12 +35,12 @@ export function initRankings({ T, flags, lang, params, $ }) {
     };
   };
 
-  const numbersSource = () => ({ date: date(), source: RANKING_SAMPLE.source, cards: RANKING_SAMPLE.numberOnes });
+  const numbersSource = () => ({ date: date(), source: sample(RANKING_SAMPLE.source), cards: RANKING_SAMPLE.numberOnes });
   const numbersOptions = () => ({ size: state.size, theme: state.theme, nameStyle: state.name, locale: lang(), flags });
-  const entriesSource = () => ({ category: T.rankingCategoryLabel({ sex: "men", weight: "-66" }, lang()), date: RANKING_SAMPLE.entryList.event, source: RANKING_SAMPLE.source, entries: RANKING_SAMPLE.entryList.entries });
+  const entriesSource = () => ({ category: T.rankingCategoryLabel({ sex: "men", weight: "-66" }, lang()), date: sample(RANKING_SAMPLE.entryList.event), source: sample(RANKING_SAMPLE.source), entries: RANKING_SAMPLE.entryList.entries });
   const entriesOptions = () => ({ size: state.size, theme: state.theme, nameStyle: state.name, locale: lang(), flags, sort: state.sort });
 
-  const matchupSource = () => ({ category: T.rankingCategoryLabel({ age: "U18", sex: "men", weight: "-60" }, lang()), date: RANKING_SAMPLE.matchup.event, source: RANKING_SAMPLE.source, a: RANKING_SAMPLE.matchup.a, b: RANKING_SAMPLE.matchup.b, meetings: state.meet === "none" ? [] : RANKING_SAMPLE.matchup.meetings });
+  const matchupSource = () => ({ category: T.rankingCategoryLabel({ age: "U18", sex: "men", weight: "-60" }, lang()), date: sample(RANKING_SAMPLE.matchup.event), source: sample(RANKING_SAMPLE.source), a: RANKING_SAMPLE.matchup.a, b: RANKING_SAMPLE.matchup.b, meetings: state.meet === "none" ? [] : sample(RANKING_SAMPLE.matchup.meetings) });
   const matchupOptions = () => ({ size: state.size, theme: state.theme, nameStyle: state.name, precision: 2, locale: lang(), flags });
 
   let drawnIn = null;
@@ -83,21 +84,26 @@ export function initRankings({ T, flags, lang, params, $ }) {
   }
 
   const seg = (label, key, values, views = "list") => `<div class="fam-row" data-views="${views}"><span class="fam-label">${label}</span><div class="fam-seg" role="group" aria-label="${label}">${values.map(([v, t]) => `<button type="button" data-kkey="${key}" data-value="${v}" aria-pressed="${state[key] === v}">${t}</button>`).join("")}</div></div>`;
-  $("ranking-controls").innerHTML = [
-    seg("Show", "view", [["list", "Ranking list"], ["numbers", "Number ones"], ["entries", "Entry list"], ["matchup", "Head to head"]], "list numbers entries matchup"),
-    seg("List", "list", [["u18-men-60", "U18 men -60 kg"], ["senior-women-57", "Senior women -57 kg (with a champion)"]]),
-    seg("Style", "style", [["podium", "Podium"], ["featured", "Featured, two columns"], ["list", "Plain list"]]),
-    seg("Size", "size", [["tv", "TV"], ["tablet", "Tablet"], ["tablet-tall", "Tablet, upright"], ["phone", "Phone"], ["square", "Square card"], ["portrait", "4:5 card"]], "list numbers entries matchup"),
-    seg("Look", "theme", [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]], "list numbers entries matchup"),
-    seg("Movement", "move", [["arrow", "Arrows"], ["row", "Row colours"], ["both", "Both"], ["none", "None"]]),
-    seg("Columns", "cols", [["auto", "By style"], ["1", "One"], ["2", "Two"]]),
-    seg("Name", "name", [["surname-first", "SURNAME Given"], ["given-first", "Given SURNAME"]], "list numbers entries matchup"),
-    seg("Meetings", "meet", [["all", "Six meetings"], ["none", "None yet"]], "matchup"),
-    seg("Order", "sort", [["entry", "As drawn"], ["ranking", "By ranking"]], "entries"),
-    seg("Rank", "rank", [["plain", "10"], ["hash", "#10"]]),
-    seg("Entries", "rows", [["all", "All that fit"], ["10", "10 a page"], ["5", "5 a page"]]),
-    `<div class="fam-row" id="ranking-page-row" data-views="list"><span class="fam-label">Page</span><div class="fam-actions"><button type="button" class="fam-chip" id="ranking-prev">Previous</button><output id="ranking-page-now" aria-live="polite"></output><button type="button" class="fam-chip" id="ranking-next">Next</button></div></div>`,
-  ].join("");
+  const category = (key, english) => (pageLang() === "ja" ? T.rankingCategoryLabel(RANKING_SAMPLE.lists[key].category, "ja") : english);
+  const controls = () => {
+    const sizes = [["tv", say("tv")], ["tablet", say("tablet")], ["tablet-tall", say("tabletTall")], ["phone", say("phoneSize")], ["square", say("squareCard")], ["portrait", say("tallCard")]];
+    $("ranking-controls").innerHTML = [
+      seg(say("rankShow"), "view", [["list", say("rankingList")], ["numbers", say("numberOnes")], ["entries", say("entryList")], ["matchup", say("headToHead")]], "list numbers entries matchup"),
+      seg(say("list"), "list", [["u18-men-60", category("u18-men-60", "U18 men -60 kg")], ["senior-women-57", say("withChampion", { category: category("senior-women-57", "Senior women -57 kg") })]]),
+      seg(say("style"), "style", [["podium", say("podium")], ["featured", say("featured")], ["list", say("plainList")]]),
+      seg(say("size"), "size", sizes, "list numbers entries matchup"),
+      seg(say("look"), "theme", [["auto", say("auto")], ["light", say("light")], ["dark", say("dark")]], "list numbers entries matchup"),
+      seg(say("movement"), "move", [["arrow", say("arrows")], ["row", say("rowColours")], ["both", say("both")], ["none", say("none")]]),
+      seg(say("columns"), "cols", [["auto", say("byStyle")], ["1", say("one")], ["2", say("two")]]),
+      seg(say("name"), "name", [["surname-first", say("surnameFirst")], ["given-first", say("givenFirst")]], "list numbers entries matchup"),
+      seg(say("meetings"), "meet", [["all", say("sixMeetings")], ["none", say("noneYet")]], "matchup"),
+      seg(say("order"), "sort", [["entry", say("asDrawn")], ["ranking", say("byRanking")]], "entries"),
+      seg(say("rank"), "rank", [["plain", "10"], ["hash", "#10"]]),
+      seg(say("entries"), "rows", [["all", say("allThatFit")], ["10", say("tenAPage")], ["5", say("fiveAPage")]]),
+      `<div class="fam-row" id="ranking-page-row" data-views="list"><span class="fam-label">${say("page")}</span><div class="fam-actions"><button type="button" class="fam-chip" id="ranking-prev">${say("previous")}</button><output id="ranking-page-now" aria-live="polite"></output><button type="button" class="fam-chip" id="ranking-next">${say("next")}</button></div></div>`,
+    ].join("");
+  };
+  controls();
   $("ranking-controls").addEventListener("click", (event) => {
     const b = event.target.closest("button");
     if (!b) return;
@@ -111,5 +117,6 @@ export function initRankings({ T, flags, lang, params, $ }) {
   });
   /** Draws again only if the language changed since the last drawing: the other controls of the page do not touch this section. */
   const refresh = () => { if (drawnIn !== lang()) draw(); };
-  return { draw, refresh, address };
+  const rebuild = () => { controls(); draw(); };
+  return { draw, refresh, rebuild, address };
 }

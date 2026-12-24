@@ -2,11 +2,12 @@
 // icon, width and capitals) is in the address, under keys that start with `g`, and nowhere else.
 import { BOUT_SAMPLE, MEDALS_SAMPLE, RESULTS_SAMPLE } from "./data/results-sample.js";
 import { FLAGS, FLAGS_RECT } from "./flags-data.js";
+import { pageLang, sample, say } from "./words.js";
 
 const DEFAULTS = { view: "results", ex: "apparatus", look: "blue", rank: "box", icon: "medal", width: "1280", caps: "0" };
 const KEYS = Object.keys(DEFAULTS);
 const PATTERN = new RegExp(`^g(${KEYS.join("|")})$`);
-const EXAMPLES = [["apparatus", "Gymnastics apparatus final"], ["allAround", "All-around"], ["swimming", "Swimming final, record badge"], ["athletics", "Athletics 100 m"], ["skating", "Speed skating"]];
+const EXAMPLES = [["apparatus", "exApparatus"], ["allAround", "exAllAround"], ["swimming", "exSwimming"], ["athletics", "exAthletics"], ["skating", "exSkating"]];
 const ONE_OF = { view: ["results", "bout", "medals"], ex: EXAMPLES.map(([k]) => k), look: ["blue", "night", "paper"], rank: ["box", "medal", "plain"], icon: ["medal", "stopwatch", "none"], width: ["1280", "960", "720"], caps: ["0", "1"] };
 /** The flags the boards draw: 4:3 where a board asks for `rect`, round otherwise (Hata's, made once by `pnpm flags`). */
 const flags = (code, request) => (request.shape === "rect" ? FLAGS_RECT[code] : FLAGS[code]);
@@ -24,13 +25,14 @@ export function initBoards({ T, lang, params, $ }) {
     drawnIn = lang();
     const bout = state.view === "bout";
     const medals = state.view === "medals";
-    const source = bout ? BOUT_SAMPLE : medals ? MEDALS_SAMPLE : RESULTS_SAMPLE[state.ex];
+    let source = sample(bout ? BOUT_SAMPLE : medals ? MEDALS_SAMPLE : RESULTS_SAMPLE[state.ex]);
+    if (medals && pageLang() === "ja") source = { ...source, rows: source.rows.map((row) => ({ ...row, name: T.countryName(row.flag, "ja") })) };
     const o = options();
     $("boards-stage").innerHTML = bout ? T.boutBoard(source, o) : medals ? T.broadcastMedalTable(source, o) : T.resultsBoard(source, o);
     for (const b of $("boards-controls").querySelectorAll("[data-gkey]")) b.setAttribute("aria-pressed", String(state[b.dataset.gkey] === b.dataset.value));
     for (const row of $("boards-controls").querySelectorAll("[data-views]")) row.hidden = !row.dataset.views.split(" ").includes(state.view);
     const size = bout ? T.boutBoardSize(source.officials.length, { width: o.width }) : medals ? T.broadcastMedalSize(source.rows.length, { width: o.width }) : T.resultsBoardSize(source.rows.length, { width: o.width });
-    $("boards-size").textContent = `${size.width} by ${size.height}`;
+    $("boards-size").textContent = say("boardsSize", { w: size.width, h: size.height });
     const next = new URLSearchParams(location.search);
     for (const key of [...next.keys()]) if (PATTERN.test(key)) next.delete(key);
     for (const [key, value] of address()) next.set(key, value);
@@ -49,15 +51,18 @@ export function initBoards({ T, lang, params, $ }) {
   const refresh = () => { if (drawnIn !== lang()) draw(); };
 
   const seg = (label, key, values, views = "results bout") => `<div class="fam-row" data-views="${views}"><span class="fam-label">${label}</span><div class="fam-seg" role="group" aria-label="${label}">${values.map(([v, t]) => `<button type="button" data-gkey="${key}" data-value="${v}" aria-pressed="${state[key] === v}">${t}</button>`).join("")}</div></div>`;
-  $("boards-controls").innerHTML = [
-    seg("Board", "view", [["results", "Results board"], ["bout", "Bout presentation"], ["medals", "Medal table"]]),
-    seg("Example", "ex", EXAMPLES, "results"),
-    seg("Look", "look", [["blue", "Blue"], ["night", "Night"], ["paper", "Paper"]]),
-    seg("Rank", "rank", [["box", "Red box"], ["medal", "Medal boxes"], ["plain", "Plain"]], "results"),
-    seg("Icon", "icon", [["medal", "Medal"], ["stopwatch", "Stopwatch"], ["none", "None"]]),
-    seg("Width", "width", [["1280", "1280"], ["960", "960"], ["720", "720"]]),
-    seg("Names", "caps", [["0", "As given"], ["1", "Capitals"]]),
-  ].join("");
+  const controls = () => {
+    $("boards-controls").innerHTML = [
+      seg(say("board"), "view", [["results", say("resultsView")], ["bout", say("boutView")], ["medals", say("medalsView")]]),
+      seg(say("example"), "ex", EXAMPLES.map(([key, word]) => [key, say(word)]), "results"),
+      seg(say("look"), "look", [["blue", say("blue")], ["night", say("night")], ["paper", say("paper")]]),
+      seg(say("rank"), "rank", [["box", say("redBox")], ["medal", say("medalBoxes")], ["plain", say("plainRank")]], "results"),
+      seg(say("icon"), "icon", [["medal", say("medalIcon")], ["stopwatch", say("stopwatch")], ["none", say("none")]]),
+      seg(say("width"), "width", [["1280", "1280"], ["960", "960"], ["720", "720"]]),
+      seg(say("names"), "caps", [["0", say("asGiven")], ["1", say("capitals")]]),
+    ].join("");
+  };
+  controls();
   $("boards-controls").addEventListener("click", (event) => {
     const b = event.target.closest("button");
     if (!b?.dataset.gkey) return;
@@ -66,5 +71,6 @@ export function initBoards({ T, lang, params, $ }) {
     if (b.dataset.gkey === "ex") state.rank = OWN_RANK[b.dataset.value] ?? (state.rank === "plain" ? "box" : state.rank);
     draw();
   });
-  return { draw, refresh, address };
+  const rebuild = () => { controls(); draw(); };
+  return { draw, refresh, rebuild, address };
 }
