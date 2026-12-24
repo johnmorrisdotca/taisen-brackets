@@ -104,3 +104,8 @@ footer .credit { flex: 1 1 100%; }
   header nav { gap: 6px 4px; }
   header nav a { padding: 0 2px; }
 }
+/* The words get the room of the longer language, so the header is the same height in both. */
+header .intro { flex: 1 1 0; }
+@media (max-width: 899px) { header .intro { flex-basis: 100%; min-height: 3.75rem; } }
+@media (max-width: 420px) { header .intro { min-height: 5.25rem; } }
+@media (max-width: 359px) { header nav { gap: 6px 2px; } header nav a { padding: 0; min-width: 0; font-size: .8rem; } }
