@@ -10,7 +10,7 @@ test("the scoreboard draws in each style and size from the address, without scro
   page.on("pageerror", (error) => errors.push(error.message));
   for (const [size, box] of [["tv", "1920 1080"], ["tablet", "1280 800"], ["tablet-tall", "800 1280"]]) {
     for (const style of ["board", "flip"]) {
-      await page.goto(`/?bstyle=${style}&bsize=${size}`);
+      await page.goto(`/?bstyle=${style}&bsize=${size}#board`);
       await expect(board(page)).toBeVisible();
       await expect(board(page)).toHaveAttribute("viewBox", `0 0 ${box}`);
       await expect(board(page).locator(style === "flip" ? ".jb-card" : ".jb-tile").first()).toBeAttached();
@@ -21,7 +21,7 @@ test("the scoreboard draws in each style and size from the address, without scro
 });
 
 test("a counter's plus changes the drawing and the address, and the state comes back from the address", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#board");
   const yukoWhite = page.locator("#board-w .counter").nth(2);
   await expect(yukoWhite.locator("output")).toHaveText("0");
   await yukoWhite.getByRole("button", { name: /more yuko/ }).click();
@@ -35,16 +35,16 @@ test("a counter's plus changes the drawing and the address, and the state comes 
 });
 
 test("ippon on one side clears the other's, so the state stays one the rules allow, and the winner is named", async ({ page }) => {
-  await page.goto("/?bw=1%2C0%2C0%2C0");
+  await page.goto("/?bw=1%2C0%2C0%2C0#board");
   await page.locator("#board-b .counter").first().getByRole("button").click();
   await expect(page.locator("#board-w .counter").first().getByRole("button")).toHaveText("Off");
   await expect(board(page).locator("text", { hasText: /^Winner: Mathis Roussel/ })).toBeVisible();
 });
 
 test("the language and the controls reach the board: the words are the language's", async ({ page }) => {
-  await page.goto("/?lang=ja&bstyle=flip");
+  await page.goto("/?lang=ja&bstyle=flip#board");
   await expect(board(page).locator("text", { hasText: /^抑え込み$/ })).toBeVisible();
-  await page.goto("/?lang=fr");
+  await page.goto("/?lang=fr#board");
   await expect(board(page).locator("text", { hasText: /^OSAEKOMI$/ })).toBeVisible();
   await expect(board(page)).toContainText("Tapis 1");
   await page.locator("#board-controls").getByRole("button", { name: "Blue first", exact: true }).click();
@@ -52,12 +52,11 @@ test("the language and the controls reach the board: the words are the language'
 });
 
 test("the controls are at least 44 pixels, and the call that draws the board is shown", async ({ page, hasTouch }) => {
-  await page.goto("/");
+  await page.goto("/#board");
   for (const button of await page.locator("#board-controls button").all()) {
     const box = await button.boundingBox();
     if (hasTouch) expect(box!.height).toBeGreaterThanOrEqual(43.5);
   }
-  await page.locator("#board-code-box summary").click();
   await expect(page.locator("#board-code")).toContainText("judoScoreboard(");
 });
 
@@ -67,12 +66,12 @@ test("the mat queue board draws one to six mats in each size from the address, a
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const mats of [1, 3, 6]) for (const size of ["tv", "tablet", "tablet-tall"]) {
-    await page.goto(`/?qmats=${mats}&qsize=${size}`);
+    await page.goto(`/?qmats=${mats}&qsize=${size}#queue`);
     await expect(queue(page)).toBeVisible();
     await expect(queue(page).locator(".jq-mat")).toHaveCount(mats);
     expect(await noSidewaysScroll(page)).toBe(true);
   }
-  await page.goto("/");
+  await page.goto("/#queue");
   await page.locator("#queue-controls").getByRole("button", { name: "4", exact: true }).click();
   await expect(queue(page).locator(".jq-mat")).toHaveCount(4);
   expect(page.url()).toContain("qmats=4");
@@ -80,14 +79,13 @@ test("the mat queue board draws one to six mats in each size from the address, a
 });
 
 test("the contest card shows the category and the two athletes, and the language is the page's", async ({ page }) => {
-  await page.goto("/?qview=card&lang=fr");
+  await page.goto("/?qview=card&lang=fr#queue");
   await expect(queue(page)).toBeVisible();
   await expect(queue(page).locator("text", { hasText: /^Daiki Hoshino$/ })).toBeVisible();
   await expect(queue(page).locator("text", { hasText: /^Hommes -66\u00a0kg$/ })).toBeVisible();
   await expect(page.locator("#queue-mats-row")).toBeHidden();
   await page.locator("#queue-controls").getByRole("button", { name: "Blue first", exact: true }).click();
   expect(page.url()).toContain("qswap=1");
-  await page.locator("#queue-code-box summary").click();
   await expect(page.locator("#queue-code")).toContainText("judoContestCard(");
 });
 
@@ -97,25 +95,24 @@ test("the road to the final of a judoka draws from the address for each size and
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const size of ["tv", "tablet", "tablet-tall"]) {
-    await page.goto(`/?rsize=${size}&rathlete=J02`);
+    await page.goto(`/?rsize=${size}&rathlete=J02#judoroad`);
     await expect(roadPanel(page)).toBeVisible();
     await expect(roadPanel(page).locator(".jr-win")).toHaveCount(3);
     expect(await noSidewaysScroll(page)).toBe(true);
   }
-  await page.goto("/");
+  await page.goto("/#judoroad");
   await expect(roadPanel(page).locator(".jr-win")).toHaveCount(4);
   await page.locator("#road-athlete").selectOption("J05");
   expect(page.url()).toContain("rathlete=J05");
   await expect(roadPanel(page).locator(".jr-win").first()).toBeVisible();
   await page.locator("#judoroad-controls").getByRole("button", { name: "Oldest first", exact: true }).click();
   expect(page.url()).toContain("rorder=first");
-  await page.locator("#judoroad-code-box summary").click();
   await expect(page.locator("#judoroad-code")).toContainText("judoRoadPanel(");
   expect(errors).toEqual([]);
 });
 
 test("the road panel follows the language of the page", async ({ page }) => {
-  await page.goto("/?lang=fr&rathlete=J02");
+  await page.goto("/?lang=fr&rathlete=J02#judoroad");
   await expect(roadPanel(page).locator("text", { hasText: /^Parcours vers la finale$/ })).toBeVisible();
   await expect(roadPanel(page).locator("text", { hasText: /^COMBAT POUR LA MÉDAILLE DE BRONZE$/ })).toBeVisible();
 });

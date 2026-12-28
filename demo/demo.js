@@ -116,6 +116,12 @@ function roadOptionsFor(example, size) {
 
 const defaultsFor = (example) => ({ ...DEFAULTS, ...own(example) });
 
+/** The bracket is on the first tab: open it, then bring the bracket into view. */
+function toStage() {
+  $("tab-browse").click();
+  $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 // ---- Play the games: the page opens on the finished bracket and it stays still. It fills in game by game while the mouse is over it (a tap on a phone starts it and a tap stops it) and stops when the pointer leaves, or with Play,
 // Pause, Play again and the slider; a reader who prefers reduced motion is never played to unasked. An address that names a game opens at it: `?game=9&play=0`.
 // A change to the options, the language or the layout redraws the bracket as it stands and leaves the games coming in.
@@ -339,7 +345,7 @@ $("layout-gallery").addEventListener("click", (event) => {
   state.bg = b.dataset.bg;
   state.seeds = b.dataset.value === "nhl2024" || SEEDED.includes(state.layout);
   draw();
-  $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+  toStage();
 });
 
 /** The road to the final of three real tournaments (the World Cups of 2022 and 2026, with Hata's round flags, and the 2024 Stanley Cup playoffs, each team its initials on its colour): a card, the wide card, a phone in the dark and a square, each with its table. */
@@ -403,7 +409,7 @@ $("lang").addEventListener("click", (event) => {
 });
 $("toggles").addEventListener("click", (event) => { const b = event.target.closest("[data-toggle]"); if (b) { state[b.dataset.toggle] = !state[b.dataset.toggle]; draw(); } });
 narrow.addEventListener("change", () => { if (state.size === "auto") draw(); });
-$("gallery").addEventListener("click", (event) => { const b = event.target.closest("button"); if (b) { choose(b.dataset.value); $("stage").scrollIntoView({ behavior: "smooth", block: "start" }); } });
+$("gallery").addEventListener("click", (event) => { const b = event.target.closest("button"); if (b) { choose(b.dataset.value); toStage(); } });
 
 // ---------------------------------------------------------------------------------------------- the background picker
 
@@ -486,7 +492,7 @@ $("bg-gallery").addEventListener("click", (event) => {
   choose(b.dataset.example);
   state.bg = b.dataset.value;
   draw();
-  $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+  toStage();
 });
 if (typeof IntersectionObserver === "function") {
   const watcher = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { buildBackgroundGallery(); watcher.disconnect(); } }, { rootMargin: "400px" });
@@ -540,14 +546,14 @@ function boardContest() {
 const boardOptions = () => ({ size: board.size, style: board.style, theme: board.theme, swap: board.swap, flags, locale: state.lang });
 function boardControls() {
   const seg = (id, label, key, values) => `<div class="fam-row"><span class="fam-label">${label}</span><div class="fam-seg" role="group" aria-label="${label}" id="${id}">${values.map(([v, t]) => `<button type="button" data-value="${v}" data-key="${key}" aria-pressed="${board[key] === v}">${t}</button>`).join("")}</div></div>`;
-  const counters = (list, side, title) => `<div class="fam-row"><span class="fam-label">${title}</span><div class="counters" id="board-${side}">${BOARD_NAMES.map((n, i) => `<span class="counter" data-side="${side}" data-i="${i}"><span class="name">${say(n)}</span>${i === 0 ? `<button type="button" data-step="1" aria-pressed="${list[0] === 1}" aria-label="${say("ipponToggle", { side: title })}">${say(list[0] ? "on" : "off")}</button>` : `<button type="button" data-step="-1" aria-label="${say("fewer", { side: title, what: say(n).toLowerCase() })}">−</button><output aria-live="polite">${list[i]}</output><button type="button" data-step="1" aria-label="${say("more", { side: title, what: say(n).toLowerCase() })}">+</button>`}</span>`).join("")}</div></div>`;
+  const counters = (list, side, title) => `<div class="fam-row"><span class="fam-label">${title}</span><div class="counters" id="board-${side}">${BOARD_NAMES.map((n, i) => `<span class="counter" data-side="${side}" data-i="${i}"><span class="name">${say(n)}</span>${i === 0 ? `<button type="button" class="fam-button" data-step="1" aria-pressed="${list[0] === 1}" aria-label="${say("ipponToggle", { side: title })}">${say(list[0] ? "on" : "off")}</button>` : `<button type="button" class="fam-button" data-step="-1" aria-label="${say("fewer", { side: title, what: say(n).toLowerCase() })}">−</button><output aria-live="polite">${list[i]}</output><button type="button" class="fam-button" data-step="1" aria-label="${say("more", { side: title, what: say(n).toLowerCase() })}">+</button>`}</span>`).join("")}</div></div>`;
   $("board-controls").innerHTML = [
     seg("board-style", say("style"), "style", [["board", say("boardStyleBoard")], ["flip", say("flipCards")]]),
     seg("board-size", say("size"), "size", deviceSizes()),
     seg("board-theme", say("look"), "theme", looks()),
     counters(board.w, "w", say("white")),
     counters(board.b, "b", say("blue")),
-    `<div class="fam-row"><span class="fam-label">${say("clock")}</span><div class="counters"><label class="board-field">${say("time")} <input type="text" id="board-clock" inputmode="numeric" value="${board.clock}" aria-describedby="board-note" /></label><label class="board-field">${say("osaekomi")} <select id="board-osa-side"><option value="none">${say("osaNone")}</option><option value="0">${say("osaWhite")}</option><option value="1">${say("osaBlue")}</option></select></label><label class="board-field">${say("seconds")} <input type="range" id="board-osa-sec" min="0" max="20" step="1" /></label></div></div>`,
+    `<div class="fam-row"><span class="fam-label">${say("clock")}</span><div class="counters"><label class="board-field">${say("time")} <input type="text" class="fam-field" id="board-clock" inputmode="numeric" value="${board.clock}" aria-describedby="board-note" /></label><label class="board-field">${say("osaekomi")} <select class="fam-field" id="board-osa-side"><option value="none">${say("osaNone")}</option><option value="0">${say("osaWhite")}</option><option value="1">${say("osaBlue")}</option></select></label><label class="board-field">${say("seconds")} <input type="range" id="board-osa-sec" min="0" max="20" step="1" /></label></div></div>`,
     `<div class="fam-row"><span class="fam-label">${say("show")}</span><div class="fam-actions"><button type="button" class="fam-chip" data-bflag="gs" aria-pressed="${board.gs}">${say("goldenScore")}</button><button type="button" class="fam-chip" data-bflag="fin" aria-pressed="${board.fin}">${say("finished")}</button><button type="button" class="fam-chip" data-bflag="swap" aria-pressed="${board.swap}">${say("blueFirst")}</button></div></div>`,
   ].join("");
 }
@@ -744,6 +750,8 @@ document.addEventListener("kazoku-languagechange", ({ detail }) => {
   draw();
 });
 
+// Code that scrolls sideways can be reached with the keyboard.
+for (const code of document.querySelectorAll("pre")) code.tabIndex = 0;
 fillWords();
 swatches();
 customControls();
@@ -764,3 +772,22 @@ drawRoad();
 rankings.draw();
 medals.draw();
 boards.draw();
+
+// Boards: one at a time, chosen by its button or by an address that names something inside it.
+const panelButtons = document.querySelectorAll("[data-panel]");
+function showPanel(name) {
+  for (const button of panelButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.panel === name));
+    $(button.dataset.panel).hidden = button.dataset.panel !== name;
+  }
+}
+function panelAsked() {
+  const asked = $(location.hash.slice(1))?.closest("#boards-all > section");
+  if (asked) showPanel(asked.id);
+}
+for (const button of panelButtons) button.addEventListener("click", () => {
+  showPanel(button.dataset.panel);
+  history.replaceState(null, "", `${location.search}#${button.dataset.panel}`);
+});
+panelAsked();
+addEventListener("hashchange", panelAsked);

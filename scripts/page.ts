@@ -1,7 +1,7 @@
 // The playground, builder and embed pages use the same templates in the Pages build and dev server.
 import { readFileSync } from "node:fs";
 
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeadHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 const id = "taisen-brackets";
@@ -21,11 +21,13 @@ const PAGES = {
     ja: { name: NAME, what: "埋め込み用トーナメント表", description: "ページのURLで設定を指定できる、埋め込み用のトーナメント表です。" },
   },
 };
+const CREDITS = JSON.parse(readFileSync(new URL("../docs/site.json", import.meta.url), "utf8")).credits as { en: string; ja: string; href: string };
 const SAMPLE_CREDITS = { en: "Sample teams and results are fictional.", ja: "サンプルのチームと試合結果は架空です。" };
 
 /** The words the shared header and footer say for these pages, in both languages. */
 const WORDS = {
   en: {
+    homePage: "Playground",
     pageDocs: "Docs",
     pageApi: "API",
     pitch: "Knockout brackets as SVG, from a list of ties.",
@@ -34,6 +36,7 @@ const WORDS = {
     foot: "Brackets as SVG, with no dependencies.",
   },
   ja: {
+    homePage: "試してみる",
     pageDocs: "ドキュメント",
     pageApi: "API",
     pitch: "対戦の一覧から、トーナメント表をSVGで描きます。",
@@ -43,21 +46,30 @@ const WORDS = {
   },
 };
 
-/** A demo page with its shared header, metadata and credits. */
+/** A demo page with the family's header, tabs, metadata, footer and credits. */
 export function renderPage(file: keyof typeof PAGES) {
   const texts = PAGES[file];
-  const embed = file === "embed.html";
-  const html = readFileSync(new URL(`../demo/${file}`, import.meta.url), "utf8")
+  const html = readFileSync(new URL(`../demo/${file}`, import.meta.url), "utf8");
+  if (file === "embed.html") {
+    return html
+      .replace("<!--frame:head-->", pageHeadHtml(texts))
+      .replace("<!--frame:credits-->", pageCreditsHtml(undefined, { href: NOTICE, embed: true }));
+  }
+  const builder = file === "builder.html";
+  const title = pageTitle(texts.en, "en");
+  const links = [...(builder ? [{ href: "index.html", say: "homePage" }] : []), { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }];
+  const page = html
+    .replace("<!--family:head-->", familyHead({ id, title, description: texts.en.description, ogTitle: undefined, ogDescription: undefined })
+      .replace("<title>", `<title data-text-en="${title}" data-text-ja="${pageTitle(texts.ja, "ja")}">`))
+    .replace("<!--family:header-->", familyHeader({ id, links }))
     .replace("<!--frame:header-->", pageHeaderHtml(texts, { home: "./", meta: true }))
-    .replace("<!--frame:credits-->", pageCreditsHtml(file === "builder.html" ? SAMPLE_CREDITS : undefined, { href: NOTICE, embed }));
-  if (file === "embed.html") return html.replace("<!--frame:head-->", pageHeadHtml(texts));
-  return html
-    .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en, "en"), description: texts.en.description, ogTitle: undefined, ogDescription: undefined }))
-    .replace("<!--family:header-->", familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }))
+    .replace("<!--frame:credits-->", pageCreditsHtml(SAMPLE_CREDITS, { href: NOTICE }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
-    .replace("<!--family:footer-->", familyFooter({ id }))
+    .replace("<!--family:footer-->", familyFooter({ id, credits: CREDITS.en, creditsJa: CREDITS.ja, creditsHref: CREDITS.href }))
     .replace(
       /<!--family:scripts ([\w.-]+)-->/,
-      (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>\n<script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script>(function(){var set=function(l){var a=document.querySelector('header [data-say="pageDocs"]');if(a)a.setAttribute("href",l==="ja"?"docs/ja/index.html":"docs/index.html")};set(document.documentElement.lang);document.addEventListener("kazoku-languagechange",function(e){set(e.detail.lang)})})();</script>\n<script type="module" src="${script}"></script>`,
+      (_, script) => `<script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>\n<script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script>(function(){var set=function(l){document.querySelectorAll('header [data-say="pageDocs"]').forEach(function(a){a.setAttribute("href",l==="ja"?"docs/ja/index.html":"docs/index.html")})};set(document.documentElement.lang);document.addEventListener("kazoku-languagechange",function(e){set(e.detail.lang)})})();</script>\n<script type="module" src="${script}"></script>`,
     );
+  if (builder) return page;
+  return withFamilyTabs(page, { id, own: [{ id: "boards-all", en: "Boards", ja: "ボード" }], docs: "docs/index.html", api: "api.html" });
 }

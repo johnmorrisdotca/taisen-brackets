@@ -9,8 +9,8 @@
 <body>
 <main>
   <!--family:header-->
-  <!--frame:header-->
-
+  <!--family:tabs-->
+  <!--tab:browse-->
   <section class="fam-panels try" data-words-label="playground">
     <div class="fam-panel controls">
       <div class="fam-row"><span class="fam-label" data-words="sport">Sport</span><div class="fam-seg" role="group" data-words-label="sport" id="sport" data-testid="sport"></div></div>
@@ -98,9 +98,24 @@
     </div>
   </section>
 
-  <nav class="jump" id="jump" data-words-label="sections">
-    <a href="#board" data-words="jumpBoard">Judo scoreboard</a><a href="#queue" data-words="jumpQueue">Mat queue</a><a href="#judoroad" data-words="jumpRoad">Judoka's road</a><a href="#rankings" data-words="jumpRankings">Rankings</a><a href="#medals" data-words="jumpMedals">Medal table</a><a href="#boards" data-words="jumpBoards">Broadcast boards</a><a href="#layouts-h" data-words="jumpLayouts">Layouts</a><a href="#bgs-h" data-words="jumpBackgrounds">Backgrounds</a><a href="#road-h" data-words="jumpFinal">Road to the final</a>
-  </nav>
+  <div class="credits">
+    <p class="fam-fine" data-words="creditTrophies">Trophies in the demo are the generic emblems of <a href="https://github.com/johnmorrisdotca/dougu-sports">Dougu Sports</a> (MIT), drawn through the <code>emblems</code> option; Taisen does not depend on it.</p>
+    <p class="fam-fine" data-words="creditFlags">Flags in the demo are drawn from <a href="https://github.com/johnmorrisdotca/hata">Hata</a>; the source and licence of each is in its manifest, and the codes used are listed in <a href="https://github.com/johnmorrisdotca/taisen-brackets/blob/main/NOTICE.md">NOTICE.md</a>.</p>
+    <p class="fam-fine credit" data-words="creditResults">Results, read through <a href="https://spxn.com">spxn.com</a>: the World Cups of 1938 and 2022 from <a href="https://github.com/jfjelstul/worldcup">The Fjelstul World Cup Database</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">CC BY-SA 4.0</a>); the World Cup of 2026 from <a href="https://github.com/openfootball/worldcup">openfootball</a> (CC0); the NHL playoffs of 1984 and 2024 from the NHL; the 2024 NBA playoffs, the NBA play-in of 2024 and the CFL playoffs from English Wikipedia (CC BY-SA 4.0); the 2024 MLS Cup Playoffs from <a href="https://github.com/openfootball/world">openfootball</a> (CC0) and English Wikipedia (CC BY-SA 4.0); the 2024 NFL playoffs from <a href="https://github.com/nflverse/nflverse-data">nflverse</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the MLB postseason: the information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.</p>
+  </div>
+  <!--tab:boards-all-->
+  <div class="fam-actions" id="panels" role="group" data-words-label="sections">
+    <button type="button" class="fam-chip" data-panel="board" aria-pressed="true" data-words="jumpBoard">Judo scoreboard</button>
+    <button type="button" class="fam-chip" data-panel="queue" aria-pressed="false" data-words="jumpQueue">Mat queue</button>
+    <button type="button" class="fam-chip" data-panel="judoroad" aria-pressed="false" data-words="jumpRoad">Judoka's road</button>
+    <button type="button" class="fam-chip" data-panel="rankings" aria-pressed="false" data-words="jumpRankings">Rankings</button>
+    <button type="button" class="fam-chip" data-panel="medals" aria-pressed="false" data-words="jumpMedals">Medal table</button>
+    <button type="button" class="fam-chip" data-panel="boards" aria-pressed="false" data-words="jumpBoards">Broadcast boards</button>
+    <button type="button" class="fam-chip" data-panel="finals" aria-pressed="false" data-words="jumpFinal">Road to the final</button>
+    <button type="button" class="fam-chip" data-panel="examples" aria-pressed="false" data-words="galleryTitle">Gallery</button>
+    <button type="button" class="fam-chip" data-panel="layouts" aria-pressed="false" data-words="jumpLayouts">Layouts</button>
+    <button type="button" class="fam-chip" data-panel="backgrounds" aria-pressed="false" data-words="jumpBackgrounds">Backgrounds</button>
+  </div>
 
   <section class="more" aria-labelledby="board-h" id="board">
     <h2 id="board-h" data-words="boardTitle">Judo scoreboard</h2>
@@ -108,82 +123,84 @@
     <div class="fam-panel controls" id="board-controls" data-testid="board-controls"></div>
     <p class="fam-fine" id="board-note" role="status"></p>
     <div class="stage board-stage" id="board-stage" data-testid="board-stage" role="region" data-words-label="scoreboard"></div>
-    <details id="board-code-box"><summary data-words="callSummary">The call that draws it</summary><pre id="board-code"><code></code></pre></details>
+    <div class="drawing-code" id="board-code-box"><h3 data-words="callSummary">The call that draws it</h3><pre id="board-code"><code></code></pre></div>
   </section>
 
-  <section class="more" aria-labelledby="queue-h" id="queue">
+  <section class="more" aria-labelledby="queue-h" id="queue" hidden>
     <h2 id="queue-h" data-words="queueTitle">Contest card and mat queue board</h2>
     <p data-words="queueText">Two more screens for a judo event, drawn by <code>judoContestCard</code> and <code>judoMatQueue</code>: the card shown when the athletes enter (the category and round, the white athlete over the blue one, flags and codes), and the board of upcoming contests per mat, each mat with its big number and colour and the contests in order with their numbers. Choose how many mats; the first contest of a mat is the one on now. The athletes are invented.</p>
     <div class="fam-panel controls" id="queue-controls" data-testid="queue-controls"></div>
     <div class="stage board-stage" id="queue-stage" data-testid="queue-stage" role="region" data-words-label="theScreen"></div>
-    <details id="queue-code-box"><summary data-words="callSummary">The call that draws it</summary><pre id="queue-code"><code></code></pre></details>
+    <div class="drawing-code" id="queue-code-box"><h3 data-words="callSummary">The call that draws it</h3><pre id="queue-code"><code></code></pre></div>
   </section>
 
-  <section class="more" aria-labelledby="judoroad-h" id="judoroad">
+  <section class="more" aria-labelledby="judoroad-h" id="judoroad" hidden>
     <h2 id="judoroad-h" data-words="judoRoadTitle">Road to the final of a judoka</h2>
-    <p data-words="judoRoadText">The panel for a broadcast or a hall screen: one athlete's block (flag, name, code, coach) and the contests they have won on the way, most recent first, each with its round, the opponent and how it was won. <code>judoWins</code> reads the wins from the bracket of the Judo example above (the same made-up men's -66 kg category); choose any of its 16 athletes, a bronze medallist's repechage and bronze medal contest included. A bye is a quiet row.</p>
+    <p data-words="judoRoadText">The panel for a broadcast or a hall screen: one athlete's block (flag, name, code, coach) and the contests they have won on the way, most recent first, each with its round, the opponent and how it was won. <code>judoWins</code> reads the wins from the bracket of the Judo example in Browse (the same made-up men's -66 kg category); choose any of its 16 athletes, a bronze medallist's repechage and bronze medal contest included. A bye is a quiet row.</p>
     <div class="fam-panel controls" id="judoroad-controls" data-testid="judoroad-controls"></div>
     <div class="stage board-stage" id="judoroad-stage" data-testid="judoroad-stage"></div>
-    <details id="judoroad-code-box"><summary data-words="callSummary">The call that draws it</summary><pre id="judoroad-code"><code></code></pre></details>
+    <div class="drawing-code" id="judoroad-code-box"><h3 data-words="callSummary">The call that draws it</h3><pre id="judoroad-code"><code></code></pre></div>
   </section>
 
-  <section class="more" aria-labelledby="ranking-h" id="rankings">
+  <section class="more" aria-labelledby="ranking-h" id="rankings" hidden>
     <h2 id="ranking-h" data-words="rankingTitle">Rankings</h2>
     <p data-words="rankingText">A ranking for any sport, drawn by <code>rankingList</code> from your own data: a title and a category, then the entries as a podium (the top three in gold, silver and bronze above a compact list), as one featured row above two columns, or as a plain list. Text first, with no photo to leave empty: rank, flag (a country's or a Canadian province's), name, club, points, and the movement since the last list, with newly ranked athletes marked NR, tied ranks, a champion row (C) and paging. <code>rankingNumberOnes</code> draws the number one of each category as a card, and <code>rankingEntryList</code> an event's entry list in the order of the draw with each athlete's ranking beside the name (NR where there is none), and <code>rankingMatchup</code> the head-to-head card of two athletes with their previous meetings and the record. The athletes and clubs are invented; the flags are only there to show a country's and a province's.</p>
     <div class="fam-panel controls" id="ranking-controls" data-testid="ranking-controls"></div>
     <div class="stage board-stage" id="ranking-stage" data-testid="ranking-stage" role="region" data-words-label="rankingStage"></div>
-    <details id="ranking-code-box"><summary data-words="callSummary">The call that draws it</summary><pre id="ranking-code"><code></code></pre></details>
+    <div class="drawing-code" id="ranking-code-box"><h3 data-words="callSummary">The call that draws it</h3><pre id="ranking-code"><code></code></pre></div>
   </section>
 
-  <section class="more" aria-labelledby="medal-h" id="medals">
+  <section class="more" aria-labelledby="medal-h" id="medals" hidden>
     <h2 id="medal-h" data-words="medalTitle">Medal table</h2>
     <p data-words="medalText">A medal table for any sport, drawn by <code>medalTable</code>: ranked gold first, as the Olympic table is, or by the total, with equal rows sharing a rank (5, 5, 7), a flag or a badge for each country or team, and the three medals and the total. <code>tallyMedals</code> adds up a list of medals, filtered to one sport, one weight class or one Games, so that one list gives the table of an event, of a sport and of all time. The medals are invented, and the former countries (the Soviet Union, West Germany, Czechoslovakia, Yugoslavia, the Unified Team) are drawn as badges with their codes, as Hata has no flags for them yet.</p>
     <div class="fam-panel controls" id="medal-controls" data-testid="medal-controls"></div>
     <div class="stage board-stage" id="medal-stage" data-testid="medal-stage" role="region" data-words-label="medalStage"></div>
-    <details id="medal-code-box"><summary data-words="callSummary">The call that draws it</summary><pre id="medal-code"><code></code></pre></details>
+    <div class="drawing-code" id="medal-code-box"><h3 data-words="callSummary">The call that draws it</h3><pre id="medal-code"><code></code></pre></div>
   </section>
 
-  <section class="more" aria-labelledby="boards-h" id="boards">
+  <section class="more" aria-labelledby="boards-h" id="boards" hidden>
     <h2 id="boards-h" data-words="boardsTitle">Broadcast boards</h2>
     <p data-words="boardsText">Boards in the manner of a results graphic on a television broadcast, for a screen or to place over a picture: a title band with an icon, a sub bar, a row for each athlete with its rank, country code, a 4:3 flag, the name, a record badge (<code>OR</code>, <code>WR</code>, <code>NR</code>) and one or more columns of scores or times at the sport's own precision. <code>resultsBoard</code> returns a standalone SVG of the width you choose and a height that follows from the rows (<code>resultsBoardSize</code>, shown below). <code>boutBoard</code> draws the bout presentation: the two athletes in a red and a blue band, the referee and the judges. <code>broadcastMedalTable</code> draws the medal table with a disc for each medal. Nothing of any games, federation or broadcaster is drawn. The athletes and results are invented.</p>
     <div class="fam-panel controls" id="boards-controls" data-testid="boards-controls"></div>
     <p class="fam-fine"><span data-words="boardsSizeBefore">Size of this board:</span> <output id="boards-size"></output> <span data-words="boardsSizeAfter">(width by height).</span></p>
     <div class="stage board-stage" id="boards-stage" data-testid="boards-stage" role="region" data-words-label="boardsStage"></div>
-    <details id="boards-code-box"><summary data-words="callSummary">The call that draws it</summary><pre id="boards-code"><code></code></pre></details>
+    <div class="drawing-code" id="boards-code-box"><h3 data-words="callSummary">The call that draws it</h3><pre id="boards-code"><code></code></pre></div>
   </section>
 
-  <section class="more" aria-labelledby="gallery-h">
+  <section class="more" aria-labelledby="gallery-h" id="examples" hidden>
     <h2 id="gallery-h" data-words="galleryTitle">Gallery</h2>
-    <p data-words="galleryText">Every example, in the language chosen above. Tap one to open it.</p>
+    <p data-words="galleryText">Every example, in the language chosen in Browse. Tap one to open it there.</p>
     <ul class="gallery" id="gallery"></ul>
   </section>
 
-  <section class="more" aria-labelledby="layouts-h">
+  <section class="more" aria-labelledby="layouts-h" id="layouts" hidden>
     <h2 id="layouts-h" data-words="layoutsTitle">Layouts</h2>
-    <p data-words="layoutsText">The same ties drawn nine ways: the tree, rows, shields, a score-update card, tall columns, the NBA's play-in, a series card, the group tables and the postseason picture (logo tiles, the result beside each pair). Each takes the backgrounds, both looks, the four sizes and the seven languages. Tap one to open it above.</p>
+    <p data-words="layoutsText">The same ties drawn nine ways: the tree, rows, shields, a score-update card, tall columns, the NBA's play-in, a series card, the group tables and the postseason picture (logo tiles, the result beside each pair). Each takes the backgrounds, both looks, the four sizes and the seven languages. Tap one to open it in Browse.</p>
     <ul class="gallery" id="layout-gallery" data-testid="layout-gallery"></ul>
   </section>
 
-  <section class="more" aria-labelledby="bgs-h">
+  <section class="more" aria-labelledby="bgs-h" id="backgrounds" hidden>
     <h2 id="bgs-h" data-words="bgsTitle">Backgrounds</h2>
-    <p data-words="bgsText">Twenty-five backgrounds, each drawn in code and each in a dark and a light variant, on the sport it suits: ice, hardwood, an infield, turf and a pitch among them. The text, lines and boxes take the colours that read over each. Tap one to use it above; the picker above also takes your own colours and a picture of your own, which stays in your browser.</p>
+    <p data-words="bgsText">Twenty-five backgrounds, each drawn in code and each in a dark and a light variant, on the sport it suits: ice, hardwood, an infield, turf and a pitch among them. The text, lines and boxes take the colours that read over each. Tap one to use it in Browse; the picker there also takes your own colours and a picture of your own, which stays in your browser.</p>
     <ul class="gallery" id="bg-gallery" data-testid="bg-gallery"></ul>
   </section>
 
-  <section class="more" aria-labelledby="road-h">
+  <section class="more" aria-labelledby="road-h" id="finals" hidden>
     <h2 id="road-h" data-words="finalTitle">The road to the final</h2>
-    <p data-words="finalText">The two finalists of a tournament and the way each came, drawn by <code>roadToFinal</code> in four sizes and in the language chosen above. The finalists, the matches on their way and the results are real (the men's World Cups of 2022 and 2026 and the 2024 Stanley Cup playoffs, from the demo's own data), and the nations' flags are Hata's.</p>
+    <p data-words="finalText">The two finalists of a tournament and the way each came, drawn by <code>roadToFinal</code> in four sizes and in the language chosen in Browse. The finalists, the matches on their way and the results are real (the men's World Cups of 2022 and 2026 and the 2024 Stanley Cup playoffs, from the demo's own data), and the nations' flags are Hata's.</p>
     <div class="fam-seg" role="group" data-words-label="picturesOrTables" id="road-view" data-testid="road-view"><button type="button" data-value="pictures" aria-pressed="true" data-words="pictures">Pictures</button><button type="button" data-value="tables" aria-pressed="false" data-words="tables">Tables</button></div>
     <div class="road-cards" id="road-cards" data-testid="road-cards" data-view="pictures"></div>
   </section>
 
-  <div class="credits">
-    <p class="fam-fine" data-words="creditTrophies">Trophies in the demo are the generic emblems of <a href="https://github.com/johnmorrisdotca/dougu-sports">Dougu Sports</a> (MIT), drawn through the <code>emblems</code> option; Taisen does not depend on it.</p>
-    <p class="fam-fine" data-words="creditFlags">Flags in the demo are drawn from <a href="https://github.com/johnmorrisdotca/hata">Hata</a>; the source and licence of each is in its manifest, and the codes used are listed in <a href="https://github.com/johnmorrisdotca/taisen-brackets/blob/main/NOTICE.md">NOTICE.md</a>.</p>
-    <p class="fam-fine credit" data-words="creditResults">Results, read through <a href="https://spxn.com">spxn.com</a>: the World Cups of 1938 and 2022 from <a href="https://github.com/jfjelstul/worldcup">The Fjelstul World Cup Database</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">CC BY-SA 4.0</a>); the World Cup of 2026 from <a href="https://github.com/openfootball/worldcup">openfootball</a> (CC0); the NHL playoffs of 1984 and 2024 from the NHL; the 2024 NBA playoffs, the NBA play-in of 2024 and the CFL playoffs from English Wikipedia (CC BY-SA 4.0); the 2024 MLS Cup Playoffs from <a href="https://github.com/openfootball/world">openfootball</a> (CC0) and English Wikipedia (CC BY-SA 4.0); the 2024 NFL playoffs from <a href="https://github.com/nflverse/nflverse-data">nflverse</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the MLB postseason: the information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.</p>
-  </div>
+  <!--tab:use-->
+  <pre><code>import { drawBracket, singleElimination } from "@johnmorrisdotca/taisen-brackets";
+
+const teams = ["North", "East", "South", "West"].map((name, i) => ({ id: name, name, seed: i + 1 }));
+
+document.querySelector("#bracket").innerHTML = drawBracket(singleElimination(teams));</code></pre>
+  <p><a class="fam-button" href="builder.html" data-words="builderHeading">Build a bracket, copy the code</a></p>
+  <!--/family:tabs-->
   <!--family:unreviewed-->
-  <!--frame:credits-->
   <!--family:footer-->
 </main>
 <!--family:scripts demo.js-->

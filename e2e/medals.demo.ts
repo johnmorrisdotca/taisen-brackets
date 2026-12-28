@@ -10,7 +10,7 @@ test("the medal table draws for each size from the address, without scrolling si
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const [size, box] of [["tv", "1920 1080"], ["tablet", "1280 800"], ["tablet-tall", "800 1280"], ["phone", "600 1300"], ["square", "1080 1080"], ["portrait", "1080 1350"]]) {
-    await page.goto(`/?msize=${size}`);
+    await page.goto(`/?msize=${size}#medals`);
     await expect(table(page)).toBeVisible();
     await expect(table(page)).toHaveAttribute("viewBox", `0 0 ${box}`);
     await expect(table(page).locator(".rk-entry").first()).toBeAttached();
@@ -20,7 +20,7 @@ test("the medal table draws for each size from the address, without scrolling si
 });
 
 test("the filters change the rows and the address, a weight class goes with its sport, and the state comes back from the address", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#medals");
   const controls = page.locator("#medal-controls");
   const all = await table(page).locator(".rk-entry").count();
   await controls.getByRole("button", { name: "Judo", exact: true }).click();
@@ -35,13 +35,12 @@ test("the filters change the rows and the address, a weight class goes with its 
   await expect(table(page).locator("text", { hasText: /^Judo · \+100 kg · Games of 2024$/ })).toBeVisible();
   await controls.getByRole("button", { name: "Total medals", exact: true }).click();
   expect(page.url()).toContain("msort=total");
-  await page.locator("#medal-code-box summary").click();
   await expect(page.locator("#medal-code")).toContainText("tallyMedals(awards");
 });
 
 test("the medal table follows the language of the page", async ({ page }) => {
-  await page.goto("/?lang=fr");
+  await page.goto("/?lang=fr#medals");
   await expect(table(page).locator("text", { hasText: /^Tableau des médailles$/ })).toBeVisible();
-  await page.goto("/?lang=ja");
+  await page.goto("/?lang=ja#medals");
   await expect(table(page).locator("text", { hasText: /^メダル獲得表$/ })).toBeVisible();
 });

@@ -79,7 +79,7 @@ test("the champion's path is dotted and the other ties are quieter; the boxes ca
 });
 
 test("the section of real roads draws four roads with a title, a description and a table that opens", async ({ page }) => {
-  await page.goto("/?ex=wc2022");
+  await page.goto("/?ex=wc2022#finals");
   const figures = page.locator('[data-testid="road-cards"] figure');
   await expect(figures).toHaveCount(4);
   for (const [index, key] of ["card", "wide", "phone", "series"].entries()) {
@@ -100,6 +100,7 @@ test("the section of real roads draws four roads with a title, a description and
   await page.locator("#road-view button[data-value=pictures]").click();
   expect(await figures.nth(0).locator("g.tb-r-fin").count()).toBe(8); // Argentina and France: four knockout matches each
   expect(await noSidewaysScroll(page)).toBe(true);
+  await page.locator("#tab-browse").click();
   await page.locator("#lang button[data-value=ja]").click();
   expect(await figures.nth(0).locator("text.tb-lab").first().textContent()).toBe("準決勝");
 });

@@ -44,10 +44,11 @@ test("the layout buttons change the drawing and the address, and a layout the ex
 });
 
 test("the gallery of layouts opens each in the playground, on its background", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#layouts");
   const tiles = page.locator("#layout-gallery button");
   expect(await tiles.count()).toBe(10);
   await page.locator('#layout-gallery button[data-layout="columns"]').click();
+  await expect(page.locator("#stage > svg")).toBeVisible();
   await expect(page.locator("#stage > svg .tb-cslot").first()).toBeAttached();
   expect(page.url()).toContain("layout=columns");
   expect(page.url()).toContain("bg=turf");

@@ -1,4 +1,9 @@
 {
+  "credits": {
+    "en": "Trophies are from Dougu Sports and flags from Hata. NOTICE.md gives the sources of the real results; every other team and result is made up.",
+    "ja": "トロフィーはDougu Sports、国旗はHataのものです。実際の試合結果の出典はNOTICE.mdにあります。そのほかのチームと結果は架空です。",
+    "href": "https://github.com/johnmorrisdotca/taisen-brackets/blob/main/NOTICE.md"
+  },
   "job": "Knockout brackets as SVG",
   "pitch": {
     "en": "Knockout brackets as SVG, from a list of ties.",

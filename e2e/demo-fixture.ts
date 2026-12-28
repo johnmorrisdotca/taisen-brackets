@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { test as base } from "@playwright/test";
+import { test as base, type Page } from "@playwright/test";
 
 export { expect } from "@playwright/test";
 
@@ -17,3 +17,9 @@ export const test = base.extend({
     await use(page);
   },
 });
+
+/** Open one of the boards, which are shown one at a time on the Boards tab. */
+export async function openBoard(page: Page, name: string) {
+  await page.locator("#tab-boards-all").click();
+  await page.locator(`[data-panel="${name}"]`).click();
+}

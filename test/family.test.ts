@@ -36,11 +36,13 @@ test("it lists every package of the family, in order, each with its Japanese nam
   assert.ok(template.FAMILY.some((one) => one.id === id));
 });
 
-test("this package is on npm: the header has the npm pill and the footer the install line", () => {
+test("this package is on npm: the Use it tab shows the install line and the package links to npm", async () => {
   assert.ok(!template.FAMILY_NOT_ON_NPM.includes(id));
-  assert.ok(template.familyHeader({ id }).includes(`https://www.npmjs.com/package/@johnmorrisdotca/${id}`));
-  assert.ok(template.familyFooter({ id }).includes(`npm install @johnmorrisdotca/${id}`));
-  assert.ok(!template.familyFooter({ id }).includes("Not on npm yet"));
+  const { renderPage } = await import("../scripts/page.ts");
+  const html = renderPage("index.html");
+  assert.ok(html.includes(`https://www.npmjs.com/package/@johnmorrisdotca/${id}`));
+  assert.match(html, /id="use"[\s\S]*npm install @johnmorrisdotca\/taisen-brackets/);
+  assert.ok(!html.includes("Not on npm yet"));
 });
 
 test("the demo page is made with the family's header and footer", () => {

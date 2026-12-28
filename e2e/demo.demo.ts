@@ -1,4 +1,4 @@
-import { expect, test } from "./demo-fixture.ts";
+import { expect, openBoard, test } from "./demo-fixture.ts";
 
 const examples = ["nhl2024", "nhl1984", "nba2024", "nba2024playin", "mlb2022", "mlb2025", "nfl2024", "cfl2024", "mls2024", "poster", "wc2022", "wc1938", "generic32", "twoLegs", "cupGroups", "softballGroups"];
 
@@ -37,7 +37,9 @@ test("the controls change the drawing and the address, and a tap on the gallery 
   await expect(page.locator("#stage")).toHaveAttribute("data-size", "square");
   await page.getByRole("button", { name: "Champion", exact: true }).click();
   await expect(page.locator("#stage > svg")).not.toContainText("CHAMPION");
+  await openBoard(page, "examples");
   await page.locator("#gallery button[data-value=nhl2024]").click();
+  await expect(page.locator("#stage > svg")).toBeVisible();
   await expect(page.locator("#note")).toContainText("Best-of-seven");
 });
 
@@ -148,7 +150,7 @@ test("the background picker: every example opens on its own, twenty-five presets
   await page.locator("#bg-fit").selectOption("contain");
   await expect(svg.locator("image").first()).toHaveAttribute("preserveAspectRatio", /meet/);
   // The gallery of all twenty-five is drawn when it comes into view.
-  await page.locator("#bg-gallery").scrollIntoViewIfNeeded();
+  await openBoard(page, "backgrounds");
   await expect(page.locator("#bg-gallery button")).toHaveCount(25);
   await page.locator("#bg-gallery button[data-value=ice]").click();
   await expect(page.locator("#bg button[data-value=ice]")).toHaveAttribute("aria-pressed", "true");
@@ -188,8 +190,22 @@ test("the bracket's picture, table and call are three tabs in one place, and no 
   await expect(page.locator("#tab-call")).toHaveAttribute("aria-selected", "true");
   await page.locator("#tab-picture").click();
   await expect(page.locator("#stage > svg")).toBeVisible();
-  // One closed fold beside each of the six demos that have a call, none in a road card, none open.
-  expect(await page.locator("details").count()).toBe(6);
-  expect(await page.locator("details[open]").count()).toBe(0);
-  expect(await page.locator("#road-cards details, #road-cards summary, #road-cards [aria-expanded]").count()).toBe(0);
+  // Nothing on the page folds open.
+  await expect(page.locator("details, summary")).toHaveCount(0);
+  await expect(page.locator("#road-cards [aria-expanded]")).toHaveCount(0);
+});
+
+test("the boards are shown one at a time on their own tab, from a button or from an old address", async ({ page }) => {
+  await page.goto("/#medals");
+  await expect(page.locator("#medals")).toBeVisible();
+  await expect(page.locator("#boards-all > section:visible")).toHaveCount(1);
+  for (const button of await page.locator("[data-panel]").all()) {
+    await button.click();
+    const name = await button.getAttribute("data-panel");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(`#${name}`)).toBeVisible();
+    await expect(page.locator("#boards-all > section:visible")).toHaveCount(1);
+    await expect(page).toHaveURL(new RegExp(`#${name}$`));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), name ?? "").toBe(true);
+  }
 });

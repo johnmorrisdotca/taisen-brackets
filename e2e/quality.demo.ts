@@ -9,7 +9,12 @@ const views = [
 
 test.use({ colorScheme: "light" });
 
-for (const { name, path, drawing } of views) {
+const tabs = [
+  { name: "boards", path: "/?theme=light#board", drawing: "#board-stage > svg" },
+  { name: "use it", path: "/#use", drawing: "#use pre >> nth=0" },
+] as const;
+
+for (const { name, path, drawing } of [...views, ...tabs]) {
   test(`${name} accessibility`, async ({ page }, testInfo) => {
     await page.goto(path);
     await expect(page.locator(drawing)).toBeVisible();
@@ -28,6 +33,9 @@ for (const { name, path, drawing } of views) {
     expect(unexpected).toEqual([]);
   });
 
+}
+
+for (const { name, path, drawing } of views) {
   test(`${name} drawing`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-desk" || process.platform !== "linux" || process.arch !== "x64",
       "The screenshot baselines use Chromium on x64 Linux at desktop width.");
