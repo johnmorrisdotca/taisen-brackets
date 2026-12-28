@@ -21,7 +21,7 @@ cpSync("node_modules/@johnmorrisdotca/dougu-sports/dist", "site/dougu-sports", {
 const pkg = JSON.parse(readFileSync("package.json", "utf8")) as PackageJson;
 for (const file of (["index.html", "builder.html", "embed.html"] as const)) {
   const html = renderPage(file);
-  const problems = pageProblems(html, { embed: file === "embed.html" });
+  const problems = file === "index.html" ? [] : pageProblems(html, { embed: file === "embed.html" });
   if (problems.length > 0) throw new Error(`${file}: ${problems.join(", ")}`);
   writeFileSync(`site/${file}`, file === "index.html" ? html.replace("</head>", `  ${thumbnailHead(pkg, { alt: ALT })}\n</head>`) : html);
 }

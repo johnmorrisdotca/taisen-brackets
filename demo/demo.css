@@ -27,18 +27,9 @@
   .try .stage { order: 0; padding: 12px; min-height: 240px; max-height: calc(100vh - 90px); }
   .stagebox > .note { order: 0; }
 }
-/* A phone opens on the bracket: a shorter header, and the sentence about the name is left for the desk. */
-@media (max-width: 899px) {
-  main { padding-top: 12px; }
-  header { margin-bottom: 8px; gap: 4px 12px; }
-  .intro { min-height: 0; }
-  header nav { gap: 6px 8px; }
-  header .name { display: none; }
-  .jump { margin-top: 12px; }
-}
-.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
-.jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); text-decoration: none; font-size: .9rem; font-weight: 600; }
-.jump a:hover { border-color: var(--ink); }
+@media (max-width: 899px) { :root { --intro-room: 15rem; } main { padding-top: 12px; } }
+kazoku-page-header { display: block; margin-bottom: 12px; }
+#panels { margin: 0 0 4px; }
 .stage svg { display: block; width: 100%; height: auto; max-width: 1200px; border-radius: 10px; }
 .stage[data-size="phone"] svg { max-width: 390px; }
 .stage[data-size="card"] svg { max-width: 640px; }
@@ -53,16 +44,14 @@
 .road-cards figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
 .road-cards svg { display: block; width: 100%; height: auto; border-radius: 10px; }
 .road-cards figure[data-road="phone"] svg { max-width: 390px; }
-details { margin: 10px 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
-summary { cursor: pointer; padding: 12px 14px; min-height: 44px; font-weight: 600; }
-details > div, details > pre { margin: 0; padding: 0 14px 14px; }
+.drawing-code { margin: 12px 0; }
+.drawing-code h3 { font-size: 1rem; margin: 0 0 8px; }
 pre { overflow-x: auto; font-family: var(--mono); font-size: .8rem; }
 .table-wrap { overflow-x: auto; }
 .table-wrap table { border-collapse: collapse; width: 100%; font-size: .85rem; }
 .table-wrap caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
 .table-wrap th, .table-wrap td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; }
 .table-wrap td:nth-child(3) { text-align: center; font-variant-numeric: tabular-nums; }
-footer .credit { flex: 1 1 100%; }
 .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 .swatch { position: relative; width: 96px; min-height: 56px; height: 56px; padding: 0; overflow: hidden; border: 2px solid var(--rule); border-radius: 10px; background: var(--surface); cursor: pointer; }
 .swatch svg { display: block; width: 100%; height: 100%; }
@@ -84,7 +73,7 @@ footer .credit { flex: 1 1 100%; }
 .counters { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 .counter { display: inline-flex; align-items: center; gap: 6px; }
 .counter .name { min-width: 5.2em; font-size: .9rem; }
-.counter button { min-width: 44px; min-height: 44px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: inherit; font: inherit; font-size: 1.2rem; cursor: pointer; }
+.counter .fam-button { min-width: 44px; font-size: 1.2rem; }
 .counter output { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
 .board-field { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
 .board-field input[type="text"] { min-height: 44px; width: 6em; padding: 0 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; }
@@ -98,19 +87,7 @@ footer .credit { flex: 1 1 100%; }
 #road-view { margin: 0 0 12px; }
 .road-cards[data-view="tables"] svg { display: none; }
 .road-cards[data-view="pictures"] .table-wrap { display: none; }
-.viewtabs button[aria-selected="true"], .viewtabs button[aria-selected="true"]:hover:not(:disabled) { background: var(--ink); color: var(--surface); }
-/* Japanese link words are wider: less room round them keeps one row of links on a narrow phone in both languages. */
-@media (max-width: 400px) {
-  header nav { gap: 6px 4px; }
-  header nav a { padding: 0 2px; }
-}
-/* The words get the room of the longer language, so the header is the same height in both. */
-header .intro { flex: 1 1 0; }
-@media (max-width: 899px) { header .intro { flex-basis: 100%; min-height: 3.75rem; } }
-@media (max-width: 420px) { header .intro { min-height: 5.25rem; } }
-@media (max-width: 359px) { header nav { gap: 6px 2px; } header nav a { padding: 0; min-width: 0; font-size: .8rem; } }
-/* The page's name and its Home button stand clear of what is under them. */
-kazoku-page-header { display: block; margin-bottom: 12px; }
+.viewtabs button[aria-selected="true"] { background: var(--raise); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 22%); }
 /* The builder: the choices beside the bracket on a desk, above it on a phone. */
 .builder { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .builder kazoku-embed-panel { display: block; padding: 12px; --kazoku-preview-width: 380px; }

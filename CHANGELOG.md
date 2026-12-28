@@ -6,10 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-28
+
 ### Changed
 
 - The demo's pages are in Japanese when Japanese is chosen: the playground, its sections and the drawings' sample words, the builder and the embed page.
 - The builder page has the family's header, footer and look.
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. The boards have a tab of their own and are shown one at a time.
 
 ## [1.5.0] - 2026-12-23
 
@@ -450,7 +453,8 @@ First version.
 - A demo with real results read from spxn.com (the NHL 2024 playoffs, the World Cups of 2022, 1938 and 2026, the MLB 2022 postseason; sources and terms in NOTICE.md), two made-up examples (two-legged ties, a 32-team field) and a flags-only poster of the 2026 World Cup, in a playground that changes the size, look and shape.
 - Playoff formats checked against English Wikipedia, each era citing its articles (docs/formats.md). The year is the year the playoffs are played in.
 
-[Unreleased]: https://github.com/johnmorrisdotca/taisen-brackets/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/taisen-brackets/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/johnmorrisdotca/taisen-brackets/compare/v1.5.0...v1.5.1
 [0.4.0]: https://github.com/johnmorrisdotca/taisen-brackets/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/johnmorrisdotca/taisen-brackets/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/johnmorrisdotca/taisen-brackets/compare/v0.2.0...v0.2.1
