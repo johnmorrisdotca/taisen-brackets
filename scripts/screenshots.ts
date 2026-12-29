@@ -238,27 +238,32 @@ try {
       await context.close();
     }
   }
-  // The family's thumbnail: the World Cup of 2022 from the round of 16 in the road look, with a round flag for each nation, the scores and the champion under
-  // a plain cup (not the tournament's own trophy), drawn with no background and laid by scripts/family-thumbnail.mjs on the family's paper (light) and its black
-  // cloth (dark). The icon is the last four alone, the two semi-finals and the final, as round flags with no words, so that it reads at 40 pixels.
-  const thumbnailDrawing = async (scheme: Scheme, lastFour: boolean) => {
+  // The family's thumbnail: the World Cup of 2026 poster, 32 teams to the final as round flags on a night sky, under a plain cup (not the tournament's own
+  // trophy), laid by scripts/family-thumbnail.mjs on the family's paper (light) and its black cloth (dark). The icon is the last eight of 2022 in the same
+  // look, cut to a square, with no words, so that it still reads as a bracket at 40 pixels.
+  const thumbnailDrawing = async (scheme: Scheme, square: boolean) => {
     const { page } = await open("ex=wc2022", { width: 1600, height: 1400, scheme });
-    await page.evaluate(async ({ theme, lastFour }) => {
+    await page.evaluate(async (square) => {
       const T = await import("/dist/index.js");
       const { examples } = await import("/examples.js");
       const { renderEmblem } = await import("/emblems.js");
       const { FLAGS } = await import("/flags-data.js");
-      const e = examples(T).find((x) => x.key === "wc2022")!;
-      const teamName: NonNullable<DrawOptions["teamName"]> = (team, locale) => (team.region ? T.countryName(team.region, locale) : undefined);
-      const rounds = Math.max(...e.data.matchups.map((m) => m.round ?? 0));
-      const matchups = lastFour ? e.data.matchups.filter((m) => !m.third && m.round! >= rounds - 1) : e.data.matchups;
-      const svg = T.drawBracket({ teams: e.data.teams, matchups }, { look: "road", flags: (c) => FLAGS[c], emblems: renderEmblem, trophy: "trophy:cup", size: lastFour ? { width: 560, height: 560 } : "wide", theme, background: false, thirdPlace: "hide", ...(lastFour ? { detail: "mark", roundLabels: false, scores: false, words: { champion: "" }, teamName: () => "" } : { teamName }), id: "thumbnail" });
+      const e = examples(T).find((x) => x.key === (square ? "wc2022" : "poster"))!;
+      const last = Math.max(...e.data.matchups.map((m) => m.round ?? 0));
+      const matchups = square ? e.data.matchups.filter((m) => !m.third && m.round! >= last - 2) : e.data.matchups;
+      const svg = T.drawBracket({ teams: e.data.teams, matchups }, { look: "road", theme: "poster", background: "stardust", detail: "mark", flags: (c) => FLAGS[c], emblems: renderEmblem, trophy: "trophy:cup", thirdPlace: "hide", roundLabels: false, scores: false, words: { champion: "" }, teamName: () => "", size: square ? { width: 560, height: 560 } : "wide", id: "thumbnail" });
       const box = document.createElement("div");
       box.id = "thumbnail-stage";
-      box.style.cssText = `width:${lastFour ? 1120 : 1200}px`;
-      box.innerHTML = svg.replace('style="max-width:100%;height:auto"', 'style="display:block;width:100%;height:auto"');
+      box.style.cssText = `width:${square ? 1120 : 1200}px`;
+      box.innerHTML = svg.replace('style="max-width:100%;height:auto"', `style="display:block;width:100%;height:auto;border-radius:${square ? 56 : 24}px"`);
+      const drawing = box.querySelector("svg")!;
+      if (square) {
+        drawing.setAttribute("viewBox", "14 8 532 532");
+        drawing.removeAttribute("height");
+        drawing.style.aspectRatio = "1";
+      }
       document.body.replaceChildren(box);
-    }, { theme: scheme, lastFour });
+    }, square);
     return { page, drawing: await captureDrawing(page, "#thumbnail-stage svg") };
   };
   const light = await thumbnailDrawing("light", false);
